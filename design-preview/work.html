@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our work — Compass Digital</title>
-<meta name="description" content="Sample landing pages built by Compass Digital, clearly labelled as samples.">
+<meta name="description" content="Sample sites by Compass Digital, each clearly labelled.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="brand/logo-mark-black.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/general-sans/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/general-sans/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
@@ -17,51 +17,81 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Compass Digital home">
-      <img class="logo-light" src="brand/logo-wordmark-black.svg" alt="" width="143" height="22">
-      <img class="logo-dark" src="brand/logo-wordmark-white.svg" alt="" width="143" height="22">
-    </a>
-    <nav class="nav" id="site-nav" aria-label="Main"><ul><li><a href="service-website-design.html">Services</a></li><li><a href="#not-in-preview">Industries</a></li><li><a href="work.html" aria-current="page">Our work</a></li><li><a href="#not-in-preview">About</a></li><li><a href="#not-in-preview">Insights</a></li></ul></nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <a class="btn header-cta" href="contact.html"><span class="tick" aria-hidden="true"></span>Talk to us</a>
+    <a class="brand" href="index.html" aria-label="Compass Digital home"><img src="brand/logo-wordmark-white.svg" alt="" width="124" height="19"></a>
+    <nav class="nav" id="site-nav" aria-label="Main"><ul><li><a href="service-website-design.html">Services</a></li><li><a href="#not-in-preview">Industries</a></li><li><a href="work.html" aria-current="page">Our work</a></li><li><a href="#not-in-preview">About</a></li><li><a href="#not-in-preview">Insights</a></li><li class="nav-cta"><a class="btn" href="contact.html">Talk to us</a></li></ul></nav>
+    <a class="btn btn--sm header-cta" href="contact.html">Talk to us</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="vh">Menu</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="l1" d="M2 7h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="l2" d="M2 13h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="main">
 
-<section class="page-head" aria-labelledby="t">
+<section class="page-hero" aria-labelledby="t">
   <div class="wrap">
-    <h1 class="display" id="t">Our work</h1>
-    <p class="lead">Sample sites we built to show what's possible for different kinds of businesses. Each one is labelled "Sample site". Client projects will appear here once clients agree.</p>
+    <div class="head" style="margin-bottom:0">
+      <h1 class="hero-title" id="t">Our work.</h1>
+      <p class="lead">Sample sites we built to show what’s possible for different kinds of businesses. Each one is labelled “Sample site”. Client projects will appear here once clients agree.</p>
+    </div>
   </div>
 </section>
-<section class="section" aria-label="Sample sites">
+<section class="section" style="padding-top:0" aria-label="Sample sites">
   <div class="wrap">
-    <ul class="samples">
-      <li class="sample">
-        <div class="ph ph--wide" role="img" aria-label="Placeholder: Screenshot of sample site 1"><strong>Screenshot of sample site 1</strong><span>Name, industry and screenshot to come from Harsha.</span></div>
-        <span class="badge"><span class="tick" style="width:8px;height:8px;border-radius:50%;background:var(--accent)" aria-hidden="true"></span>Sample site</span>
-        <h2 class="h3">[Sample site 1 — name to come]</h2>
-        <p class="muted">[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
+    <ul class="tiles">
+      <li class="tile tile--6" style="gap:var(--s4)">
+        <div class="laptop" style="width:100%" aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen" style="display:grid;grid-template-rows:1fr"><div class="screen-ph"><strong>Screenshot of sample site 1</strong><span>Name, industry and screenshot to come from Harsha.</span></div></div></div><div class="laptop-base" style="margin-inline:-4%"></div></div>
+        <span class="badge" style="margin-top:var(--s5)"><span class="dot" aria-hidden="true"></span>Sample site</span>
+        <h2 class="h4">[Sample site 1 — name to come]</h2>
+        <p>[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
       </li>
-      <li class="sample">
-        <div class="ph ph--wide" role="img" aria-label="Placeholder: Screenshot of sample site 2"><strong>Screenshot of sample site 2</strong><span>Name, industry and screenshot to come from Harsha.</span></div>
-        <span class="badge"><span class="tick" style="width:8px;height:8px;border-radius:50%;background:var(--accent)" aria-hidden="true"></span>Sample site</span>
-        <h2 class="h3">[Sample site 2 — name to come]</h2>
-        <p class="muted">[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
+      <li class="tile tile--6" style="gap:var(--s4)">
+        <div class="laptop" style="width:100%" aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen" style="display:grid;grid-template-rows:1fr"><div class="screen-ph"><strong>Screenshot of sample site 2</strong><span>Name, industry and screenshot to come from Harsha.</span></div></div></div><div class="laptop-base" style="margin-inline:-4%"></div></div>
+        <span class="badge" style="margin-top:var(--s5)"><span class="dot" aria-hidden="true"></span>Sample site</span>
+        <h2 class="h4">[Sample site 2 — name to come]</h2>
+        <p>[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
       </li>
-      <li class="sample">
-        <div class="ph ph--wide" role="img" aria-label="Placeholder: Screenshot of sample site 3"><strong>Screenshot of sample site 3</strong><span>Name, industry and screenshot to come from Harsha.</span></div>
-        <span class="badge"><span class="tick" style="width:8px;height:8px;border-radius:50%;background:var(--accent)" aria-hidden="true"></span>Sample site</span>
-        <h2 class="h3">[Sample site 3 — name to come]</h2>
-        <p class="muted">[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
+      <li class="tile tile--6" style="gap:var(--s4)">
+        <div class="laptop" style="width:100%" aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen" style="display:grid;grid-template-rows:1fr"><div class="screen-ph"><strong>Screenshot of sample site 3</strong><span>Name, industry and screenshot to come from Harsha.</span></div></div></div><div class="laptop-base" style="margin-inline:-4%"></div></div>
+        <span class="badge" style="margin-top:var(--s5)"><span class="dot" aria-hidden="true"></span>Sample site</span>
+        <h2 class="h4">[Sample site 3 — name to come]</h2>
+        <p>[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
+      </li>
+      <li class="tile tile--dark tile--6">
+        <h2 class="h3">Yours could be next.</h2>
+        <p>Tell us what you sell and who you sell to. We’ll show you where we’d start.</p>
+        <a class="more" href="contact.html?topic=website"><span>Talk to us</span><svg viewBox="0 0 9 14" aria-hidden="true" focusable="false"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </li>
     </ul>
   </div>
 </section>
-<section class="section" aria-labelledby="next">
-  <div class="wrap callout">
-    <div class="section-head" style="margin-bottom:0"><h2 class="h2" id="next">Want one like this for your business?</h2><p class="lead">Tell us what you sell and who you sell to. We'll show you where we'd start.</p></div>
-    <div class="hero-actions"><a class="btn" href="contact.html?topic=website"><span class="tick" aria-hidden="true"></span>Talk to us</a></div>
+<section class="stage section" aria-labelledby="ex">
+  <div class="wrap">
+    <div class="head"><h2 class="h2" id="ex">What it could look like on a phone.</h2><p class="lead">Three example designs for common kinds of business. Examples only, not client sites.</p></div>
+    <ul class="rail" style="--tile:var(--stage-tile)" tabindex="0" aria-label="Example designs (scrolls sideways)">
+      <li><div class="phone" aria-hidden="true"><div class="phone-screen">
+        <div class="ps-bar"><span>Your café</span><i></i></div>
+        <img src="img/samples/example-cafe-food.webp" alt="" width="1000" height="750" loading="lazy" decoding="async">
+        <div class="ps-body"><b>Breakfast bowls, made fresh</b><p>Open today · Order online or message us</p><span class="ps-btn">Order on WhatsApp</span><span class="ps-btn ps-btn--ghost">See the menu</span></div>
+      </div></div>
+        <div class="cap"><span class="h4">Café or restaurant</span><span class="small muted">Example design, not a client site</span></div></li>
+      <li><div class="phone" aria-hidden="true"><div class="phone-screen">
+        <div class="ps-bar"><span>Your hotel</span><i></i></div>
+        <img src="img/samples/example-hotel-sunset.webp" alt="" width="1000" height="750" loading="lazy" decoding="async">
+        <div class="ps-body"><b>Wake up to the sea</b><p>Open today · Order online or message us</p><span class="ps-btn">Check dates</span><span class="ps-btn ps-btn--ghost">Call the front desk</span></div>
+      </div></div>
+        <div class="cap"><span class="h4">Hotel or guest house</span><span class="small muted">Example design, not a client site</span></div></li>
+      <li><div class="phone" aria-hidden="true"><div class="phone-screen">
+        <div class="ps-bar"><span>Your shop</span><i></i></div>
+        <img src="img/samples/example-shop-bags.webp" alt="" width="1000" height="750" loading="lazy" decoding="async">
+        <div class="ps-body"><b>New bags, made locally</b><p>Open today · Order online or message us</p><span class="ps-btn">Shop now</span><span class="ps-btn ps-btn--ghost">Find the shop</span></div>
+      </div></div>
+        <div class="cap"><span class="h4">Shop or online store</span><span class="small muted">Example design, not a client site</span></div></li>
+    </ul>
+  </div>
+</section>
+<section class="section closer" aria-labelledby="next">
+  <div class="wrap">
+    <h2 class="h2" id="next">Want one like this for your business?</h2>
+    <p class="lead">Tell us what you sell and who you sell to. We’ll show you where we’d start.</p>
+    <div class="actions"><a class="btn" href="contact.html?topic=website">Talk to us</a></div>
   </div>
 </section>
 </main>
@@ -69,9 +99,9 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img class="logo-light" src="brand/logo-mark-black.svg" alt="Compass Digital" width="40" height="40">
-        <img class="logo-dark" src="brand/logo-mark-white.svg" alt="Compass Digital" width="40" height="40">
-        <p class="muted measure">Find your way forward.</p>
+        <img class="logo-light" src="brand/logo-mark-black.svg" alt="Compass Digital" width="36" height="36">
+        <img class="logo-dark" src="brand/logo-mark-white.svg" alt="Compass Digital" width="36" height="36">
+        <p>Find your way forward.</p>
       </div>
       <nav aria-label="Services"><p class="footer-label">Services</p><ul>
         <li><a href="service-website-design.html">Website design</a></li>
@@ -90,14 +120,14 @@
       <nav aria-label="Get in touch"><p class="footer-label">Get in touch</p><ul>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="first-call.html">Free first call</a></li>
-        <li><a href="tel:+94763651998">+94 76 365 1998</a></li>
+        <li><a href="tel:+94763651998">+94&nbsp;76&nbsp;365&nbsp;1998</a></li>
         <li><a href="mailto:info@compassdigital.space">info@compassdigital.space</a></li></ul></nav>
     </div>
     <div class="footer-bottom">
       <p>© Compass Digital</p>
       <ul><li><a href="#not-in-preview">Privacy</a></li><li><a href="#not-in-preview">Terms</a></li><li><a href="#not-in-preview">Cookies</a></li></ul>
     </div>
-    <p class="preview-note" id="not-in-preview" tabindex="-1">Design preview. Pages for Industries, About, Insights, the other five services and legal pages are not part of this preview.</p>
+    <p class="preview-note" id="not-in-preview" tabindex="-1">Design preview. Pages for Industries, About, Insights, the other five services and legal pages are not part of this preview. Photos marked “Sample photo” are free Unsplash photos standing in until we have our own.</p>
   </div>
 </footer>
 </body>

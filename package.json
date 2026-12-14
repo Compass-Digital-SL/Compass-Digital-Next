@@ -1,0 +1,8 @@
+{
+  "name": "compass-digital-next",
+  "private": true,
+  "packageManager": "pnpm@11.5.0",
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

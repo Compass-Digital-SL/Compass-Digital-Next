@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website design in Sri Lanka — Compass Digital</title>
-<meta name="description" content="Fast, simple websites for businesses in Sri Lanka that work on phones and bring you enquiries.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website design — Compass Digital</title>
+<meta name="description" content="Fast, phone-first websites for Sri Lankan businesses that bring calls and WhatsApp messages.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="brand/logo-mark-black.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/general-sans/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/general-sans/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/site.js" defer></script>
@@ -17,74 +17,86 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Compass Digital home">
-      <img class="logo-light" src="brand/logo-wordmark-black.svg" alt="" width="143" height="22">
-      <img class="logo-dark" src="brand/logo-wordmark-white.svg" alt="" width="143" height="22">
-    </a>
-    <nav class="nav" id="site-nav" aria-label="Main"><ul><li><a href="service-website-design.html" aria-current="page">Services</a></li><li><a href="#not-in-preview">Industries</a></li><li><a href="work.html">Our work</a></li><li><a href="#not-in-preview">About</a></li><li><a href="#not-in-preview">Insights</a></li></ul></nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <a class="btn header-cta" href="contact.html"><span class="tick" aria-hidden="true"></span>Talk to us</a>
+    <a class="brand" href="index.html" aria-label="Compass Digital home"><img src="brand/logo-wordmark-white.svg" alt="" width="124" height="19"></a>
+    <nav class="nav" id="site-nav" aria-label="Main"><ul><li><a href="service-website-design.html" aria-current="page">Services</a></li><li><a href="#not-in-preview">Industries</a></li><li><a href="work.html">Our work</a></li><li><a href="#not-in-preview">About</a></li><li><a href="#not-in-preview">Insights</a></li><li class="nav-cta"><a class="btn" href="contact.html">Talk to us</a></li></ul></nav>
+    <a class="btn btn--sm header-cta" href="contact.html">Talk to us</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="vh">Menu</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="l1" d="M2 7h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="l2" d="M2 13h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
+<nav class="local-nav" aria-label="Website design"><div class="wrap">
+  <p class="title">Website design</p>
+  <ul><li><a href="#who">Is it for you?</a></li><li><a href="#get">What you get</a></li><li><a href="#how">How it works</a></li><li><a href="#price">Cost</a></li></ul>
+  <a class="btn btn--sm" href="contact.html?topic=website">Talk to us</a>
+</div></nav>
 <main id="main">
 
-<section class="page-head" aria-labelledby="t">
+<section class="stage hero" aria-labelledby="t" style="padding-bottom:var(--section)">
   <div class="wrap">
-    <p class="crumbs"><a href="index.html">Home</a> / Services / Website design</p>
-    <h1 class="display" id="t">A website that brings you customers</h1>
-    <p class="lead">Most visitors will see your site on a phone. We build it to load fast, say clearly what you do, and make it easy to call or WhatsApp you.</p>
-    <div class="hero-actions"><a class="btn" href="contact.html?topic=website"><span class="tick" aria-hidden="true"></span>Talk to us about a website</a><a class="link-arrow" href="first-call.html"><span>Or book a free first call</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div class="head center">
+      <h1 class="hero-title" id="t">A website that brings you customers.</h1>
+      <p class="lead">Most visitors will see your site on a phone. We build it to load fast, say clearly what you do, and make it easy to call or WhatsApp you.</p>
+      <div class="actions"><a class="btn" href="contact.html?topic=website">Talk to us about a website</a><a class="more" href="first-call.html"><span>Or book a free first call</span><svg viewBox="0 0 9 14" aria-hidden="true" focusable="false"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+    <div class="devices" aria-hidden="true">
+      <div class="laptop"><div class="laptop-lid"><div class="laptop-screen">
+        <div class="site-nav"><span>Your café</span><span>Order now</span></div>
+        <div class="site-hero"><div><b>Breakfast bowls, made fresh.</b><p>Open every day from 7 am. Order ahead on WhatsApp and skip the queue.</p><i>Order on WhatsApp</i></div><img src="img/samples/example-cafe-food.webp" alt="" width="1000" height="750" fetchpriority="high"></div>
+      </div></div><div class="laptop-base"></div></div>
+      <div class="phone" aria-hidden="true"><div class="phone-screen">
+        <div class="ps-bar"><span>Your café</span><i></i></div>
+        <img src="img/samples/example-cafe-food.webp" alt="" width="1000" height="750" loading="lazy" decoding="async">
+        <div class="ps-body"><b>Breakfast bowls, made fresh</b><p>Open today · Order online or message us</p><span class="ps-btn">Order on WhatsApp</span></div>
+      </div></div>
+    </div>
+    <p class="center small muted" style="margin-top:var(--s5)">Example design, not a client site.</p>
   </div>
 </section>
 
 <section class="section" aria-labelledby="who">
-  <div class="wrap split">
-    <div class="section-head" style="margin-bottom:0">
-      <h2 class="h2" id="who">Is this for you?</h2>
-      <p class="lead">Yes, if any of these sound familiar.</p>
-    </div>
-    <ul class="list-rules">
-      <li><h3 class="h3">You have no website</h3><p>Customers find your competitors first, or only find an old Facebook page.</p></li>
-      <li><h3 class="h3">Your site is old or slow</h3><p>It looks dated, breaks on phones, or nobody can update it.</p></li>
-      <li><h3 class="h3">It brings no enquiries</h3><p>People visit, then leave without calling or messaging you.</p></li>
+  <div class="wrap">
+    <div class="head"><h2 class="h2" id="who">Is this for you?</h2><p class="lead">Yes, if any of these sound familiar.</p></div>
+    <ul class="steps" role="list">
+      <li class="step"><h3 class="h4">You have no website</h3><p>Customers find your competitors first, or only find an old Facebook page.</p></li>
+      <li class="step"><h3 class="h4">Your site is old or slow</h3><p>It looks dated, breaks on phones, or nobody can update it.</p></li>
+      <li class="step"><h3 class="h4">It brings no enquiries</h3><p>People visit, then leave without calling or messaging you.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="section" aria-labelledby="get">
+<section class="section section--tile" aria-labelledby="get">
   <div class="wrap split">
-    <div class="ph ph--photo" role="img" aria-label="Placeholder: Photo: our team with a client"><strong>Photo: our team with a client</strong><span>A real photo of a Compass Digital team member going through a website with a business owner. See photo-list.md #1.</span></div>
+    <div class="photo photo--tall"><img src="img/samples/team-with-client.webp" alt="Two people going through a website on a laptop at a café table" width="1200" height="801" loading="lazy" decoding="async"><span class="tag ">Sample photo</span></div>
     <div>
-      <div class="section-head" style="margin-bottom:var(--s6)"><h2 class="h2" id="get">What you get</h2></div>
-      <ul class="list-rules">
-        <li><h3 class="h3">Works on every phone</h3><p>Built for small screens first, then laptops.</p></li>
-        <li><h3 class="h3">Fast to load</h3><p>Pages open quickly, even on mobile data.</p></li>
-        <li><h3 class="h3">Easy to contact you</h3><p>WhatsApp, call and a short form on every page.</p></li>
-        <li><h3 class="h3">Ready for Google</h3><p>Set up so Google can find and understand your pages.</p></li>
+      <div class="head" style="margin-bottom:var(--s6)"><h2 class="h2" id="get">What you get.</h2></div>
+      <ul class="checks">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m6 10.2 2.7 2.7L14 7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Works on every phone</h3><p>Built for small screens first, then laptops.</p></div></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m6 10.2 2.7 2.7L14 7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Fast to load</h3><p>Pages open quickly, even on mobile data.</p></div></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m6 10.2 2.7 2.7L14 7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Easy to contact you</h3><p>WhatsApp, call and a short form on every page.</p></div></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m6 10.2 2.7 2.7L14 7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Ready for Google</h3><p>Set up so Google can find and understand your pages.</p></div></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="how">
+<section class="stage section" aria-labelledby="how">
   <div class="wrap">
-    <div class="section-head"><h2 class="h2" id="how">How it works</h2></div>
-    <ol class="steps">
-      <li class="step"><p class="when">STEP 1</p><h3 class="h3">Free first call</h3><p>30 minutes to understand your business and what the site must do.</p></li>
-      <li class="step"><p class="when">STEP 2</p><h3 class="h3">A clear quote</h3><p>What we'll build, what it costs and when, written in plain words.</p></li>
-      <li class="step"><p class="when">STEP 3</p><h3 class="h3">Build and launch</h3><p>You see the site as it grows and tell us what to change.</p></li>
+    <div class="head"><h2 class="h2" id="how">How it works.</h2></div>
+    <ol class="steps" role="list">
+      <li class="step"><span class="num" aria-hidden="true">1</span><h3 class="h4">Free first call</h3><p>30 minutes to understand your business and what the site must do.</p></li>
+      <li class="step"><span class="num" aria-hidden="true">2</span><h3 class="h4">A clear quote</h3><p>What we’ll build, what it costs and when, written in plain words.</p></li>
+      <li class="step"><span class="num" aria-hidden="true">3</span><h3 class="h4">Build and launch</h3><p>You see the site as it grows and tell us what to change.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="section" aria-labelledby="price">
-  <div class="wrap callout">
-    <div class="section-head" style="margin-bottom:0">
+  <div class="wrap split" style="align-items:start">
+    <div class="head" style="margin-bottom:0">
       <h2 class="h2" id="price">What does it cost?</h2>
-      <p class="lead">It depends on how many pages and features you need. On the free first call we'll give you an honest range.</p>
-      <div class="ph " role="img" aria-label="Placeholder: Prices"><strong>Prices</strong><span>Real LKR starting prices, to confirm with Harsha. Never shown until confirmed.</span></div>
+      <p class="lead">It depends on how many pages and features you need. On the free first call we’ll give you an honest range.</p>
+      <div class="actions" style="margin-top:var(--s4)"><a class="btn" href="contact.html?topic=website">Talk to us</a></div>
     </div>
-    <div class="hero-actions"><a class="btn" href="contact.html?topic=website"><span class="tick" aria-hidden="true"></span>Talk to us</a></div>
+    <div class="ph" style="min-height:280px" role="img" aria-label="Placeholder: Prices"><strong>Prices</strong><span>Real LKR starting prices, to confirm with Harsha. Never shown until confirmed.</span></div>
   </div>
 </section>
 </main>
@@ -92,9 +104,9 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img class="logo-light" src="brand/logo-mark-black.svg" alt="Compass Digital" width="40" height="40">
-        <img class="logo-dark" src="brand/logo-mark-white.svg" alt="Compass Digital" width="40" height="40">
-        <p class="muted measure">Find your way forward.</p>
+        <img class="logo-light" src="brand/logo-mark-black.svg" alt="Compass Digital" width="36" height="36">
+        <img class="logo-dark" src="brand/logo-mark-white.svg" alt="Compass Digital" width="36" height="36">
+        <p>Find your way forward.</p>
       </div>
       <nav aria-label="Services"><p class="footer-label">Services</p><ul>
         <li><a href="service-website-design.html">Website design</a></li>
@@ -113,14 +125,14 @@
       <nav aria-label="Get in touch"><p class="footer-label">Get in touch</p><ul>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="first-call.html">Free first call</a></li>
-        <li><a href="tel:+94763651998">+94 76 365 1998</a></li>
+        <li><a href="tel:+94763651998">+94&nbsp;76&nbsp;365&nbsp;1998</a></li>
         <li><a href="mailto:info@compassdigital.space">info@compassdigital.space</a></li></ul></nav>
     </div>
     <div class="footer-bottom">
       <p>© Compass Digital</p>
       <ul><li><a href="#not-in-preview">Privacy</a></li><li><a href="#not-in-preview">Terms</a></li><li><a href="#not-in-preview">Cookies</a></li></ul>
     </div>
-    <p class="preview-note" id="not-in-preview" tabindex="-1">Design preview. Pages for Industries, About, Insights, the other five services and legal pages are not part of this preview.</p>
+    <p class="preview-note" id="not-in-preview" tabindex="-1">Design preview. Pages for Industries, About, Insights, the other five services and legal pages are not part of this preview. Photos marked “Sample photo” are free Unsplash photos standing in until we have our own.</p>
   </div>
 </footer>
 </body>
