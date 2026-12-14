@@ -4,3 +4,5 @@
 - 2026-12-14 — 44.1 baseline SEO audit of live compassdigital.space; 5 reports + drift baseline in docs/seo/baseline/, SUMMARY.md + docs/seo/README.md on docs/seo-baseline.
 - 2026-12-14 44.2 URL inventory & redirect map (53 URLs, 9 redirects) on docs/seo-url-map.
 - 2026-12-14 44.2 URL-map decisions resolved (keep slugs, 6 redirects, 2x410, get-a-quote indexable).
+
+- 2026-12-14 44.3: Target keywords & page plan (keywords.md, plan-raw.md); nav/footer; English-only; Sri Lanka-first (market decision still open).
