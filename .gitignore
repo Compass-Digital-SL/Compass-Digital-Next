@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+
+# Builds
+/build
+/dist
+
+# Env (names only live in .env.example)
+.env
+.env.*
+!.env.example
+
+# Testing / coverage
+/coverage
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# Playwright CLI / runtime (may contain credentials)
+.playwright-cli/
+.playwright/
+
+# graphify code map
+graphify-out/
+
+# Impeccable runtime output
+.impeccable/
+
+# Audit raw output (summaries are committed, raw is not)
+docs/reports/raw/
+
+# Local-only assets and scratch — Harsha's working files, never committed
+images/
+res/
+
+# OS / editor
+.DS_Store
+*.log
+.vercel
