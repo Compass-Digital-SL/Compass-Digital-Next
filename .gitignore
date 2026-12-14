@@ -40,6 +40,14 @@ docs/reports/raw/
 images/
 res/
 
+# Installed tools (each clone runs S.1a to install them; not committed)
+.claude/settings.local.json
+.claude/skills/impeccable/
+.claude/skills/playwright-cli/
+.claude/skills/web-design-guidelines
+.claude/agents/impeccable-*.md
+.agents/
+
 # OS / editor
 .DS_Store
 *.log
