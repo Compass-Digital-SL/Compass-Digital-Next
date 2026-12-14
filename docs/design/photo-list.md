@@ -23,3 +23,21 @@ Files: `design-preview/img/samples/`, WebP, resized to 1200 px (1800 px for the 
 Still waiting on Harsha (not photos): screenshots of our sample landing pages for the Our work page (need name, industry and URL of each; Claude can take the screenshots), client quote (home), case studies, LKR prices (service page).
 
 The example phone and laptop designs ("Your café", "Your hotel", "Your shop") are illustrations labelled "Example design, not a client site". They are not sample sites and not client work.
+
+## Test screenshots of public websites (remove before launch)
+
+Our work (`design-preview/work.html`) shows these to test the 3-at-a-time laptop layout until Harsha's sample-site list (name, industry, URL) arrives. Each card says "Test only. A public website, not our work". Captured 2026-12-15 with Playwright at 1440×900, above the fold only, saved as 1000×625 WebP in `design-preview/img/test-sites/`. **Remove all of them before launch** (before 152.5 at the latest).
+
+| File | Site | URL |
+| --- | --- | --- |
+| python.webp | Python | https://www.python.org/ |
+| gov-uk.webp | GOV.UK (additional cookies rejected before capture) | https://www.gov.uk/ |
+| wikipedia.webp | Wikipedia | https://www.wikipedia.org/ |
+| mozilla.webp | Mozilla | https://www.mozilla.org/ |
+| nasa.webp | NASA | https://www.nasa.gov/ |
+| openstreetmap.webp | OpenStreetMap | https://www.openstreetmap.org/ |
+| nodejs.webp | Node.js | https://nodejs.org/ |
+| rust.webp | Rust | https://www.rust-lang.org/ |
+| debian.webp | Debian | https://www.debian.org/ |
+
+The new Industries and Insights preview pages reuse the sample photos above (market-stall, pos-cafe-counter, example-hotel-sunset, ecommerce-packing, software-paperwork, apps-phone-hand, seo-phone-typing, website-cafe-laptop). No new photos were added for them.

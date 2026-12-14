@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our work — Compass Digital</title>
-<meta name="description" content="Sample sites by Compass Digital, each clearly labelled.">
+<meta name="description" content="Our work. Public websites stand in to test the layout until our sample sites are ready.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="brand/logo-mark-black.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/general-sans/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/general-sans/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>try{var k="cd-lid:"+location.pathname;if(/[?&]lids=again/.test(location.search))localStorage.removeItem(k);if(!localStorage.getItem(k)&&(!matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]motion=on/.test(location.search)||sessionStorage.getItem("cd-motion")==="on"))document.documentElement.classList.add("lids")}catch(e){}</script>
 <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Compass Digital home"><img src="brand/logo-wordmark-white.svg" alt="" width="124" height="19"></a>
-    <nav class="nav" id="site-nav" aria-label="Main"><ul><li><a href="service-website-design.html">Services</a></li><li><a href="#not-in-preview">Industries</a></li><li><a href="work.html" aria-current="page">Our work</a></li><li><a href="#not-in-preview">About</a></li><li><a href="#not-in-preview">Insights</a></li><li class="nav-cta"><a class="btn" href="contact.html">Talk to us</a></li></ul></nav>
+    <nav class="nav" id="site-nav" aria-label="Main"><ul><li><a href="services.html">Services</a></li><li><a href="industries.html">Industries</a></li><li><a href="work.html" aria-current="page">Our work</a></li><li><a href="about.html">About</a></li><li><a href="insights.html">Insights</a></li><li class="nav-cta"><a class="btn" href="contact.html">Talk to us</a></li></ul></nav>
     <a class="btn btn--sm header-cta" href="contact.html">Talk to us</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="vh">Menu</span><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="l1" d="M2 7h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="l2" d="M2 13h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -27,34 +28,86 @@
 
 <section class="page-hero" aria-labelledby="t">
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path class="cr-needle" d="M8 3.4 9.3 8H6.7Z"/><path d="M8 12.6 9.3 8H6.7Z" fill="currentColor" opacity=".45"/></svg><span>Home</span></a></li><li><span aria-current="page">Our work</span></li></ol></nav>
     <div class="head" style="margin-bottom:0">
       <h1 class="hero-title" id="t">Our work.</h1>
-      <p class="lead">Sample sites we built to show what’s possible for different kinds of businesses. Each one is labelled “Sample site”. Client projects will appear here once clients agree.</p>
+      <p class="lead">Sample sites we built to show what’s possible for different kinds of businesses will appear here, and client projects once clients agree. For now, public websites stand in to test the layout.</p>
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:0" aria-label="Sample sites">
+<section class="section" style="padding-top:0" aria-labelledby="sites-title">
   <div class="wrap">
-    <ul class="tiles">
-      <li class="tile tile--6" style="gap:var(--s4)">
-        <div class="laptop" style="width:100%" aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen" style="display:grid;grid-template-rows:1fr"><div class="screen-ph"><strong>Screenshot of sample site 1</strong><span>Name, industry and screenshot to come from Harsha.</span></div></div></div><div class="laptop-base" style="margin-inline:-4%"></div></div>
-        <span class="badge" style="margin-top:var(--s5)"><span class="dot" aria-hidden="true"></span>Sample site</span>
-        <h2 class="h4">[Sample site 1 — name to come]</h2>
-        <p>[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
+    <div class="sites-head">
+      <h2 class="h3" id="sites-title">Test sites</h2>
+      <p class="muted">Until our own sample sites are ready, these public websites stand in to test this layout. They are not our work, and not our clients.</p>
+    </div>
+    <ul class="sites" id="sites">
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/python.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">Python</h3>
+        <p class="muted">Home of the Python programming language.</p>
+        <a class="site-url" href="https://www.python.org/" target="_blank" rel="noopener">python.org<span class="vh"> (opens in a new tab)</span></a>
       </li>
-      <li class="tile tile--6" style="gap:var(--s4)">
-        <div class="laptop" style="width:100%" aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen" style="display:grid;grid-template-rows:1fr"><div class="screen-ph"><strong>Screenshot of sample site 2</strong><span>Name, industry and screenshot to come from Harsha.</span></div></div></div><div class="laptop-base" style="margin-inline:-4%"></div></div>
-        <span class="badge" style="margin-top:var(--s5)"><span class="dot" aria-hidden="true"></span>Sample site</span>
-        <h2 class="h4">[Sample site 2 — name to come]</h2>
-        <p>[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/gov-uk.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">GOV.UK</h3>
+        <p class="muted">The UK government’s website for services and information.</p>
+        <a class="site-url" href="https://www.gov.uk/" target="_blank" rel="noopener">gov.uk<span class="vh"> (opens in a new tab)</span></a>
       </li>
-      <li class="tile tile--6" style="gap:var(--s4)">
-        <div class="laptop" style="width:100%" aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen" style="display:grid;grid-template-rows:1fr"><div class="screen-ph"><strong>Screenshot of sample site 3</strong><span>Name, industry and screenshot to come from Harsha.</span></div></div></div><div class="laptop-base" style="margin-inline:-4%"></div></div>
-        <span class="badge" style="margin-top:var(--s5)"><span class="dot" aria-hidden="true"></span>Sample site</span>
-        <h2 class="h4">[Sample site 3 — name to come]</h2>
-        <p>[Industry] · A sample landing page we built to show what a site for this kind of business could look like. Not a client project.</p>
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/wikipedia.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">Wikipedia</h3>
+        <p class="muted">A free online encyclopedia.</p>
+        <a class="site-url" href="https://www.wikipedia.org/" target="_blank" rel="noopener">wikipedia.org<span class="vh"> (opens in a new tab)</span></a>
       </li>
-      <li class="tile tile--dark tile--6">
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/mozilla.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">Mozilla</h3>
+        <p class="muted">The organisation behind the Firefox browser.</p>
+        <a class="site-url" href="https://www.mozilla.org/" target="_blank" rel="noopener">mozilla.org<span class="vh"> (opens in a new tab)</span></a>
+      </li>
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/nasa.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">NASA</h3>
+        <p class="muted">The United States space agency.</p>
+        <a class="site-url" href="https://www.nasa.gov/" target="_blank" rel="noopener">nasa.gov<span class="vh"> (opens in a new tab)</span></a>
+      </li>
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/openstreetmap.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">OpenStreetMap</h3>
+        <p class="muted">A free map of the world, made by volunteers.</p>
+        <a class="site-url" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">openstreetmap.org<span class="vh"> (opens in a new tab)</span></a>
+      </li>
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/nodejs.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">Node.js</h3>
+        <p class="muted">An open-source JavaScript runtime.</p>
+        <a class="site-url" href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org<span class="vh"> (opens in a new tab)</span></a>
+      </li>
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/rust.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">Rust</h3>
+        <p class="muted">Home of the Rust programming language.</p>
+        <a class="site-url" href="https://www.rust-lang.org/" target="_blank" rel="noopener">rust-lang.org<span class="vh"> (opens in a new tab)</span></a>
+      </li>
+      <li class="site">
+        <div class="laptop" data-lid aria-hidden="true"><div class="laptop-lid"><div class="laptop-screen laptop-screen--shot"><img src="img/test-sites/debian.webp" alt="" width="1000" height="625" loading="lazy" decoding="async"></div></div><div class="laptop-base"></div></div>
+        <span class="badge badge--test">Test only. A public website, not our work</span>
+        <h3 class="h4">Debian</h3>
+        <p class="muted">A free operating system made by volunteers.</p>
+        <a class="site-url" href="https://www.debian.org/" target="_blank" rel="noopener">debian.org<span class="vh"> (opens in a new tab)</span></a>
+      </li>
+    </ul>
+    <ul class="tiles" style="margin-top:var(--section)">
+      <li class="tile tile--dark tile--12">
         <h2 class="h3">Yours could be next.</h2>
         <p>Tell us what you sell and who you sell to. We’ll show you where we’d start.</p>
         <a class="more" href="contact.html?topic=website"><span>Talk to us</span><svg viewBox="0 0 9 14" aria-hidden="true" focusable="false"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -65,7 +118,9 @@
 <section class="stage section" aria-labelledby="ex">
   <div class="wrap">
     <div class="head"><h2 class="h2" id="ex">What it could look like on a phone.</h2><p class="lead">Three example designs for common kinds of business. Examples only, not client sites.</p></div>
-    <ul class="rail" style="--tile:var(--stage-tile)" tabindex="0" aria-label="Example designs (scrolls sideways)">
+  </div>
+  <div class="arc arc--phones" data-label="Example" style="--tile:var(--stage-tile)">
+    <ul class="rail arc-track" tabindex="0" aria-label="Example designs (use the arrow keys or drag)">
       <li><div class="phone" aria-hidden="true"><div class="phone-screen">
         <div class="ps-bar"><span>Your café</span><i></i></div>
         <img src="img/samples/example-cafe-food.webp" alt="" width="1000" height="750" loading="lazy" decoding="async">
@@ -111,12 +166,12 @@
         <li><a href="#not-in-preview">Ecommerce</a></li>
         <li><a href="#not-in-preview">Custom software</a></li></ul></nav>
       <nav aria-label="Company"><p class="footer-label">Company</p><ul>
-        <li><a href="#not-in-preview">About</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="#not-in-preview">Our process</a></li>
         <li><a href="work.html">Our work</a></li></ul></nav>
       <nav aria-label="Resources"><p class="footer-label">Resources</p><ul>
-        <li><a href="#not-in-preview">Insights</a></li>
-        <li><a href="#not-in-preview">FAQ</a></li></ul></nav>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="faq.html">FAQ</a></li></ul></nav>
       <nav aria-label="Get in touch"><p class="footer-label">Get in touch</p><ul>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="first-call.html">Free first call</a></li>
@@ -127,7 +182,7 @@
       <p>© Compass Digital</p>
       <ul><li><a href="#not-in-preview">Privacy</a></li><li><a href="#not-in-preview">Terms</a></li><li><a href="#not-in-preview">Cookies</a></li></ul>
     </div>
-    <p class="preview-note" id="not-in-preview" tabindex="-1">Design preview. Pages for Industries, About, Insights, the other five services and legal pages are not part of this preview. Photos marked “Sample photo” are free Unsplash photos standing in until we have our own.</p>
+    <p class="preview-note" id="not-in-preview" tabindex="-1">Design preview. Pages for the other five services, Our process and the legal pages are not part of this preview. Photos marked “Sample photo” are free Unsplash photos standing in until we have our own. Quotes marked “Sample quote” are for testing the layout only; they are not from real clients.</p>
   </div>
 </footer>
 </body>

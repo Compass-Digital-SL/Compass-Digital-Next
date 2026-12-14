@@ -1,6 +1,6 @@
 # Compass Digital — new website
 
-**Project.** Compass Digital's new site (compassdigital.space): very fast, premium, plain-language, keeps search rankings, sends every enquiry to our own CRM. Audience: Sri Lankan business owners, many not technical — plain labels, at most 6 top-level menu items, one clear "talk to us" action per page.
+**Project.** Compass Digital's new site (compassdigital.space): very fast, premium, plain-language, keeps search rankings, sends every enquiry through one hand-off point so a CRM can be connected later (no CRM is built), and has an admin dashboard for content (blog, work, testimonials). **Plan changes since the Jira plan are in `docs/PLAN-CHANGES.md`; read it before starting any step.** Audience: Sri Lankan business owners, many not technical — plain labels, at most 6 top-level menu items, one clear "talk to us" action per page.
 
 **Stack.** Next.js App Router, TypeScript strict, pnpm, Tailwind v4 with tokens in `src/styles/tokens.css`, Vitest, Playwright + axe, Lighthouse CI, Node 22. Server Components and static rendering by default. No new runtime dependency without asking me.
 
