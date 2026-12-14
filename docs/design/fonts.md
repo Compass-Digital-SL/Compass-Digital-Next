@@ -51,4 +51,10 @@ The system-ui zero-download stack (SF on Apple, Segoe UI on Windows, Roboto on A
 
 ## Decision
 
-**Awaiting Harsha's choice** (open `design-preview/fonts.html` on laptop and phone). Record the chosen font here once decided.
+**Chosen: General Sans** (Harsha, 2026-12-14) — https://www.fontshare.com/fonts/general-sans
+
+- Licence: Fontshare **ITF Free Font License** — free to use and self-host on our commercial site; **do not redistribute the font files** as a standalone download.
+- Weights available/used: 300 / 400 / 500 / 700 (300 for the light "digital" wordmark, 400 body, 500/700 headings & buttons). woff2 ≈ 66 KB for 400/500/700.
+- Scripts: Latin only — no Sinhala/Tamil (none needed per keywords.md; pair a Noto face later if that changes).
+- Source files already self-hosted at `design-preview/fonts/general-sans/*.woff2`.
+- For 152.6: load with `next/font/local` (self-hosted woff2, only these weights, `font-display: swap`, size-adjusted fallback). Not via Google Fonts — General Sans isn't on Google Fonts.
