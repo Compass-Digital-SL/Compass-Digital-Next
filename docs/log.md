@@ -8,3 +8,5 @@
 - 2026-12-14 44.3: Target keywords & page plan (keywords.md, plan-raw.md); nav/footer; English-only; Sri Lanka-first (market decision still open).
 
 - 2026-12-14 152.1 Brand idea: True north chosen; brand-story.md + logos in public/brand/.
+
+- 2026-12-14 152.2 Font shortlist: 9 candidates licence-checked + self-hosted woff2, design-preview/fonts.html specimen, docs/design/fonts.md (recommend Onest). Awaiting Harsha font choice.

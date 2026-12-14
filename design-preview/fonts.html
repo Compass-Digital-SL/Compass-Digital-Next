@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compass Digital — font shortlist</title>
+<style>
+  /* ---- Self-hosted candidates (local woff2, no CDN) ---- */
+  @font-face{font-family:Geist;src:url("fonts/geist-sans/geist-sans-300.woff2") format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:Geist;src:url("fonts/geist-sans/geist-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Geist;src:url("fonts/geist-sans/geist-sans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Geist;src:url("fonts/geist-sans/geist-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  @font-face{font-family:Inter;src:url("fonts/inter/inter-300.woff2") format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:Inter;src:url("fonts/inter/inter-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Inter;src:url("fonts/inter/inter-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Inter;src:url("fonts/inter/inter-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  @font-face{font-family:Manrope;src:url("fonts/manrope/manrope-300.woff2") format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:Manrope;src:url("fonts/manrope/manrope-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Manrope;src:url("fonts/manrope/manrope-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Manrope;src:url("fonts/manrope/manrope-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans/instrument-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans/instrument-sans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans/instrument-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  @font-face{font-family:"Hanken Grotesk";src:url("fonts/hanken-grotesk/hanken-grotesk-300.woff2") format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:"Hanken Grotesk";src:url("fonts/hanken-grotesk/hanken-grotesk-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Hanken Grotesk";src:url("fonts/hanken-grotesk/hanken-grotesk-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Hanken Grotesk";src:url("fonts/hanken-grotesk/hanken-grotesk-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  @font-face{font-family:Onest;src:url("fonts/onest/onest-300.woff2") format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:Onest;src:url("fonts/onest/onest-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Onest;src:url("fonts/onest/onest-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Onest;src:url("fonts/onest/onest-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  @font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-grotesk/schibsted-grotesk-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-grotesk/schibsted-grotesk-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Schibsted Grotesk";src:url("fonts/schibsted-grotesk/schibsted-grotesk-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  @font-face{font-family:Satoshi;src:url("fonts/satoshi/satoshi-300.woff2") format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:Satoshi;src:url("fonts/satoshi/satoshi-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Satoshi;src:url("fonts/satoshi/satoshi-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Satoshi;src:url("fonts/satoshi/satoshi-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  @font-face{font-family:"General Sans";src:url("fonts/general-sans/general-sans-300.woff2") format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:"General Sans";src:url("fonts/general-sans/general-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"General Sans";src:url("fonts/general-sans/general-sans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"General Sans";src:url("fonts/general-sans/general-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  :root{--ink:#000;--paper:#fff;--line:#e4e4e4;--muted:#6b6b6b;--accent:#ff0000}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 20px 96px}
+  header.page{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:8px}
+  .page h1{font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+  .page p{max-width:60ch;color:var(--muted);margin:0 0 6px;font-size:15px}
+  .page .reading{color:var(--ink);font-size:14px;margin-top:14px}
+  .legend{font-size:13px;color:var(--muted);margin-top:10px}
+  .legend b{color:var(--ink)}
+
+  .card{border-bottom:1px solid var(--line);padding:40px 0}
+  .card .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:22px}
+  .card .meta .idx{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+  .card .meta .name{font-size:15px;font-weight:600}
+  .card .meta .lic{font-size:12px;color:var(--muted)}
+  .card .meta .lic a{color:var(--muted)}
+
+  /* specimen, rendered in the card's font */
+  .spec{/* font-family set per-card */}
+  .wordmark{font-size:clamp(30px,6vw,46px);letter-spacing:-.01em;line-height:1;margin:0 0 4px}
+  .wordmark .b{font-weight:700}
+  .wordmark .l{font-weight:300;color:var(--muted)}
+  .headline{font-size:clamp(22px,4.2vw,30px);font-weight:600;letter-spacing:-.015em;line-height:1.15;margin:20px 0 10px;max-width:22ch}
+  .para{font-size:16px;font-weight:400;max-width:56ch;margin:0 0 18px}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+       background:var(--ink);color:var(--paper);border:0;border-radius:6px;font:inherit;font-weight:500;font-size:15px;cursor:pointer}
+  .readout{font-weight:500;font-size:15px;color:var(--muted)}
+  /* brand red only on large/bold display text: #FF0000 on white meets AA (3:1) for large text, not for body */
+  .readout .n{color:var(--accent);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+  .nums{font-variant-numeric:tabular-nums;font-weight:400;font-size:20px;letter-spacing:.01em;margin-top:14px}
+  .note{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;color:var(--muted);
+        margin-top:20px;line-height:1.55;max-width:70ch}
+  .note b{color:var(--ink);font-weight:600}
+  .warn{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <h1>Font shortlist — a calm, premium feel</h1>
+    <p>We can't self-host Apple's SF&nbsp;Pro or Microsoft's Segoe&nbsp;UI on a public site. Below are licensed fonts that feel close, each shown with our wordmark style (<b>compass</b> bold + digital light), a headline, body text, a button, the <b>000° N</b> heading readout, and figures. All files are self-hosted locally — no Google&nbsp;Fonts link.</p>
+    <p class="legend"><b>Licence key:</b> OFL&nbsp;= SIL Open Font License 1.1 (free, self-host on a commercial site). ITF&nbsp;FFL&nbsp;= Fontshare free licence (free commercial + self-host; stricter on re-sharing the files).</p>
+    <p class="reading">Read each block as if it were our homepage. Ask: does it feel steady and premium, or busy? Sizes shown are the woff2 total for the 400&nbsp;/&nbsp;500&nbsp;/&nbsp;700 we'd ship (Latin subset where available).</p>
+  </header>
+
+  <!-- 1 Geist -->
+  <section class="card spec" style="font-family:Geist">
+    <div class="meta"><span class="idx">01</span><span class="name">Geist</span><span class="lic">OFL&nbsp;· <a href="https://github.com/vercel/geist-font">vercel/geist-font</a></span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>Geist</b> (Vercel). Neutral, modern, a touch technical. Weights 300/400/500/700. <b>woff2 ≈ 101&nbsp;KB</b> (heaviest here). Latin only — no Sinhala/Tamil. Pairs cleanly with the grotesque wordmark; reads a little "developer tool".</p>
+  </section>
+
+  <!-- 2 Inter -->
+  <section class="card spec" style="font-family:Inter">
+    <div class="meta"><span class="idx">02</span><span class="name">Inter</span><span class="lic">OFL&nbsp;· <a href="https://github.com/rsms/inter">rsms/inter</a></span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>Inter</b>. Safe, highly legible UI workhorse. Weights 300/400/500/700. <b>woff2 ≈ 71&nbsp;KB</b>. Latin only. <span class="warn">Impeccable flags Inter as an "overused" font</span> — if we pick it, we do so on purpose and record an ignore.</p>
+  </section>
+
+  <!-- 3 Manrope -->
+  <section class="card spec" style="font-family:Manrope">
+    <div class="meta"><span class="idx">03</span><span class="name">Manrope</span><span class="lic">OFL&nbsp;· <a href="https://github.com/sharanda-m/manrope">sharanda-m/manrope</a></span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>Manrope</b>. Semi-rounded geometric; quiet and friendly without being soft. Weights 300/400/500/700. <b>woff2 ≈ 42&nbsp;KB</b> (lightest). Latin only. Rounds pair well with the geometric "N" mark.</p>
+  </section>
+
+  <!-- 4 Instrument Sans -->
+  <section class="card spec" style="font-family:'Instrument Sans'">
+    <div class="meta"><span class="idx">04</span><span class="name">Instrument Sans</span><span class="lic">OFL&nbsp;· <a href="https://github.com/Instrument/instrument-sans">Instrument/instrument-sans</a></span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>Instrument Sans</b>. Slightly condensed grotesque; confident headlines, efficient on a line. Weights 400/500/700 (<b>no 300</b> — wordmark "digital" would use 400). <b>woff2 ≈ 50&nbsp;KB</b>. Latin only.</p>
+  </section>
+
+  <!-- 5 Hanken Grotesk -->
+  <section class="card spec" style="font-family:'Hanken Grotesk'">
+    <div class="meta"><span class="idx">05</span><span class="name">Hanken Grotesk</span><span class="lic">OFL&nbsp;· <a href="https://github.com/marcologous/hanken-grotesk">marcologous/hanken-grotesk</a></span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>Hanken Grotesk</b>. Warm neutral grotesque, close in spirit to Segoe UI. Weights 300/400/500/700. <b>woff2 ≈ 40&nbsp;KB</b>. Latin only. Strong match for the existing wordmark.</p>
+  </section>
+
+  <!-- 6 Onest -->
+  <section class="card spec" style="font-family:Onest">
+    <div class="meta"><span class="idx">06</span><span class="name">Onest</span><span class="lic">OFL&nbsp;· <a href="https://github.com/simpals/onest">simpals/onest</a> · added by Claude</span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>Onest</b>. Humanist sans designed to feel close to SF&nbsp;Pro — calm, readable, premium. Weights 300/400/500/700. <b>woff2 ≈ 45&nbsp;KB</b>. Latin only. My pick for the Apple-like feel.</p>
+  </section>
+
+  <!-- 7 Schibsted Grotesk -->
+  <section class="card spec" style="font-family:'Schibsted Grotesk'">
+    <div class="meta"><span class="idx">07</span><span class="name">Schibsted Grotesk</span><span class="lic">OFL&nbsp;· <a href="https://github.com/schibsted/grotesk">schibsted/grotesk</a> · added by Claude</span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>Schibsted Grotesk</b>. Editorial grotesque with more character in the headlines. Weights 400/500/700 (<b>no 300</b>). <b>woff2 ≈ 73&nbsp;KB</b>. Latin only. Premium, but a touch more "designed" than SF.</p>
+  </section>
+
+  <!-- 8 Satoshi -->
+  <section class="card spec" style="font-family:Satoshi">
+    <div class="meta"><span class="idx">08</span><span class="name">Satoshi</span><span class="lic">ITF&nbsp;FFL&nbsp;· <a href="https://www.fontshare.com/fonts/satoshi">fontshare.com/fonts/satoshi</a></span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>Satoshi</b> (Fontshare). Clean geometric grotesque, popular for premium startups. Weights 300/400/500/700. <b>woff2 ≈ 75&nbsp;KB</b> (not subset). Latin only. <span class="warn">ITF licence: fine to self-host on our site, but don't redistribute the files.</span></p>
+  </section>
+
+  <!-- 9 General Sans -->
+  <section class="card spec" style="font-family:'General Sans'">
+    <div class="meta"><span class="idx">09</span><span class="name">General Sans</span><span class="lic">ITF&nbsp;FFL&nbsp;· <a href="https://www.fontshare.com/fonts/general-sans">fontshare.com/fonts/general-sans</a></span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>General Sans</b> (Fontshare). Quiet, neutral, very close to the Segoe UI feel. Weights 300/400/500/700. <b>woff2 ≈ 66&nbsp;KB</b>. Latin only. <span class="warn">ITF licence: self-host on our site is fine; don't redistribute the files.</span></p>
+  </section>
+
+  <!-- 10 System UI -->
+  <section class="card spec" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+    <div class="meta"><span class="idx">10</span><span class="name">System UI stack (zero download)</span><span class="lic">no licence — native OS fonts</span></div>
+    <p class="wordmark"><span class="b">compass</span><span class="l">&nbsp;digital</span></p>
+    <h2 class="headline">When your business feels lost online, we point to one clear direction.</h2>
+    <p class="para">We build fast, honest websites for Sri Lankan businesses. Fixed quotes, no surprises, and a free 30-minute first call to talk it through — in plain language, start to finish.</p>
+    <div class="row"><button class="btn">Talk to us</button><span class="readout">Heading <span class="n">000° N</span> — true north</span></div>
+    <p class="nums">0123456789 — Rs 45,000 · +94 11 234 5678 · 30 min</p>
+    <p class="note"><b>System-ui stack.</b> Shows <b>SF Pro on this Apple device / Segoe UI on Windows / Roboto on Android</b>. <b>0&nbsp;KB, fastest possible, no CLS.</b> Trade-off: the site looks different on every device and we can't control the exact feel — so this card renders differently depending on what you're reading it on. Includes native Sinhala/Tamil if the device has it.</p>
+  </section>
+
+</div>
+</body>
+</html>
