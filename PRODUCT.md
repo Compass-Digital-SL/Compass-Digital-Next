@@ -16,7 +16,7 @@ Business owners in Sri Lanka — shops, restaurants and cafes, travel and touris
 
 ## Product Purpose
 
-compassdigital.space is Compass Digital's own website. It explains the six services in plain language, shows sample work, and turns a visit into a conversation ("Talk to us": contact form, WhatsApp, phone, email, free 30-minute first call). Every enquiry goes into Compass Digital's own CRM. Success: more real enquiries from business owners, while keeping the old site's search rankings.
+compassdigital.space is Compass Digital's own website. It explains the six services in plain language, shows sample work, and turns a visit into a conversation ("Talk to us": contact form, WhatsApp, phone, email, free 30-minute first call). Every enquiry goes through one lead hand-off point so a CRM can be connected later — no CRM is built (plan change 2026-12-15; `docs/PLAN-CHANGES.md`). A content admin dashboard (COMDIGIT-161) manages blog/insights, our work and testimonials. Success: more real enquiries from business owners, while keeping the old site's search rankings.
 
 ## Positioning
 
