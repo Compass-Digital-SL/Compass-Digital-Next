@@ -6,3 +6,5 @@
 - 2026-12-14 44.2 URL-map decisions resolved (keep slugs, 6 redirects, 2x410, get-a-quote indexable).
 
 - 2026-12-14 44.3: Target keywords & page plan (keywords.md, plan-raw.md); nav/footer; English-only; Sri Lanka-first (market decision still open).
+
+- 2026-12-14 152.1 Brand idea: True north chosen; brand-story.md + logos in public/brand/.
