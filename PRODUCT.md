@@ -44,6 +44,7 @@ Visitors mostly arrive from Google searches (often on a phone) or from a WhatsAp
 - Live-site line kept: "Find your way forward".
 - Brand colours: black #000000, white #FFFFFF, red #FF0000 as a sparing accent. Mostly white pages; a dark theme should also exist.
 - Font: General Sans, self-hosted (`docs/design/fonts.md`).
+- Look (Harsha, 2026-12-15, 152.4 round 1): premium, "just like Apple", also likes OnePlus. Product-launch style pages: black stages and light tiles in turn, very large calm type, big photography. Apple and OnePlus product pages set the quality bar; our own colours, font and compass stay.
 - Voice: plain, calm, confident; lead with the customer's problem. Words to avoid are listed in brand-story.md.
 
 ## Evidence on Hand
