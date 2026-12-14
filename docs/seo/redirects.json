@@ -1,11 +1,8 @@
 [
-  { "source": "/services/website-design-and-development/", "destination": "/services/website-design/", "permanent": true },
-  { "source": "/services/mobile-app-development/", "destination": "/services/mobile-apps/", "permanent": true },
-  { "source": "/services/ecommerce-websites/", "destination": "/services/ecommerce/", "permanent": true },
   { "source": "/insights/category/websites/", "destination": "/insights/", "permanent": true },
   { "source": "/insights/category/seo/", "destination": "/insights/", "permanent": true },
   { "source": "/insights/category/pos-payments/", "destination": "/insights/", "permanent": true },
   { "source": "/insights/industry/travel-and-tourism/", "destination": "/industries/travel-and-tourism/", "permanent": true },
-  { "source": "/insights/service/website-design-and-development/", "destination": "/services/website-design/", "permanent": true },
+  { "source": "/insights/service/website-design-and-development/", "destination": "/services/website-design-and-development/", "permanent": true },
   { "source": "/feed/", "destination": "/insights/", "permanent": true }
 ]

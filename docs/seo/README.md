@@ -41,33 +41,33 @@ nothing regressed after launch.
 - **Redirects:** `docs/seo/redirects.json` — 9 × 301, no chains, all trailing-slash.
 
 ### Counts
-25 pages kept at the same slug · 6 × 301 (3 slug trims + 2 thin-archive taxonomy +
-1 feed) · 3 thin category archives → `/insights/` (301) · 2 × 410 (`/search/`,
-`/comments/feed/`) · 1 noindex keep (`/thank-you/`) · 16 query-string filter/prefill
-variants (canonical to their base page — not indexed, no redirect).
+28 pages kept at the same slug · 6 × 301 (3 category archives → `/insights/`, 1 industry +
+1 service taxonomy → matching page, 1 feed) · 2 × 410 (`/search/`, `/comments/feed/`) ·
+1 noindex keep (`/thank-you/`) · 16 query-string filter/prefill variants (canonical to their
+base page — not indexed, no redirect).
 
 ### Trailing-slash policy
 **Trailing slash on every URL** (`next.config` `trailingSlash: true`). Every indexed URL
 today ends in `/`, so this keeps them byte-identical and avoids a site-wide redirect.
 All `redirects.json` sources and destinations use the trailing slash to prevent chains.
 
-### URL decisions — things I was unsure about (for Harsha)
-1. **Slug trims (3).** `website-design-and-development → website-design`,
-   `mobile-app-development → mobile-apps`, `ecommerce-websites → ecommerce`. Each is a 301,
-   so ranking is preserved, but it does change an indexed URL. **OK to trim, or keep the old
-   slugs?** (If keep, delete those 3 rows from redirects.json and set the map rows to `keep`.)
-2. **Thin taxonomy archives (5).** WP category/industry/service archives (~310 words,
-   "Category: Websites" titles). Not rebuilt as indexable pages; 301'd to the closest real
-   page (categories → `/insights/`; the two single-topic ones → their industry/service page).
-   This matches baseline issue #4. **Agree?**
-3. **`/feed/`.** 301'd to `/insights/` for now. Alternative: publish a real RSS feed on the
-   new site and keep `/feed/` live. **Do we want an RSS feed?**
-4. **Pages I'd drop (410) — please confirm:** `/comments/feed/` (WP comments feed; the new
-   site has no comments) and `/search/` (already a 404/noindex WP search page). Neither is a
-   content page; neither should keep traffic. **OK to let both return 410?**
-5. **`/get-a-quote/` robots conflict** (baseline #2): it's indexable and in the sitemap yet
-   `Disallow`ed in robots.txt. Kept at the same URL; the build (task 157) must make robots +
-   sitemap agree — decide whether `/get-a-quote/` is indexable or excluded from both.
-6. **No Search Console access**, so any *old* indexed URL that no longer appears in the
-   sitemap or internal links can't be seen here. Pull the GSC indexed-pages list before
-   launch and add any extras to this map.
+### URL decisions — resolved (best-practice defaults; owner deferred the call, 2026-12-14)
+1. **Keep every existing page slug — no trims.** The verbose slugs
+   (`website-design-and-development`, `mobile-app-development`, `ecommerce-websites`) already
+   rank and carry extra keywords. Migration rule: don't change a working URL without a reason.
+   Zero ranking risk, no redirects to maintain.
+2. **Thin taxonomy archives (5) → 301 to the closest real page.** Categories → `/insights/`;
+   the single industry/service archives → their matching `/industries/` / `/services/` page.
+   Matches baseline issue #4 (don't rebuild thin archives as indexable).
+3. **`/feed/` → 301 to `/insights/`.** No real RSS value for a small-business site; not worth
+   the build/maintenance. Revisit only if a content/newsletter programme starts.
+4. **`/comments/feed/` and `/search/` → 410 (gone).** WP-only, no content value; a 410 tells
+   Google to drop them cleanly. Neither is indexed today.
+5. **`/get-a-quote/` → make it indexable.** Remove the robots `Disallow`, keep it in the
+   sitemap (build task 157). It's the main "talk to us" page, so let it rank for quote/pricing
+   searches instead of hiding it. Fixes the robots↔sitemap conflict (baseline #2).
+
+### Still needs a human before launch
+- **No Search Console access**, so any *old* indexed URL that no longer appears in the sitemap
+  or internal links is invisible here. Pull the GSC indexed-pages list before launch and add
+  any extras to this map so nothing 404s.
