@@ -10,3 +10,4 @@
 - 2026-12-14 152.1 Brand idea: True north chosen; brand-story.md + logos in public/brand/.
 
 - 2026-12-14 152.2 Font shortlist: 9 candidates licence-checked + self-hosted woff2, design-preview/fonts.html specimen, docs/design/fonts.md (recommend Onest). Awaiting Harsha font choice.
+- 2026-12-14 152.3 Clickable design preview: PRODUCT.md (impeccable init), surface brief, docs/design/references.md (Apple/Vercel/Notion structure only), 5 static screens in design-preview/ (home, website-design service, our work, free first call, contact), CSS needle-settle moment (JS spring, reduced-motion safe), photo-list.md. Picker kept below hero, main action "Talk to us", contacts confirmed by Harsha.

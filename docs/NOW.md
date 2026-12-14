@@ -1,7 +1,7 @@
-Last finished step: 152.2
-Next step: 152.3
+Last finished step: 152.3
+Next step: 152.4
 Status: done
-PR: https://github.com/Compass-Digital-SL/Compass-Digital-Next/pull/6
-What changed: Font shortlist. 9 candidates checked for licence (all self-hostable: 7 OFL + Satoshi/General Sans ITF), woff2 downloaded locally to design-preview/fonts/. Built design-preview/fonts.html specimen (wordmark style, headline, body, button, 000° N readout, figures) + system-ui option; auditor screenshots at 390/1440 in design-preview/screens/fonts/. docs/design/fonts.md recommends Onest (runner-up Hanken Grotesk).
-Open questions: Font chosen — General Sans (Fontshare, ITF licence: self-host OK, don't redistribute files). Branch protection on main still to set (GitHub; CI checks added at 153.2). Target market (Sri Lanka vs worldwide) still undecided.
-Waiting on Harsha for: font choice (this step). Plus earlier: real phone/address/email; team names/bios; real LKR prices; confirm CeylonPrivé testimonial + case-study facts; real photos; sameAs profiles; showcase sample sites; Vercel account (153.4); CRM choices (160.x).
+PR: https://github.com/Compass-Digital-SL/Compass-Digital-Next/pull/7
+What changed: Clickable design preview in design-preview/ (home, Website design service, Our work, Free first call, Contact), served with `npx serve design-preview -l 3333`. PRODUCT.md from /impeccable init; docs/design/references.md (Apple/Vercel/Notion, structure only); docs/design/photo-list.md. One immersive moment: the hero compass needle settles on N on load (reduced-motion safe, no layout shift, no GSAP). Main action on every page: "Talk to us". "Pick your problem" sits below the hero; picking one shows its heading, the matching service and a WhatsApp link with the topic pre-typed.
+Open questions: Design preview not approved yet (152.4 repeats until Harsha says "approved"). Copy on the free-call page ("what happens on the call") is draft and needs confirming. Header "Talk to us" button hides below 480 px (hero button carries it); OK? Impeccable detector: 27 "cramped padding" warnings are false positives on hairline-ruled lists (record ignores in 152.4). Branch protection on main still to set (GitHub; CI checks added at 153.2). Target market: Sri Lanka first, one line says we also work with clients abroad.
+Waiting on Harsha for: approval of the design preview (152.4); list of sample sites to show (name, industry, URL); real photos (docs/design/photo-list.md); confirmed client quote and case-study facts; real LKR prices; physical address; team names/bios; sameAs profiles; Vercel account (153.4); CRM choices (160.x).
