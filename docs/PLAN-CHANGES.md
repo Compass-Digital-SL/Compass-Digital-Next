@@ -4,6 +4,27 @@ Decisions that change the Jira build plan (COMDIGIT-119). Jira was updated to ma
 
 ---
 
+## 2026-12-15 — Defer Vercel hosting (153.4) and continuous deployment (153.5)
+
+**Decision (owner):** Keep building the site **locally** for now and connect Vercel **later, closer to launch**. Deployment was skipped at the point it came up in the order (right after 153.3).
+
+**Why:** The Next.js app already runs locally (scaffolded in 153.1), so every page, style, test and most form logic can be built without a live deploy. The only manual blocker was authorising the Vercel GitHub app on the `Compass-Digital-SL` org; the owner chose to postpone that rather than pause local momentum.
+
+**What this changes:**
+
+| Step | Status |
+|------|--------|
+| **153.4** Connect Vercel (preview deploys) | **Deferred.** Not done. Vercel account `infocompassdigital-1623` (`info.compassdigital@gmail.com`, Hobby plan) exists and the Vercel MCP is connected, but no project was created and GitHub is **not** yet linked to Vercel. |
+| **153.5** Continuous deployment (needs 153.4) | **Deferred** with it. |
+
+**Order change:** after **153.3**, the next step is **152.6** (skip 153.4 and 153.5 for now). Resume 153.4 → 153.5 before the steps that truly need a live deploy — **157.3** (old-URL redirects), **158.x** (forms/WhatsApp/analytics), **161.4** (publish flow, depends on 153.4) and **159** (launch QA).
+
+**What's lost while deferred:** no live PR preview URLs for phone-based review during page building (review locally / from screenshots instead).
+
+**To resume:** owner authorises the Vercel GitHub app on `Compass-Digital-SL` (grant access to `Compass-Digital-Next`), then run 153.4. Nothing from local work needs to change.
+
+---
+
 ## 2026-12-15 — No CRM build; add a content admin dashboard instead
 
 **Decision (owner):**
