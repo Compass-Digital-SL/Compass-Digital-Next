@@ -1,0 +1,105 @@
+# Security
+
+How this site is kept safe. Set up in COMDIGIT-153.3; every new form or API
+route must follow the checklist at the bottom.
+
+## HTTP security headers
+
+All headers are set in `next.config.ts` (`headers()`), so they apply to every
+response — pages, API routes and 404s alike. An e2e test
+(`e2e/security-headers.spec.ts`) asserts they are present on `/`, on a 404 and
+on `/admin`.
+
+| Header | Value | Why |
+|--------|-------|-----|
+| `Content-Security-Policy` | see below | Limits where scripts, styles, images, connections etc. may come from; the main defence against XSS and data exfiltration. |
+| `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload` | Forces HTTPS for two years, including subdomains; eligible for the browser preload list. |
+| `X-Content-Type-Options` | `nosniff` | Stops the browser guessing (and mis-running) a response's type. |
+| `X-Frame-Options` | `DENY` | No framing (clickjacking). Backs up `frame-ancestors 'none'` for old browsers. |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Sends only the origin to other sites, nothing cross-origin over HTTP. |
+| `Permissions-Policy` | camera, microphone, geolocation and other unused features all `()` | Switches off browser features the site does not use. |
+| `X-DNS-Prefetch-Control` | `off` | No implicit DNS prefetch to third parties. |
+
+`X-Powered-By` is disabled (`poweredByHeader: false`) so we don't advertise the
+framework version.
+
+## Content-Security-Policy, and why it is static (no nonce)
+
+```
+default-src 'self'; base-uri 'self';
+script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
+img-src 'self' data: blob:; font-src 'self'; connect-src 'self';
+manifest-src 'self'; media-src 'self'; worker-src 'self' blob:;
+object-src 'none'; frame-src 'none'; frame-ancestors 'none';
+form-action 'self'; upgrade-insecure-requests
+```
+
+**We deliberately do not use a per-request nonce.** A nonce changes on every
+request, which forces Next.js to render every page dynamically. That would break
+our static-by-default rendering and the speed budgets in
+`docs/perf/README.md` (Lighthouse 95+, LCP < 2.5 s). Instead we ship one strict
+policy that is byte-for-byte identical on every response, so pages stay
+statically cacheable.
+
+The one concession is `'unsafe-inline'` on `script-src` and `style-src`. The
+Next.js App Router emits small inline bootstrap/RSC-payload `<script>` tags whose
+contents differ per page, so without a nonce they can only be allowed by
+`'unsafe-inline'` (a fixed hash cannot match changing content). Everything else
+is pinned to `'self'`, and `object-src`/`frame-src`/`frame-ancestors` are fully
+locked down, so the realistic XSS surface stays small.
+
+**How to tighten later, if we accept dynamic rendering on some routes:** move to
+a nonce-based `script-src 'self' 'nonce-…' 'strict-dynamic'` via middleware for
+those routes only, keeping static routes on this policy. Revisit when analytics
+(an optional later task) or the content editor land.
+
+### How to add an allowed origin
+
+Only add an origin when the site genuinely loads from it (a font host, an
+analytics endpoint, an embedded media player). Edit the single
+`contentSecurityPolicy` array in `next.config.ts`:
+
+- script from `https://example.com` → add it to `script-src`
+- image/CDN → `img-src`
+- XHR/fetch/WebSocket target → `connect-src`
+- iframe you embed → `frame-src` (and remove `frame-src 'none'`)
+
+Add the **exact** origin, never a wildcard. Re-run `pnpm test:e2e` so the header
+test still passes, and note the reason here. Get owner approval before adding any
+third-party script, pixel or widget (CLAUDE.md hard rule).
+
+### The content admin (`/admin`)
+
+The admin dashboard (COMDIGIT-161) is a private, logged-in area. It is served
+with `X-Robots-Tag: noindex, nofollow` and `Cache-Control: no-store` so it is
+never indexed and signed-in pages are never cached. These headers are already in
+`next.config.ts`; task 161.3 adds the CSP allowances the chosen editor needs and
+records them here.
+
+## Secrets and environment variables
+
+- Secrets live **only** in environment variables (Vercel project settings for
+  deploys, a local untracked `.env.local` for development). Never in the repo.
+- `.env.example` lists variable **names only**, never values, and must stay in
+  sync with the schema in `src/env.schema.ts`.
+- Environment variables are validated once at startup with zod in `src/env.ts`
+  (`import "server-only"` keeps that module, and any secret, out of client
+  bundles). A misconfigured deployment fails fast with a readable error.
+- Server-side code imports the validated `env` from `src/env.ts`, never
+  `process.env` directly.
+- Only `NEXT_PUBLIC_`-prefixed variables are ever exposed to the browser; never
+  give a secret that prefix.
+
+## Checklist for every new form or API route
+
+1. **Validate on the server** with a zod schema. Never trust client input.
+2. **Rate limit** anything that writes, sends mail or hits a third party.
+3. **No secrets in client code** — read them through `src/env.ts` on the server;
+   add the name to `src/env.schema.ts` and `.env.example`.
+4. **No PII in logs** — don't log emails, phone numbers, messages or tokens.
+5. **Mark server modules** with `import "server-only"` so they can't leak to the
+   client.
+6. **No new third-party script, pixel or widget** without owner approval, and
+   add its origin to the CSP (above) when approved.
+7. Run `pnpm test` and `pnpm test:e2e`; `pnpm audit --prod` must show no
+   high/critical issues.
