@@ -103,3 +103,31 @@
   display: block;
   margin: 0;
 }
+
+/* Base-components section (152.7) */
+.sg__subhead {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  letter-spacing: var(--ls-h4);
+  margin-top: var(--s7);
+  margin-bottom: var(--s4);
+}
+.sg__cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-bottom: var(--s4);
+}
+.sg__onstage {
+  background: var(--stage);
+  border-radius: var(--r-sm);
+  padding: var(--s5);
+}
+.sg__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  max-width: var(--narrow);
+  margin-top: var(--s4);
+}

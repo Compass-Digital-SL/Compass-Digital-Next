@@ -1,0 +1,331 @@
+/*
+ * Base component styles (152.7). Tokens only (src/styles/tokens.css); no raw
+ * colours, sizes or timings except where DESIGN.md ## Components states one
+ * (button font-size 1.0625rem, control min-height 56px). Every interactive
+ * class carries visible focus, a >=44px target and no layout shift; hover
+ * transforms are reset under prefers-reduced-motion in globals.css.
+ */
+
+/* ===== Container (DESIGN.md ## Spacing and grid) ===== */
+.container {
+  width: 100%;
+  max-inline-size: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container.narrow {
+  max-inline-size: var(--narrow);
+}
+
+/* ===== Section (## Spacing and grid) ===== */
+.section {
+  padding-block: var(--section);
+}
+.section.tight {
+  padding-block: var(--section-tight);
+}
+.section.stage {
+  background: var(--stage);
+  color: var(--stage-ink);
+}
+.section.tileBg {
+  background: var(--tile);
+}
+
+/* ===== Headings & text (## Typography) ===== */
+.hero {
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+  font-weight: 500;
+}
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  font-weight: 500;
+}
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+  font-weight: 500;
+}
+.h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  letter-spacing: var(--ls-h4);
+  font-weight: 500;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  letter-spacing: var(--ls-lead);
+}
+.body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.small {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.tiny {
+  font-size: var(--fs-tiny);
+  line-height: var(--lh-body);
+}
+.muted {
+  color: var(--ink-2);
+}
+.stage .muted {
+  color: var(--stage-ink-2);
+}
+
+/* ===== Buttons (## Components: .btn) ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: var(--btn);
+  padding-inline: var(--s5);
+  border: 1px solid transparent;
+  border-radius: var(--pill);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.btn.sm {
+  min-height: var(--btn--sm);
+  padding-inline: var(--s4);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* primary = ink fill, bg text */
+.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink), var(--stage) 12%);
+  transform: translateY(-1px);
+}
+/* secondary = transparent, 1px ink border (ghost) */
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--tile);
+  transform: translateY(-1px);
+}
+/* text = no chrome; underline on hover */
+.text {
+  background: transparent;
+  color: var(--ink);
+  min-height: var(--btn--sm);
+  padding-inline: var(--s3);
+}
+.text:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* on the black stage: primary flips to light fill / stage text */
+.onStage.primary {
+  background: var(--stage-ink);
+  color: var(--stage);
+}
+.onStage.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--stage-ink), var(--stage) 8%);
+}
+.onStage.secondary {
+  color: var(--stage-ink);
+  border-color: var(--stage-ink);
+}
+.onStage.secondary:hover:not(:disabled) {
+  background: var(--stage-tile);
+}
+.onStage.text {
+  color: var(--stage-ink);
+}
+
+/* Visible focus on the black stage: the light ink, not the dark --focus
+   (DESIGN.md ## Components: ":focus-visible 2px outline, white on stages"). */
+.onStage:focus-visible,
+.stage :focus-visible,
+.cardDark :focus-visible {
+  outline-color: var(--stage-ink);
+}
+
+/* optional red dot (## Components) */
+.dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* ===== Links (## Components: .more / inline link) ===== */
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--ink-2);
+  transition: text-decoration-color 0.2s var(--ease);
+  border-radius: 2px;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--btn--sm);
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 2px;
+}
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chev {
+  transition: transform 0.2s var(--ease);
+}
+.more:hover .chev {
+  transform: translateX(3px);
+}
+
+/* ===== Card (## Components) ===== */
+.card {
+  background: var(--tile);
+  border-radius: var(--r-tile);
+  padding: var(--s6);
+}
+.card.cardDark {
+  background: var(--tile--dark);
+  color: var(--stage-ink);
+}
+
+/* ===== Forms (## Components: .form / .field) ===== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.label {
+  font-weight: 500;
+  font-size: var(--fs-small);
+}
+.req {
+  color: var(--ink);
+  margin-inline-start: 2px;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.control {
+  inline-size: 100%;
+  min-height: 56px;
+  padding-inline: var(--s4);
+  border: 1px solid var(--ink-2);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  caret-color: var(--accent);
+  transition: border-color 0.2s var(--ease);
+}
+.control::placeholder {
+  color: var(--ink-2);
+}
+.control[aria-invalid="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.textarea {
+  padding-block: var(--s3);
+  min-height: calc(56px * 2);
+  line-height: var(--lh-body);
+  resize: vertical;
+}
+.selectWrap {
+  position: relative;
+  display: flex;
+}
+.select {
+  appearance: none;
+  padding-inline-end: var(--s8);
+}
+.selectChev {
+  position: absolute;
+  inset-inline-end: var(--s4);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  min-height: var(--btn--sm);
+  padding-block: var(--s2);
+}
+.checkbox {
+  inline-size: 22px;
+  block-size: 22px;
+  margin-block-start: 2px;
+  accent-color: var(--ink);
+  flex: none;
+}
+.checkboxLabel {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.hint {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.errorMsg {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+.errorMsg::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
