@@ -1,0 +1,105 @@
+/* Styleguide-only layout. Internal reference page (noindex); uses tokens. */
+.sg {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: var(--s7) var(--gutter) var(--s9);
+}
+.sg__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+.sg__intro {
+  color: var(--ink-2);
+  max-width: var(--narrow);
+  margin-top: var(--s4);
+}
+.sg__section {
+  margin-top: var(--s9);
+}
+.sg__section > h2 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--rule);
+}
+.sg__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--grid-gap);
+  margin-top: var(--s5);
+}
+.sg__swatch {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.sg__chip {
+  height: 88px;
+}
+.sg__meta {
+  padding: var(--s3) var(--s4);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.sg__meta b {
+  font-weight: 500;
+}
+.sg__meta code {
+  color: var(--ink-2);
+}
+.sg__stage {
+  background: var(--stage);
+  color: var(--stage-ink);
+  border-radius: var(--r-tile);
+  padding: var(--s6);
+  margin-top: var(--s5);
+}
+.sg__stage .sg__meta code {
+  color: var(--stage-ink-2);
+}
+.sg__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s4) var(--s5);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sg__row:last-child {
+  border-bottom: 0;
+}
+.sg__row .sg__label {
+  flex: 0 0 auto;
+  min-width: 6rem;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+/* Neutral, not red: --accent is for needle/dots/caret/selection only
+   (DESIGN.md ## Colours). */
+.sg__bar {
+  background: var(--ink);
+  height: 12px;
+  border-radius: var(--pill);
+}
+.sg__focus {
+  min-height: var(--btn);
+  padding: 0 var(--s5);
+  border: 1px solid var(--ink);
+  border-radius: var(--pill);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+.sg__radius {
+  width: 100%;
+  height: 96px;
+  background: var(--tile);
+  border: 1px solid var(--rule);
+}
+.sg__specimen {
+  display: block;
+  margin: 0;
+}
