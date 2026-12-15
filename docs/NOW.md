@@ -1,7 +1,7 @@
-Last finished step: 152.6
-Next step: 152.7
+Last finished step: 152.7
+Next step: 154.1
 Status: done
-PR: https://github.com/Compass-Digital-SL/Compass-Digital-Next/pull/22 (152.6, open — not merged)
-What changed: DESIGN.md → src/styles/tokens.css (all tokens, mapped into Tailwind v4 @theme, defaults disabled, OS dark theme). General Sans 400/500 self-hosted via next/font/local (size-adjusted fallback, no layout shift). New /styleguide route (noindex, out of sitemap) showing every token + type style. Unit test asserts tokens.css covers every DESIGN.md token; e2e axe/console + screenshot tests pass; Impeccable audit 15/20, P1 (red spacing bars) fixed. next-generated AGENTS.md gitignored.
-Open questions: 153.4/153.5 still DEFERRED (resume before 157.3, 158.x, 161.4, 159). DESIGN.md ## Open unresolved: sound default, sample-site list, real client quotes, LKR prices, About/FAQ/team/address, docs/content/facts.md not created yet. Some /seo, /impeccable, /unslop slash skills may not run inside the sonnet auditor subagent; then the main session runs them and saves output to docs/reports/.
+PR: https://github.com/Compass-Digital-SL/Compass-Digital-Next/pull/23 (152.7, open — not merged; all CI green)
+What changed: Base UI components in src/components/ui/ (Container, Section, Heading, Text, Button, ButtonLink, Link, Card, form primitives) with one index.ts barrel. Server Components, tokens only (scoped CSS Module), visible focus incl. black stage, ≥44px targets, keyboard, no layout shift; links never buttons. All shown on /styleguide. Vitest tests per component + /styleguide axe. Audit P1/P2 fixes applied; critique in docs/reports/152.7-impeccable-critique.md.
+Open questions: 153.4/153.5 still DEFERRED (resume before 157.3, 158.x, 161.4, 159). /impeccable critique could not run inside the auditor subagent; main session ran the detector + synthesised the review and saved docs/reports/152.7-impeccable-critique.md. DESIGN.md ## Open still unresolved (sound default, sample-site list, real client quotes, LKR prices, About/FAQ/team/address; docs/content/facts.md not created yet).
 Waiting on Harsha for: Vercel GitHub-app authorisation (to resume 153.4); require-CI-checks branch protection on main (quality, e2e, lighthouse, security; leave report-only "design" unselected until 155.2); sample-site list; real client quotes; About story, team names/roles/photos, office address; FAQ answers; real photos; real LKR prices; sameAs profiles; content-admin choices (161.1).

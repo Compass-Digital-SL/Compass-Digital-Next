@@ -23,3 +23,4 @@
 - 2026-12-15 153.3: security headers + static CSP in next.config, server-only env validation (zod), /admin private (noindex/no-store), docs/security.md, header+env tests. PR #20, CI green.
 
 - 2026-12-15 152.6: DESIGN.md tokens → src/styles/tokens.css + Tailwind @theme; General Sans self-hosted (next/font/local); /styleguide route (noindex); token-coverage unit test + e2e axe/console/screenshot; Impeccable 15/20, P1 fixed.
+2026-12-15 — 152.7 base UI components (src/components/ui + barrel, /styleguide, tests). PR #23, CI green. Next: 154.1.
