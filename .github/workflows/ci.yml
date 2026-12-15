@@ -48,7 +48,7 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       # playwright.config webServer runs `pnpm build && pnpm start`.
       - run: pnpm test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
