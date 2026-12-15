@@ -19,3 +19,5 @@
 - 2026-12-15 — 153.1 Scaffolded the Next.js 16 app (App Router, TS strict, Tailwind v4, Vitest, Playwright+axe, Prettier). PR #10.
 
 - 2026-12-15 — 153.2: GitHub Actions CI (lint, typecheck, unit, e2e, Lighthouse budgets, prod audit, non-blocking Impeccable) + Dependabot + docs/perf/README.md. PR #11.
+
+- 2026-12-15 153.3: security headers + static CSP in next.config, server-only env validation (zod), /admin private (noindex/no-store), docs/security.md, header+env tests. PR #20, CI green.
