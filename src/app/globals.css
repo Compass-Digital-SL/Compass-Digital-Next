@@ -1,31 +1,92 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #000000;
-}
-
+/*
+ * Map our tokens into Tailwind v4 and disable the default palettes so
+ * utilities can only produce our design values (DESIGN.md ## Do and don't:
+ * "Use only the tokens above"). `inline` makes utilities emit var() refs, so
+ * the OS dark theme in tokens.css applies live.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* drop Tailwind's bundled scales — only our tokens remain */
+  --color-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+
+  /* Colours — light stage */
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-tile: var(--tile);
+  --color-tile-2: var(--tile-2);
+  --color-rule: var(--rule);
+  --color-focus: var(--focus);
+
+  /* Colours — black stage */
+  --color-stage: var(--stage);
+  --color-stage-tile: var(--stage-tile);
+  --color-stage-ink: var(--stage-ink);
+  --color-stage-ink-2: var(--stage-ink-2);
+  --color-stage-rule: var(--stage-rule);
+
+  /* Accent (needle / small marks only) */
+  --color-accent: var(--accent);
+
+  /* Typeface */
+  --font-sans: var(--font-sans);
+
+  /* Radii */
+  --radius-tile: var(--r-tile);
+  --radius-sm: var(--r-sm);
+  --radius-pill: var(--pill);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #000000;
-    --foreground: #ffffff;
-  }
+/* ===== Base elements (DESIGN.md ## Typography) ===== */
+html {
+  color-scheme: light dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+/* Accent is allowed for the text selection highlight (DESIGN.md ## Colours). */
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Visible focus everywhere (DESIGN.md ## Components / ## Do). */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* No motion that ignores the OS setting (DESIGN.md ## Motion / ## Do). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

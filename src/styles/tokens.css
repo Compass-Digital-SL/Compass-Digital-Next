@@ -1,0 +1,120 @@
+/*
+ * tokens.css — the only source of design values in code.
+ * Every token is taken verbatim from DESIGN.md; each group names its
+ * DESIGN.md section. Do not add values here that DESIGN.md does not record.
+ */
+
+:root {
+  /* ===== DESIGN.md ## Colours — Light stage (default) ===== */
+  --bg: #ffffff; /* Background */
+  --ink: #000000; /* Primary text — 21:1 on white */
+  --ink-2: #6e6e73; /* Secondary text — 5.1:1 on white */
+  --tile: #f5f5f7; /* Quiet section / surface */
+  --tile-2: #e8e8ed; /* Tile hover / chip border */
+  --rule: #d2d2d7; /* 1px dividers */
+  --focus: #0a0a0a; /* Focus ring (light stage) */
+
+  /* ===== DESIGN.md ## Colours — Black stage (fixed in both themes) ===== */
+  --stage: #000000; /* Stage background */
+  --stage-tile: #161617; /* Stage surface */
+  --stage-ink: #f5f5f7; /* Stage primary text — ~19:1 on black */
+  --stage-ink-2: #a1a1a6; /* Stage secondary text — 7.9:1 on black */
+  --stage-rule: #3a3a3c; /* Stage lines */
+
+  /* Other greys named in DESIGN.md ## Colours (decorative, not role text) */
+  --grey-tick: #86868b; /* compass major ticks, nav hover dot */
+  --grey-inner: #1d1d1f; /* compass inner ring, hero-foot top border */
+  --grey-laptop: #48484a; /* laptop base highlight */
+
+  /* ===== DESIGN.md ## Colours — Accent =====
+     Needle, dots, countdown ring, caret, selection highlight ONLY.
+     Never text, never large fills. */
+  --accent: #ff0000;
+
+  /* ===== DESIGN.md ## Typography — type scale ===== */
+  --fs-hero: clamp(3rem, 1.1rem + 8.2vw, 6rem);
+  --fs-h2: clamp(2.25rem, 1.3rem + 4vw, 4.5rem);
+  --fs-h3: clamp(1.625rem, 1.25rem + 1.4vw, 2.5rem);
+  --fs-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-lead: clamp(1.1875rem, 1rem + 0.8vw, 1.625rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-tiny: 0.75rem;
+
+  /* Line-heights paired with the scale (DESIGN.md ## Typography table) */
+  --lh-hero: 1.02;
+  --lh-h2: 1.04;
+  --lh-h3: 1.1;
+  --lh-h4: 1.2;
+  --lh-lead: 1.38;
+  --lh-body: 1.5;
+  --lh-small: 1.45;
+
+  /* Letter-spacing paired with the scale (DESIGN.md ## Typography table) */
+  --ls-hero: -0.045em;
+  --ls-h2: -0.04em;
+  --ls-h3: -0.03em;
+  --ls-h4: -0.015em;
+  --ls-lead: -0.01em;
+  --ls-heading: -0.025em; /* base heading tracking */
+
+  /* ===== DESIGN.md ## Spacing and grid — 8px base scale ===== */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 128px;
+
+  --section: clamp(80px, 3rem + 7vw, 160px); /* vertical rhythm */
+  --section-tight: calc(var(--section) * 0.6); /* tight variant ×0.6 */
+  --gutter: clamp(20px, 4vw, 48px); /* page inline padding */
+  --max: 1280px; /* content width */
+  --narrow: 820px; /* heads, prose */
+  --grid-gap: clamp(12px, 1.2vw, 20px); /* 12-col tile wall gap */
+
+  /* ===== DESIGN.md ## Radii and shadows ===== */
+  --r-tile: clamp(20px, 1rem + 1vw, 30px); /* tiles, cards, media, forms */
+  --r-sm: 14px; /* inputs, small result cards */
+  --pill: 999px; /* buttons, chips, tags */
+  --nav-h: 68px; /* sticky header height */
+
+  /* Shadows are almost absent (flat, minimalist). Only mockups use one. */
+  --shadow-phone: 0 1px 0 1px #2c2c2e, 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+
+  /* ===== DESIGN.md ## Motion ===== */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); /* house easing */
+  --ease-overshoot: cubic-bezier(0.34, 1.45, 0.64, 1); /* cute overshoot */
+  --arc-auto: 7000ms; /* quotes auto-turn interval */
+
+  /* ===== DESIGN.md ## Components — component-level tokens ===== */
+  --tile--dark: var(--stage-tile); /* dark tile variant */
+  --btn: 48px; /* button min-height */
+  --btn--sm: 44px; /* small button min-height */
+
+  /* Typeface (self-hosted via next/font/local; see src/fonts/general-sans.ts).
+     next/font sets --font-general-sans on <html>; this is the resolved stack. */
+  --font-sans: var(--font-general-sans), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/*
+ * DESIGN.md ## Theme — full dark theme follows the visitor's OS setting:
+ * white pages become black, ink becomes #F5F5F7. The black "stage" tokens
+ * above stay fixed (they are forced-dark in both themes).
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --ink: #f5f5f7;
+    --ink-2: #a1a1a6;
+    --tile: #161617;
+    --tile-2: #3a3a3c;
+    --rule: #3a3a3c;
+    --focus: #ffffff;
+  }
+}

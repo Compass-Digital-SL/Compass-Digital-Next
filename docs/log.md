@@ -21,3 +21,5 @@
 - 2026-12-15 — 153.2: GitHub Actions CI (lint, typecheck, unit, e2e, Lighthouse budgets, prod audit, non-blocking Impeccable) + Dependabot + docs/perf/README.md. PR #11.
 
 - 2026-12-15 153.3: security headers + static CSP in next.config, server-only env validation (zod), /admin private (noindex/no-store), docs/security.md, header+env tests. PR #20, CI green.
+
+- 2026-12-15 152.6: DESIGN.md tokens → src/styles/tokens.css + Tailwind @theme; General Sans self-hosted (next/font/local); /styleguide route (noindex); token-coverage unit test + e2e axe/console/screenshot; Impeccable 15/20, P1 fixed.
