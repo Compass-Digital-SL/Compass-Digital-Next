@@ -15,3 +15,5 @@
 2026-12-15 152.4 Review round 2: quieter cursor-following compass sunk into the hero strip, curved carousels with labelled sample quotes (auto-turn, pause/play ring), breadcrumbs, compass sounds with toggle, bigger header/logo, hover touches, laptop lids and paged public test sites on Our work, new Services/Industries/About/Insights/FAQ pages, picker rework, no fake buttons; audits (degraded) and 40 screenshots in docs/design/review-round-2.md; footer tap targets, chip hover jump and services heading order fixed. Plan change (CRM dropped, COMDIGIT-161) committed with it.
 
 - 2026-12-15 152.5: DESIGN.md written from approved preview; PRODUCT.md updated for CRM-dropped plan change. PR #9.
+
+- 2026-12-15 — 153.1 Scaffolded the Next.js 16 app (App Router, TS strict, Tailwind v4, Vitest, Playwright+axe, Prettier). PR #10.
