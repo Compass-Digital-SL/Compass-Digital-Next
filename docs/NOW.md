@@ -1,7 +1,7 @@
-Last finished step: 153.1
-Next step: 153.2
+Last finished step: 153.2
+Next step: 153.3
 Status: done
-PR: https://github.com/Compass-Digital-SL/Compass-Digital-Next/pull/10
-What changed: Scaffolded the Next.js 16 App Router app (TS strict + noUncheckedIndexedAccess, Tailwind v4, src/, pnpm) with Prettier, Vitest + Testing Library unit tests, Playwright + axe e2e, the dev/build/start/lint/typecheck/test/test:e2e/format scripts, a minimal single-H1 home page (starter assets removed), .nvmrc + engines Node 22, and the first graphify code map. All local checks pass; no CI yet.
-Open questions: No CI workflow yet — 153.2 adds GitHub Actions + Lighthouse budgets, then protect main / require the CI checks (GitHub setting, not changeable from here). DESIGN.md ## Open still lists round-2 design decisions pending (sound default, "free first call" phrasing, service slim local-nav, picker pre-select, sample-site list, real quotes, LKR prices, About/FAQ content + address, FAQPage JSON-LD, docs/content/facts.md, dark-theme QA). design/preview PR #8 still open — merge it to keep the preview in the repo for reference? (152.5 asked; awaiting Harsha.)
-Waiting on Harsha for: whether to merge design/preview PR #8; sample-site list (name, industry, URL); real confirmed client quotes; About story, team names/roles/photos, office address; FAQ answers; real photos (docs/design/photo-list.md); real LKR prices; sameAs profiles; Vercel account (153.4); content-admin choices (161.1).
+PR: https://github.com/Compass-Digital-SL/Compass-Digital-Next/pull/11
+What changed: Added GitHub Actions CI (pull_request + push to main): lint, typecheck, unit tests, built-app Playwright e2e, Lighthouse CI mobile budgets (perf/a11y/best-practices/SEO >= 0.95, LCP <= 2500 ms, CLS <= 0.1, TBT <= 200 ms, scripts <= ~150 KB), pnpm prod audit (fail on high/critical), and a non-blocking Impeccable design check; plus Dependabot (npm + github-actions, weekly), lighthouserc.json, @lhci/cli dev dep, and docs/perf/README.md.
+Open questions: GitHub setting only Harsha can do — protect main: require status checks quality, e2e, lighthouse, security to pass before merging (leave report-only "design" unselected until 155.2). CI on PR #11 was running (5 checks) at hand-off; confirm green before merge. 153.3 plan change: treat /admin as private (noindex, no caching), leave CSP room for the 161.1 editor. DESIGN.md ## Open still lists round-2 design decisions pending. Design preview PRs #7/#8 now merged.
+Waiting on Harsha for: require-CI-checks branch protection on main; Vercel account (153.4); sample-site list; real client quotes; About story, team names/roles/photos, office address; FAQ answers; real photos; real LKR prices; sameAs profiles; content-admin choices (161.1).

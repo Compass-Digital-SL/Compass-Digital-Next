@@ -17,3 +17,5 @@
 - 2026-12-15 152.5: DESIGN.md written from approved preview; PRODUCT.md updated for CRM-dropped plan change. PR #9.
 
 - 2026-12-15 — 153.1 Scaffolded the Next.js 16 app (App Router, TS strict, Tailwind v4, Vitest, Playwright+axe, Prettier). PR #10.
+
+- 2026-12-15 — 153.2: GitHub Actions CI (lint, typecheck, unit, e2e, Lighthouse budgets, prod audit, non-blocking Impeccable) + Dependabot + docs/perf/README.md. PR #11.
