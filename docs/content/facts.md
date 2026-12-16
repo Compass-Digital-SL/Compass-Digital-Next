@@ -125,11 +125,17 @@ essential"):
 ## Open — not confirmed, do not state as fact
 
 - **Legal name:** exact registered wording / company-registration number (for legal pages).
-- **Audience voice:** reconcile "worldwide" positioning with CLAUDE.md's "Sri Lankan
-  business owners" framing (affects copy tone in 154.2).
-- **Team:** real names, roles and photos. Live site shows 4 placeholder roles
-  (Founder & lead developer; Design & front-end; SEO & content; Support & delivery),
-  all "name coming soon". No real names supplied yet.
+- ~~**Audience voice:** reconcile "worldwide" positioning with CLAUDE.md's "Sri Lankan
+  business owners" framing (affects copy tone in 154.2).~~ **Resolved — Harsha, 2026-12-16
+  (154.2):** worldwide positioning in titles and H1s (no forced "Sri Lanka" in titles);
+  keep Sri Lanka / Colombo as examples and signals in body copy.
+- **Team:** _Harsha, 2026-12-16 — names confirmed but **held for future work**, not shown
+  on the site yet (no team section on the About page for now):_
+  - Anjula Perera — Software Engineer
+  - Harsha Walisundara — Software Engineer
+  - Themiya Dissanayake — Quality Assurance Engineer
+
+  Photos still to come. Add a team section in a later run once Harsha approves publishing.
 - **Sample-site labelling:** Harsha asked not to use the literal "Sample site" label;
   needs a truthful neutral wording that doesn't present demo sites as real client work
   (see "Clients & work" above). Resolve before 154.6.
