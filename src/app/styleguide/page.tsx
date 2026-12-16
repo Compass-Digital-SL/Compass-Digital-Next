@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
 import "./styleguide.css";
+import {
+  Button,
+  ButtonLink,
+  Link,
+  Card,
+  Field,
+  Input,
+  Textarea,
+  Select,
+  Checkbox,
+  Heading,
+  Text,
+} from "@/components/ui";
 
 // Internal reference page: never indexed, kept out of the sitemap (DESIGN.md /
 // 152.6). It renders every token in src/styles/tokens.css and each type style.
@@ -251,6 +264,103 @@ export default function StyleguidePage() {
             </span>
           </div>
         ))}
+      </section>
+
+      <section className="sg__section" aria-labelledby="sg-components">
+        <h2 id="sg-components">Base components</h2>
+        <p className="sg__intro">
+          The React set in <code>src/components/ui</code> (152.7). Every
+          interactive element has a visible focus ring, a 44&nbsp;px+ target and
+          full keyboard operation.
+        </p>
+
+        <h3 className="sg__subhead">Buttons</h3>
+        <div className="sg__cluster">
+          <Button variant="primary">Primary</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="text">Text</Button>
+          <Button variant="primary" dot>
+            With dot
+          </Button>
+          <Button variant="primary" size="sm">
+            Small
+          </Button>
+          <Button variant="primary" disabled>
+            Disabled
+          </Button>
+          <ButtonLink href="/styleguide" variant="secondary">
+            Button link
+          </ButtonLink>
+        </div>
+        <div className="sg__cluster sg__onstage">
+          <Button variant="primary" onStage>
+            Primary on stage
+          </Button>
+          <Button variant="secondary" onStage>
+            Secondary on stage
+          </Button>
+          <Button variant="text" onStage>
+            Text on stage
+          </Button>
+        </div>
+
+        <h3 className="sg__subhead">Links</h3>
+        <div className="sg__cluster">
+          <Link href="/styleguide">Inline text link</Link>
+          <Link href="/styleguide" more>
+            Read more
+          </Link>
+        </div>
+
+        <h3 className="sg__subhead">Headings &amp; text</h3>
+        <Heading level={3} size="h4">
+          A heading component
+        </Heading>
+        <Text variant="lead">Lead paragraph for section intros.</Text>
+        <Text>Body copy for the main reading size.</Text>
+        <Text variant="small" muted>
+          Small, muted supporting text.
+        </Text>
+
+        <h3 className="sg__subhead">Cards</h3>
+        <div className="sg__cluster">
+          <Card>
+            <Text>Light tile card.</Text>
+          </Card>
+          <Card dark>
+            <Text>Dark stage card.</Text>
+          </Card>
+        </div>
+
+        <h3 className="sg__subhead">Form primitives</h3>
+        <form className="sg__form" aria-label="Form primitives demo">
+          <Field id="sg-name" label="Your name" required hint="As it should appear to us.">
+            {(p) => <Input placeholder="Jane Perera" autoComplete="name" {...p} />}
+          </Field>
+          <Field
+            id="sg-phone"
+            label="Phone or WhatsApp"
+            error="Enter a number we can reach you on."
+          >
+            {(p) => <Input inputMode="tel" placeholder="+94 ..." {...p} />}
+          </Field>
+          <Field id="sg-need" label="What do you need?">
+            {(p) => (
+              <Select {...p} defaultValue="">
+                <option value="" disabled>
+                  Choose one
+                </option>
+                <option value="website">A new website</option>
+                <option value="seo">Help being found on Google</option>
+                <option value="other">Something else</option>
+              </Select>
+            )}
+          </Field>
+          <Field id="sg-message" label="Tell us more">
+            {(p) => <Textarea placeholder="A sentence or two is plenty." {...p} />}
+          </Field>
+          <Checkbox id="sg-consent" label="You may contact me about my enquiry." />
+        </form>
       </section>
     </main>
   );
