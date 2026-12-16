@@ -69,6 +69,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+        env:
+          # Canonical must point at the host Lighthouse tests (see layout.tsx).
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
       - name: Run Lighthouse CI
         run: pnpm exec lhci autorun
 
