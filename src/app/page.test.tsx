@@ -3,10 +3,51 @@ import { describe, it, expect } from "vitest";
 import Home from "./page";
 
 describe("Home page", () => {
-  it("renders exactly one H1 with the company name", () => {
+  it("renders exactly one H1 with the kept headline", () => {
     render(<Home />);
     const headings = screen.getAllByRole("heading", { level: 1 });
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent("Compass Digital");
+    expect(headings[0]).toHaveTextContent("Find your way forward.");
+  });
+
+  // Source hrefs are canonical (trailing slash); Next serves them slash-less
+  // (no trailingSlash in next.config — made canonical in 157). Compare without
+  // the trailing slash so the test tracks real routes, not that formatting.
+  const noSlash = (href: string | null) => href?.replace(/\/$/, "");
+
+  it("links the primary call to action to the quote page", () => {
+    render(<Home />);
+    const quoteLinks = screen
+      .getAllByRole("link", { name: /get a free quote/i })
+      .map((el) => noSlash(el.getAttribute("href")));
+    expect(quoteLinks).toContain("/get-a-quote");
+  });
+
+  it("lists all six services with their service-page links", () => {
+    render(<Home />);
+    const expected = [
+      "/services/website-design-and-development",
+      "/services/seo",
+      "/services/pos-systems",
+      "/services/mobile-app-development",
+      "/services/ecommerce-websites",
+      "/services/custom-software",
+    ];
+    const hrefs = screen
+      .getAllByRole("link")
+      .map((el) => noSlash(el.getAttribute("href")));
+    for (const href of expected) {
+      expect(hrefs).toContain(href);
+    }
+  });
+
+  it("opens the WhatsApp link safely in a new tab", () => {
+    render(<Home />);
+    const [whatsapp] = screen.getAllByRole("link", {
+      name: /whatsapp/i,
+    });
+    expect(whatsapp).toHaveAttribute("href", "https://wa.me/94763651998");
+    expect(whatsapp).toHaveAttribute("target", "_blank");
+    expect(whatsapp).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });
 });

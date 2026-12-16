@@ -1,0 +1,166 @@
+/*
+ * Home page layout (154.4). Tokens only; no new design values.
+ * The hero reserves fixed space for the compass immersive moment (built in
+ * 154.5) so there is no layout shift and no motion here yet.
+ */
+
+/* --- Hero --- */
+.hero {
+  display: grid;
+  gap: var(--s6);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--s8);
+  }
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.heroSub {
+  max-width: 48ch;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+
+/*
+ * Compass slot: reserves the space the 154.5 immersive moment will occupy.
+ * A labelled neutral placeholder until then; aspect-ratio keeps CLS at 0.
+ */
+.compassSlot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  border-radius: var(--r-tile);
+  background: var(--tile);
+  display: grid;
+  place-items: center;
+}
+
+.compassSlotLabel {
+  color: var(--ink-2);
+  text-align: center;
+  padding: var(--s4);
+}
+
+/* --- Service grid ("What we do") --- */
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 620px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  max-width: var(--narrow);
+  margin-bottom: var(--s7);
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  height: 100%;
+}
+
+.serviceCard h3 {
+  margin: 0;
+}
+
+.serviceDesc {
+  flex: 1;
+}
+
+.sectionFoot {
+  margin-top: var(--s7);
+}
+
+/* --- Reasons ("Why Compass Digital") --- */
+.reasons {
+  display: grid;
+  gap: var(--s5);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .reasons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.reasonTitle {
+  font-weight: 600;
+}
+
+/* --- Industries list --- */
+.industries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+  margin: 0 0 var(--s7);
+  padding: 0;
+  list-style: none;
+}
+
+.industries li {
+  font-size: var(--fs-lead);
+  letter-spacing: var(--ls-lead);
+}
+
+/* --- Close CTA --- */
+.closeCta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  max-width: var(--narrow);
+}
+
+/* Visually hidden, still read by assistive tech (## Components a11y). */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
