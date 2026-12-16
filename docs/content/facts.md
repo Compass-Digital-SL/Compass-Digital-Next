@@ -125,8 +125,10 @@ essential"):
 ## Open — not confirmed, do not state as fact
 
 - **Legal name:** exact registered wording / company-registration number (for legal pages).
-- **Audience voice:** reconcile "worldwide" positioning with CLAUDE.md's "Sri Lankan
-  business owners" framing (affects copy tone in 154.2).
+- ~~**Audience voice:** reconcile "worldwide" positioning with CLAUDE.md's "Sri Lankan
+  business owners" framing (affects copy tone in 154.2).~~ **Resolved — Harsha, 2026-12-16
+  (154.2):** worldwide positioning in titles and H1s (no forced "Sri Lanka" in titles);
+  keep Sri Lanka / Colombo as examples and signals in body copy.
 - **Team:** real names, roles and photos. Live site shows 4 placeholder roles
   (Founder & lead developer; Design & front-end; SEO & content; Support & delivery),
   all "name coming soon". No real names supplied yet.
