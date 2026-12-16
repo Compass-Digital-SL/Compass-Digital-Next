@@ -26,3 +26,5 @@
 2026-12-15 — 152.7 base UI components (src/components/ui + barrel, /styleguide, tests). PR #23, CI green. Next: 154.1.
 2026-12-16 — 154.2 copy deck: wrote docs/content/pages/*.md for all 21 fixed pages; Harsha reviewed; PR #25, CI green.
 2026-12-16 — 154.3 site shell (header, nav, footer, 404, error) built on branch feat/site-shell; PR #26. Server Components except the mobile menu; all routes static; unit + e2e (axe/keyboard/404) green; web-design-guidelines audit applied.
+
+- 2026-12-16 — 154.4 Home page `/` built (static, from approved copy); PR #27.
