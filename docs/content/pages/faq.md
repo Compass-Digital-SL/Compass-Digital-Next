@@ -11,13 +11,13 @@ Plain answers to the questions we hear most. Still unsure? The first call is fre
 
 ## Questions and answers
 
-_Only mark up as FAQ schema the Q&A shown on the page (157). Every answer below traces to facts.md; items needing a fact are flagged._
+_Only mark up as FAQ schema the Q&A shown on the page (157). Answers trace to facts.md; timeline and hosting answers use standard, general wording (Harsha, 2026-12-16) with no invented specifics._
 
 **How much will it cost?**
 Every project is different, so we don't list fixed prices. You get a fixed quote on request before any work starts, with no surprises later.
 
 **How long does it take?**
-[NEEDS FACT] Typical timelines aren't confirmed in facts.md. We'll give you a realistic timeline with your quote. (Add ranges once Harsha confirms them.)
+Every project is different, so we give you a realistic timeline with your fixed quote before any work starts. Small sites move quickly; bigger builds take longer.
 
 **Do I own the website when it's done?**
 Yes. The code, content and domain are 100% yours to keep. No lock-in.
@@ -38,7 +38,7 @@ Yes, that's our SEO service: honest, measurable work, with the numbers to show w
 Yes. It keeps billing through an internet or power cut, then catches up when you're back. → `/services/pos-systems/`
 
 **What about hosting, email and domains?**
-[NEEDS FACT] Our exact hosting/email/domain arrangements aren't in facts.md. (Confirm with Harsha before answering here.)
+We can set these up for you, or work with what you already have. Either way the domain stays 100% yours.
 
 **How do I start?**
 Book a free 30-minute call, or message us on WhatsApp. We'll talk it through and give you a fixed quote.

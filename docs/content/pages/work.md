@@ -11,12 +11,12 @@
 
 ## Intro
 
-A look at what we build. Where it's work for a real client, we say so and link to the full story. The rest are sites we've built to show what we can do.
+A look at what we build. Where it's work for a real client, we say so and link to the full story. The rest are **demo sites** we've built to show what we can do.
 
-> [NEEDS FACT] Harsha asked not to use the literal label "Sample site". A truthful,
-> neutral label for the demo sites (that doesn't present them as real client work) must be
-> confirmed before this page is built (154.6). The intro and labels above are placeholder
-> wording pending that decision.
+> Label decision (standard, Harsha 2026-12-16 — "use standards"): demo sites are labelled
+> **"Demo site"** (truthful and neutral; not presented as real client work), in place of
+> the literal "Sample site" label Harsha asked to avoid. Real client work is labelled and
+> linked to its case study. Confirm wording holds when 154.6 builds the page.
 
 ## Featured client work
 
@@ -24,7 +24,7 @@ A look at what we build. Where it's work for a real client, we say so and link t
 
 ## What we've built
 
-A grid of our work. Each item shows the trade and a screenshot; demo sites open the live example in a new tab. (Items and images are managed in the admin.)
+A grid of our work. Each item shows the trade and a screenshot; demo sites are labelled "Demo site" and open the live example in a new tab. (Items and images are managed in the admin.)
 
 ## Close — one clear next step
 

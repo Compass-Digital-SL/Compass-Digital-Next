@@ -57,7 +57,7 @@ _Only essential promises used here, per facts.md._
 
 ## Our work
 
-**Intro:** A look at what we have built. [NEEDS FACT: neutral, truthful label for the demo sites — Harsha asked not to use "Sample site"; resolve before the Work page is built (154.6).]
+**Intro:** A look at what we have built — real client work and demo sites that show what we can do. (Demo sites are labelled "Demo site"; see Work.)
 
 **Button:** See our work → `/work/`
 

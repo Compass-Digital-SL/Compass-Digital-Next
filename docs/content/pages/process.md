@@ -21,9 +21,11 @@ No mystery and no jargon. Here's exactly how working with us goes.
 
 A short conversation, your content and photos where we need them, and quick feedback at each stage. We'll always tell you what we need and when.
 
-> [NEEDS FACT] Typical timelines per project type are not confirmed in facts.md.
-> Add realistic ranges once Harsha provides them; until then this page gives no specific
-> timeframe.
+## How long it takes
+
+Every project is different, so we give you a realistic timeline with your fixed quote, before any work starts. Small sites move quickly; bigger builds take longer. You'll always know what's next and roughly when.
+
+_No specific timeframes stated as fact; a general, standard answer per Harsha's "use standards" (2026-12-16)._
 
 ## Close — one clear next step
 

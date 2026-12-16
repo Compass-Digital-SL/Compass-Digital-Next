@@ -26,9 +26,9 @@ We work with clients worldwide, remotely, from our base in Colombo, Sri Lanka. O
 
 ## The team
 
-[NEEDS FACT] Real team names, roles and photos — Harsha to supply. Do not invent names.
-Until then this section stays out of the built page (or shows roles only if Harsha approves):
-founder & lead developer; design & front-end; SEO & content; support & delivery.
+No team section on the built page for now (Harsha, 2026-12-16 — future work). Real names
+are confirmed and held in facts.md but not published yet; add a team section in a later
+run once photos are ready and Harsha approves. Do not show names until then.
 
 ## Close — one clear next step
 
