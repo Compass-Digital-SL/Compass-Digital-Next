@@ -25,3 +25,4 @@
 - 2026-12-15 152.6: DESIGN.md tokens → src/styles/tokens.css + Tailwind @theme; General Sans self-hosted (next/font/local); /styleguide route (noindex); token-coverage unit test + e2e axe/console/screenshot; Impeccable 15/20, P1 fixed.
 2026-12-15 — 152.7 base UI components (src/components/ui + barrel, /styleguide, tests). PR #23, CI green. Next: 154.1.
 2026-12-16 — 154.2 copy deck: wrote docs/content/pages/*.md for all 21 fixed pages; Harsha reviewed; PR #25, CI green.
+2026-12-16 — 154.3 site shell (header, nav, footer, 404, error) built on branch feat/site-shell; PR #26. Server Components except the mobile menu; all routes static; unit + e2e (axe/keyboard/404) green; web-design-guidelines audit applied.
