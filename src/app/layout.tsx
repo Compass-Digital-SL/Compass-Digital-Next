@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { generalSans } from "@/fonts/general-sans";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +16,16 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={`${generalSans.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main-content" tabIndex={-1} className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

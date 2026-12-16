@@ -1,7 +1,18 @@
+import { Container, Section, Heading, Text } from "@/components/ui";
+
+/**
+ * Home placeholder. The real home page is built in 154.4 (and its immersive
+ * compass moment in 154.5); for now it carries the one H1 inside the shell.
+ */
 export default function Home() {
   return (
-    <main className="flex min-h-dvh items-center justify-center p-8">
-      <h1 className="text-4xl font-semibold tracking-tight">Compass Digital</h1>
-    </main>
+    <Section>
+      <Container narrow>
+        <Heading level={1}>Compass Digital</Heading>
+        <Text variant="lead" muted>
+          Fast, modern websites and software for growing businesses.
+        </Text>
+      </Container>
+    </Section>
   );
 }
