@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Container, Section, Heading, Text, ButtonLink, Link, Card } from "@/components/ui";
+import { HeroCompass } from "@/components/HeroCompass";
 import s from "./home.module.css";
 
 /**
- * Home page (154.4). Static Server Component built from the approved copy in
- * docs/content/pages/home.md. The hero reserves space for the compass
- * immersive moment (built in 154.5); no motion ships from this file.
+ * Home page. Static Server Component built from the approved copy in
+ * docs/content/pages/home.md (154.4). The hero carries the one immersive
+ * moment — the compass (154.5) — in a slot that reserves its square space so
+ * there is no layout shift. Only that child is a Client Component.
  */
 export const metadata: Metadata = {
   title: "Compass Digital — Websites, SEO, POS & Software, One Team",
@@ -108,11 +110,9 @@ export default function Home() {
                 </ButtonLink>
               </div>
             </div>
-            {/* Compass immersive moment is built in 154.5; reserve its space. */}
-            <div className={s.compassSlot} aria-hidden="true">
-              <Text variant="small" className={s.compassSlotLabel}>
-                Compass
-              </Text>
+            {/* The immersive moment (154.5); the slot reserves its space. */}
+            <div className={s.compassSlot}>
+              <HeroCompass />
             </div>
           </div>
         </Container>
