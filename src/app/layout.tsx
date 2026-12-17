@@ -6,6 +6,11 @@ import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Makes relative metadata URLs (canonical, Open Graph) absolute. CI sets it
+  // to the local server so Lighthouse sees a same-host canonical.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://compassdigital.space",
+  ),
   title: "Compass Digital",
   description:
     "Compass Digital helps Sri Lankan businesses get online with fast, modern websites.",

@@ -6,8 +6,8 @@ test("home page loads with no console errors and no axe violations", async ({
 }) => {
   const consoleErrors: string[] = [];
   page.on("console", (msg) => {
-    // Nav/footer link to pages not built until 154.4+; Next prefetches them,
-    // producing benign resource 404s. Ignore those; keep real errors.
+    // Nav/footer and in-page links point to pages not built yet; Next
+    // prefetches them, producing benign resource 404s. Ignore those.
     if (
       msg.type() === "error" &&
       !msg.text().includes("Failed to load resource")
@@ -21,9 +21,9 @@ test("home page loads with no console errors and no axe violations", async ({
 
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Compass Digital",
-  );
+  const h1 = page.getByRole("heading", { level: 1 });
+  await expect(h1).toHaveCount(1);
+  await expect(h1).toHaveText("Find your way forward.");
 
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -31,4 +31,11 @@ test("home page loads with no console errors and no axe violations", async ({
 
   expect(results.violations).toEqual([]);
   expect(consoleErrors).toEqual([]);
+});
+
+test("the primary call to action goes to the quote page", async ({ page }) => {
+  await page.goto("/");
+  const cta = page.getByRole("link", { name: /get a free quote/i }).first();
+  // Canonical source href is /get-a-quote/; Next serves it slash-less (157).
+  await expect(cta).toHaveAttribute("href", /^\/get-a-quote\/?$/);
 });
