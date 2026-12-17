@@ -5,7 +5,8 @@
       "url": [
         "http://localhost:3000/",
         "http://localhost:3000/services",
-        "http://localhost:3000/services/website-design-and-development"
+        "http://localhost:3000/services/website-design-and-development",
+        "http://localhost:3000/services/seo"
       ],
       "numberOfRuns": 3,
       "settings": {
