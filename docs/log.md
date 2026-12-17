@@ -30,3 +30,4 @@
 - 2026-12-16 — 154.4 Home page `/` built (static, from approved copy); PR #27.
 2026-12-17 — 154.4 Services overview page (/services/) built: static Server Component from services.md, six-service grid + CTAs. Auditor fixes (H1 width, card-title alignment), /services added to lighthouserc. PR #28 (stacked on #27), CI green after one shell-flake rerun.
 2026-12-17 154.4 — Built /services/website-design-and-development/ (first service page). Static Server Component from approved copy; two-column benefit list + merged How-we-work/Who-it's-for section after auditor pass. 45 unit + 17 e2e + build + Lighthouse green. PR #29 (stacked on #28 → #27).
+- 2026-12-17 — 154.4: built the SEO service page (/services/seo/) from approved copy; PR #30, CI green (Lighthouse + e2e + axe).
