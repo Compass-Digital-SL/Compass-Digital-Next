@@ -28,3 +28,4 @@
 2026-12-16 — 154.3 site shell (header, nav, footer, 404, error) built on branch feat/site-shell; PR #26. Server Components except the mobile menu; all routes static; unit + e2e (axe/keyboard/404) green; web-design-guidelines audit applied.
 
 - 2026-12-16 — 154.4 Home page `/` built (static, from approved copy); PR #27.
+2026-12-17 — 154.4 Services overview page (/services/) built: static Server Component from services.md, six-service grid + CTAs. Auditor fixes (H1 width, card-title alignment), /services added to lighthouserc. PR #28 (stacked on #27), CI green after one shell-flake rerun.
