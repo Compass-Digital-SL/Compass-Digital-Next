@@ -1,0 +1,89 @@
+/*
+ * About page layout (154.4). Tokens only; no new design values.
+ * Static, no motion, no Client Component.
+ */
+
+/* --- Hero --- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.hero h1 {
+  max-width: 18ch;
+}
+
+.heroSub {
+  max-width: 54ch;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  max-width: var(--narrow);
+  margin-bottom: var(--s7);
+}
+
+/* --- What we believe --- */
+.beliefs {
+  display: grid;
+  gap: var(--s5);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .beliefs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s7);
+  }
+}
+
+.belief {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.beliefTitle {
+  font-weight: 600;
+}
+
+/* --- How we work --- */
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  max-width: var(--narrow);
+}
+
+.workBody {
+  max-width: 54ch;
+}
+
+.workCta {
+  margin-top: var(--s2);
+}
+
+/* --- Close --- */
+.close {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  max-width: var(--narrow);
+}
+
+.closeBody {
+  max-width: 54ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+  margin-top: var(--s2);
+}

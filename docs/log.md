@@ -37,3 +37,4 @@
 2026-12-17 — 154.4: built /services/custom-software/ (sixth service page) from approved copy; static RSC mirroring siblings; fixed leaked → arrow link; unit 65 + e2e 27 + build pass. PR to main.
 
 - 2026-12-17 — 154.4: built /get-a-quote/ (free first call) page, UI-only form; PR #35, CI green.
+2026-12-17 — 154.4 About page built (/about/): static Server Component from approved copy; hero, 4 beliefs, how-we-work, Let's-talk close. No team section yet. Audits clean. PR #36, all CI green incl. Lighthouse mobile budgets.
