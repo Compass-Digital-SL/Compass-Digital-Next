@@ -8,7 +8,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--s5);
-  max-width: var(--narrow);
+}
+
+/* Let the headline run wider than body copy so it sets in 2–3 lines
+ * instead of a narrow 4-line column; body stays at a readable measure. */
+.hero h1 {
+  max-width: 20ch;
 }
 
 .heroSub {
@@ -51,6 +56,14 @@
 
 .serviceCard h3 {
   margin: 0;
+}
+
+/* At 3 columns, reserve two lines for the title so a card whose name wraps
+ * keeps its description and link aligned with its neighbours. */
+@media (min-width: 980px) {
+  .serviceCard h3 {
+    min-height: calc(2 * var(--fs-h4) * var(--lh-h4));
+  }
 }
 
 .serviceDesc {
