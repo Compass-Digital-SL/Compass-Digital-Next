@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Text, ButtonLink, Link, Card } from "@/components/ui";
+import { Container, Section, Heading, Text, ButtonLink, Link } from "@/components/ui";
 import s from "./page.module.css";
 
 /**
@@ -88,64 +88,56 @@ export default function WebsiteDesignAndDevelopment() {
               What you get
             </Heading>
           </div>
-          <ul className={s.grid}>
+          <ul className={s.benefits}>
             {benefits.map((benefit) => (
-              <li key={benefit.title}>
-                <Card>
-                  <div className={s.benefitCard}>
-                    <Heading level={3} size="h4">
-                      {benefit.title}
-                    </Heading>
-                    <Text muted>
-                      {benefit.body}
-                      {benefit.seoLink ? (
-                        <>
-                          {" "}
-                          Full <Link href="/services/seo/">SEO</Link> is a
-                          service of its own.
-                        </>
-                      ) : null}
-                    </Text>
-                  </div>
-                </Card>
+              <li key={benefit.title} className={s.benefit}>
+                <Text as="span" className={s.benefitTitle}>
+                  {benefit.title}
+                </Text>
+                <Text as="span" muted>
+                  {benefit.body}
+                  {benefit.seoLink ? (
+                    <>
+                      {" "}
+                      Full <Link href="/services/seo/">SEO</Link> is a service
+                      of its own.
+                    </>
+                  ) : null}
+                </Text>
               </li>
             ))}
           </ul>
         </Container>
       </Section>
 
-      {/* How we work */}
-      <Section surface="tile" aria-labelledby="how-title">
+      {/* How we work / Who it's for */}
+      <Section surface="tile" aria-label="How we work, and who it's for">
         <Container>
-          <div className={s.prose}>
-            <Heading level={2} id="how-title">
-              How we work
-            </Heading>
-            <Text variant="lead" muted>
-              We listen first, agree a fixed quote, then build and support.
-            </Text>
-            <Link href="/process/" more>
-              See the full path
-            </Link>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Who it's for */}
-      <Section aria-labelledby="who-title">
-        <Container>
-          <div className={s.prose}>
-            <Heading level={2} id="who-title">
-              Who it&rsquo;s for
-            </Heading>
-            <Text variant="lead" muted>
-              Shops, restaurants, tour operators, growing brands and SMEs. We
-              work with clients worldwide, remotely, and know the local market
-              well here in Sri Lanka and Colombo.
-            </Text>
-            <Link href="/work/" more>
-              See recent builds
-            </Link>
+          <div className={s.twoCol}>
+            <div className={s.prose}>
+              <Heading level={2} id="how-title">
+                How we work
+              </Heading>
+              <Text muted>
+                We listen first, agree a fixed quote, then build and support.
+              </Text>
+              <Link href="/process/" more>
+                See the full path
+              </Link>
+            </div>
+            <div className={s.prose}>
+              <Heading level={2} id="who-title">
+                Who it&rsquo;s for
+              </Heading>
+              <Text muted>
+                Shops, restaurants, tour operators, growing brands and SMEs. We
+                work with clients worldwide, remotely, and know the local market
+                well here in Sri Lanka and Colombo.
+              </Text>
+              <Link href="/work/" more>
+                See recent builds
+              </Link>
+            </div>
           </div>
         </Container>
       </Section>

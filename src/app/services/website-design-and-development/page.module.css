@@ -36,37 +36,47 @@
   margin-bottom: var(--s7);
 }
 
-/* --- What you get grid --- */
-.grid {
+/* --- What you get (benefit list) --- */
+.benefits {
   display: grid;
-  gap: var(--grid-gap);
+  gap: var(--s5);
   grid-template-columns: 1fr;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 620px) {
-  .grid {
+@media (min-width: 720px) {
+  .benefits {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 980px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
+.benefit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.benefitTitle {
+  font-weight: 600;
+}
+
+/* --- How we work / who it's for (two columns) --- */
+.twoCol {
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .twoCol {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-.benefitCard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
-  height: 100%;
-}
-
-.benefitCard h3 {
-  margin: 0;
+.twoCol .prose {
+  max-width: none;
 }
 
 /* --- Close CTA --- */
