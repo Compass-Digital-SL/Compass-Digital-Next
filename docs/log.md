@@ -35,3 +35,5 @@
 2026-12-17 — 154.4: built /services/mobile-app-development/ service page (static Server Component from approved copy, mirrors POS/SEO pages). Auditor clean. PR #32, CI green (Lighthouse + e2e).
 - 2026-12-17 154.4: Built /services/ecommerce-websites/ (fifth service page, static Server Component from approved copy; auditor + /impeccable polish/harden clean; unit+e2e+build pass). PR to main.
 2026-12-17 — 154.4: built /services/custom-software/ (sixth service page) from approved copy; static RSC mirroring siblings; fixed leaked → arrow link; unit 65 + e2e 27 + build pass. PR to main.
+
+- 2026-12-17 — 154.4: built /get-a-quote/ (free first call) page, UI-only form; PR #35, CI green.
