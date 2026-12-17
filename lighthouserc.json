@@ -10,7 +10,8 @@
         "http://localhost:3000/services/pos-systems",
         "http://localhost:3000/services/mobile-app-development",
         "http://localhost:3000/services/ecommerce-websites",
-        "http://localhost:3000/services/custom-software"
+        "http://localhost:3000/services/custom-software",
+        "http://localhost:3000/get-a-quote"
       ],
       "numberOfRuns": 3,
       "settings": {
