@@ -36,8 +36,8 @@
 }
 
 /*
- * Compass slot: reserves the space the 154.5 immersive moment will occupy.
- * A labelled neutral placeholder until then; aspect-ratio keeps CLS at 0.
+ * Compass slot: reserves the square the 154.5 immersive moment occupies.
+ * aspect-ratio keeps CLS at 0 whether or not the compass JS has run.
  */
 .compassSlot {
   position: relative;
@@ -45,16 +45,8 @@
   width: 100%;
   max-width: 480px;
   margin-inline: auto;
-  border-radius: var(--r-tile);
-  background: var(--tile);
   display: grid;
   place-items: center;
-}
-
-.compassSlotLabel {
-  color: var(--ink-2);
-  text-align: center;
-  padding: var(--s4);
 }
 
 /* --- Service grid ("What we do") --- */
