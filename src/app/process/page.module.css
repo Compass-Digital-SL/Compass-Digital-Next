@@ -1,0 +1,100 @@
+/*
+ * Process page layout (154.4). Tokens only; no new design values.
+ * Static, no motion, no Client Component.
+ */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.hero h1 {
+  max-width: 20ch;
+}
+
+.heroSub {
+  max-width: 54ch;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  max-width: var(--narrow);
+  margin-bottom: var(--s7);
+}
+
+/* --- Steps --- */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  max-width: 60ch;
+}
+
+.step {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s4);
+}
+
+.stepNum {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--tile-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepBody {
+  display: block;
+}
+
+.stepTitle {
+  font-weight: 600;
+}
+
+/* --- Two columns --- */
+.twoCol {
+  display: grid;
+  gap: var(--s7);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .twoCol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  max-width: 54ch;
+}
+
+/* --- Close --- */
+.closeCta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  max-width: var(--narrow);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+  margin-top: var(--s2);
+}

@@ -38,3 +38,4 @@
 
 - 2026-12-17 — 154.4: built /get-a-quote/ (free first call) page, UI-only form; PR #35, CI green.
 2026-12-17 — 154.4 About page built (/about/): static Server Component from approved copy; hero, 4 beliefs, how-we-work, Let's-talk close. No team section yet. Audits clean. PR #36, all CI green incl. Lighthouse mobile budgets.
+2026-12-17 — 154.4: built the remaining unblocked pages (Contact, Industries hub + 5 industry pages, FAQ, Process) on feat/page-industries-contact-faq-process; static Server Components, 30 unit + 18 e2e tests, auditor fixes applied.
