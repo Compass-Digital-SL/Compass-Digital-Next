@@ -32,3 +32,4 @@
 2026-12-17 154.4 — Built /services/website-design-and-development/ (first service page). Static Server Component from approved copy; two-column benefit list + merged How-we-work/Who-it's-for section after auditor pass. 45 unit + 17 e2e + build + Lighthouse green. PR #29 (stacked on #28 → #27).
 - 2026-12-17 — 154.4: built the SEO service page (/services/seo/) from approved copy; PR #30, CI green (Lighthouse + e2e + axe).
 2026-12-17 — 154.4: built /services/pos-systems/ service page (static Server Component from approved copy), unit+e2e+build+Lighthouse green, auditor clean. PR #31.
+2026-12-17 — 154.4: built /services/mobile-app-development/ service page (static Server Component from approved copy, mirrors POS/SEO pages). Auditor clean. PR #32, CI green (Lighthouse + e2e).
