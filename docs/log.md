@@ -33,3 +33,4 @@
 - 2026-12-17 — 154.4: built the SEO service page (/services/seo/) from approved copy; PR #30, CI green (Lighthouse + e2e + axe).
 2026-12-17 — 154.4: built /services/pos-systems/ service page (static Server Component from approved copy), unit+e2e+build+Lighthouse green, auditor clean. PR #31.
 2026-12-17 — 154.4: built /services/mobile-app-development/ service page (static Server Component from approved copy, mirrors POS/SEO pages). Auditor clean. PR #32, CI green (Lighthouse + e2e).
+- 2026-12-17 154.4: Built /services/ecommerce-websites/ (fifth service page, static Server Component from approved copy; auditor + /impeccable polish/harden clean; unit+e2e+build pass). PR to main.

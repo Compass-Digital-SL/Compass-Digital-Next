@@ -1,0 +1,44 @@
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import EcommerceWebsites from "./page";
+
+describe("E-commerce websites service page", () => {
+  it("renders exactly one H1 with the kept headline", () => {
+    render(<EcommerceWebsites />);
+    const headings = screen.getAllByRole("heading", { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveTextContent(
+      "Start selling online, without needing a tech team to run it.",
+    );
+  });
+
+  // Source hrefs are canonical (trailing slash); Next serves them slash-less
+  // until 157. Compare without the trailing slash so the test tracks routes.
+  const noSlash = (href: string | null) => href?.replace(/\/$/, "");
+
+  it("links the primary call to action to the quote page", () => {
+    render(<EcommerceWebsites />);
+    const quoteLinks = screen
+      .getAllByRole("link", { name: /free quote/i })
+      .map((el) => noSlash(el.getAttribute("href")));
+    expect(quoteLinks).toContain("/get-a-quote");
+  });
+
+  it("cross-links to the SEO, POS and e-commerce brands pages", () => {
+    render(<EcommerceWebsites />);
+    const hrefs = screen
+      .getAllByRole("link")
+      .map((el) => noSlash(el.getAttribute("href")));
+    expect(hrefs).toContain("/services/seo");
+    expect(hrefs).toContain("/services/pos-systems");
+    expect(hrefs).toContain("/industries/ecommerce-brands");
+  });
+
+  it("opens the WhatsApp link safely in a new tab", () => {
+    render(<EcommerceWebsites />);
+    const [whatsapp] = screen.getAllByRole("link", { name: /whatsapp/i });
+    expect(whatsapp).toHaveAttribute("href", "https://wa.me/94763651998");
+    expect(whatsapp).toHaveAttribute("target", "_blank");
+    expect(whatsapp).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
+});
