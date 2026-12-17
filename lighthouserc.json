@@ -2,7 +2,11 @@
   "ci": {
     "collect": {
       "startServerCommand": "pnpm start",
-      "url": ["http://localhost:3000/", "http://localhost:3000/services"],
+      "url": [
+        "http://localhost:3000/",
+        "http://localhost:3000/services",
+        "http://localhost:3000/services/website-design-and-development"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "formFactor": "mobile",
