@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Project folders that are not part of the Next.js app:
+    "public/**",
     ".claude/**",
     "design-preview/**",
     "graphify-out/**",

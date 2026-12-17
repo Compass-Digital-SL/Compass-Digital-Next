@@ -55,6 +55,17 @@ test("compass: no layout shift and no errors (with motion)", async ({ page }) =>
     page.getByRole("img", { name: /its red needle points north/i }),
   ).toBeVisible();
 
+  // The behaviour loads on interaction (static /hero-compass.js) and turns the
+  // needle away from north towards the pointer — proving it wired up.
+  const needle = page.locator("[data-compass-needle]");
+  await expect
+    .poll(async () => {
+      const t = await needle.evaluate((el) => el.style.transform);
+      const m = t.match(/rotate\(([-\d.]+)deg\)/);
+      return m ? Math.abs(parseFloat(m[1] ?? "0")) : 0;
+    })
+    .toBeGreaterThan(1);
+
   expect(cls).toBeLessThan(0.1);
   expect(errors).toEqual([]);
 });

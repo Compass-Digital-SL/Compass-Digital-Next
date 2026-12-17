@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container, Section, Heading, Text, ButtonLink, Link, Card } from "@/components/ui";
-import { HeroCompass } from "@/components/HeroCompass";
+import { CompassSvg } from "@/components/CompassSvg";
 import s from "./home.module.css";
 
 /**
@@ -110,9 +110,11 @@ export default function Home() {
                 </ButtonLink>
               </div>
             </div>
-            {/* The immersive moment (154.5); the slot reserves its space. */}
+            {/* The immersive moment (154.5); the slot reserves its space.
+                CompassSvg is server-rendered and costs no first-load JS; a tiny
+                inline bootstrap loads the behaviour on first interaction. */}
             <div className={s.compassSlot}>
-              <HeroCompass />
+              <CompassSvg />
             </div>
           </div>
         </Container>
