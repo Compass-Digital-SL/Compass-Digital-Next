@@ -1,0 +1,12 @@
+# TODO(owner): This testimonial is real text from the live CeylonPrivé case
+# study, migrated as a DRAFT. It must NOT be published until you tick
+# `permissionConfirmed` (confirming the client agreed to publish it).
+name: Buddhima Pallawala
+business: CeylonPrivé Travels (Pvt) Ltd
+quote: >-
+  Had great experience with the Compass Digital Team. Will be recommending with
+  my peers. Thanks again!
+permissionConfirmed: false
+linkedCaseStudy: ceylonprive-travels
+publishedAt: 2023-01-01
+draft: true
