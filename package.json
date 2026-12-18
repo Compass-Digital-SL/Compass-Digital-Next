@@ -19,6 +19,8 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
