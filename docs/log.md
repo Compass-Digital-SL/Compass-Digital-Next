@@ -46,3 +46,5 @@
 
 - 2026-12-18 — 161.2: Content model (Keystatic + zod loaders in src/lib/content) and migrated the 3 insights + CeylonPrivé case study (slugs kept, bodies TODO, all draft). PR #40.
 - 2026-12-18 — 161.3: Content editor at /keystatic (Keystatic GitHub mode in prod, local mode for dev/e2e). GitHub-collaborator login, no public sign-up; editor noindex + robots disallow + scoped CSP; public routes moved into a (site) group so no admin JS ships on public pages. Fixed migrated {% comment %} TODO blocks so entries open in the editor. Added signed-out protection e2e + editor create/edit e2e (new admin playwright config + CI job).
+
+- 2026-12-18 — 161.4: Publish flow. Draft preview via Next.js Draft Mode behind a gated /api/preview (KEYSTATIC_PREVIEW_SECRET); drafts stay off the live site. Minimal /insights + /work hub/detail pages reading the 161.2 loaders (draft slug = real 404 via "use cache" published lookup; draft cookie bypasses to preview; Markdoc body streamed server-side). Hero-image limits (reject >500KB / non jpg-png-webp at build) + next/image. docs/deploy.md. Sitemap/OG/JSON-LD left as 157 TODOs. PR #42.
