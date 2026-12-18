@@ -41,6 +41,16 @@ describe("Home page", () => {
     }
   });
 
+  it("shows the hero-foot 'short version' trio (154.5)", () => {
+    render(<Home />);
+    const strip = screen.getByRole("list", { name: /the short version/i });
+    const items = screen.getAllByRole("listitem").filter((li) => strip.contains(li));
+    expect(items).toHaveLength(3);
+    expect(strip).toHaveTextContent(/plain words/i);
+    expect(strip).toHaveTextContent(/one team/i);
+    expect(strip).toHaveTextContent(/a real person/i);
+  });
+
   it("opens the WhatsApp link safely in a new tab", () => {
     render(<Home />);
     const [whatsapp] = screen.getAllByRole("link", {

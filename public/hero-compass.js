@@ -30,7 +30,10 @@
   var C = 3.6; // damping from the liquid
   var FOLLOW = 2; // how firmly it follows the pointer vs north's pull
 
-  var th = reduced ? 0 : -58 * DEG; // needle angle, clockwise from top
+  // Start at 0deg — exactly where the SSR/CSS renders the needle (north) — so
+  // there is no visible snap when the behaviour loads. The spring then swings
+  // it to the pointer/north from there (154.5 audit finding 3).
+  var th = 0; // needle angle, clockwise from top
   var om = 0; // angular speed (rad/s)
   var north = 0; // where north is on screen
   var pointer = null;

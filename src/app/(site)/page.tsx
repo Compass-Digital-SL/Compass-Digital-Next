@@ -85,11 +85,17 @@ const industries = [
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <Section aria-labelledby="hero-title">
+      {/* Hero — the one restrained immersive moment (154.5). A dark "stage"
+          hero: the head is centred, the compass sits below it showing its top
+          two-thirds, and its lower third sinks behind the hero-foot strip,
+          exactly as DESIGN.md ## Motion and design-preview/index.html describe.
+          The compass is server-rendered into a slot that reserves its square,
+          so there is no layout shift; a tiny inline bootstrap loads the
+          behaviour on first interaction and costs no first-load JS. */}
+      <section className={s.heroStage} aria-labelledby="hero-title">
         <Container>
-          <div className={s.hero}>
-            <div className={s.heroCopy}>
+          <div className={s.heroWrap}>
+            <div className={s.heroHead}>
               <Heading level={1} id="hero-title">
                 Find your way forward.
               </Heading>
@@ -98,10 +104,13 @@ export default function Home() {
                 you always know who to call.
               </Text>
               <div className={s.heroActions}>
-                <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+                <ButtonLink href="/get-a-quote/" onStage>
+                  Get a free quote
+                </ButtonLink>
                 <ButtonLink
                   href={WHATSAPP}
                   variant="secondary"
+                  onStage
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -110,15 +119,27 @@ export default function Home() {
                 </ButtonLink>
               </div>
             </div>
-            {/* The immersive moment (154.5); the slot reserves its space.
-                CompassSvg is server-rendered and costs no first-load JS; a tiny
-                inline bootstrap loads the behaviour on first interaction. */}
             <div className={s.compassSlot}>
               <CompassSvg />
             </div>
           </div>
         </Container>
-      </Section>
+        {/* Hero-foot strip: the short version. The compass's lower third sinks
+            behind it (DESIGN.md ## Motion line 133). */}
+        <div className={s.heroFoot}>
+          <ul className={s.heroFootList} aria-label="The short version">
+            <li>
+              <b>Plain words</b>, no jargon
+            </li>
+            <li>
+              <b>One team</b> for all six services
+            </li>
+            <li>
+              <b>A real person</b> replies
+            </li>
+          </ul>
+        </div>
+      </section>
 
       {/* What we do (six services) */}
       <Section surface="tile" aria-labelledby="services-title">
