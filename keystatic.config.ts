@@ -1,21 +1,37 @@
 import { config, collection, fields } from "@keystatic/core";
 
 /**
- * Keystatic content model — the editor UI mounts in COMDIGIT-161.3.
+ * Keystatic content model and editor UI (editor mounted in COMDIGIT-161.3).
  *
  * Approach (docs/admin/DECISIONS.md, 2026-12-18): Git-based, GitHub mode.
  * Content lives as files in this repo under `src/content/`; publishing a change
  * is a commit that triggers a Vercel rebuild. No database; the public pages
  * carry no admin JavaScript.
  *
+ * Storage is chosen by NODE_ENV (inlined identically on server and client, so
+ * the UI and the API route always agree):
+ *   - production / preview (NODE_ENV=production) → GitHub mode: every editor
+ *     signs in with GitHub and must be a repo collaborator (no public sign-up).
+ *   - local development & the admin e2e (`next dev`) → local mode: edits write
+ *     straight to the working tree so the editor can be driven without GitHub.
+ * The same content files are produced either way.
+ *
  * Field shapes here mirror `src/lib/content/schema.ts`, which is the single
  * source of truth that loaders re-validate against. Plain-language labels and
- * descriptions are written for non-technical editors (161.3 refines them).
+ * descriptions are written for non-technical editors.
  */
+
+const storage =
+  process.env.NODE_ENV === "production"
+    ? ({
+        kind: "github",
+        repo: { owner: "Compass-Digital-SL", name: "Compass-Digital-Next" },
+      } as const)
+    : ({ kind: "local" } as const);
 
 const heroImage = (type: "insights" | "work") => ({
   heroImage: fields.image({
-    label: "Hero image",
+    label: "Hero image (optional)",
     description:
       "The main picture. JPG, PNG or WebP, under 500 KB. Leave empty to keep this as a draft.",
     directory: `src/content/${type}/_hero`,
@@ -25,7 +41,7 @@ const heroImage = (type: "insights" | "work") => ({
   heroImageAlt: fields.text({
     label: "Hero image description (alt text)",
     description:
-      "Describe the image in a few words for people who can't see it. Required whenever there is an image.",
+      "Describe the image in a few words for people who can't see it. Required before an entry that has an image can be published.",
     validation: { length: { min: 0 } },
   }),
 });
@@ -54,10 +70,7 @@ const baseMeta = {
 };
 
 export default config({
-  storage: {
-    kind: "github",
-    repo: { owner: "Compass-Digital-SL", name: "Compass-Digital-Next" },
-  },
+  storage,
   ui: {
     brand: { name: "Compass Digital" },
   },
@@ -95,7 +108,7 @@ export default config({
     }),
 
     work: collection({
-      label: "Our work (case studies & demo sites)",
+      label: "Our work",
       slugField: "title",
       path: "src/content/work/*",
       format: { contentField: "content" },
@@ -128,11 +141,11 @@ export default config({
           },
         ),
         url: fields.url({
-          label: "Live example URL",
+          label: "Live example URL (optional)",
           description: "The demo site or the client's live site, if any.",
         }),
         result: fields.text({
-          label: "Result (only if real and confirmed)",
+          label: "Result (optional — only if real and confirmed)",
           description:
             "A real, confirmed outcome. Leave empty if there is no result to show — never invent one.",
           multiline: true,

@@ -24,7 +24,9 @@ next-env.d.ts
 /coverage
 /test-results/
 /playwright-report/
+/playwright-report-admin/
 /playwright/.cache/
+.lighthouseci/
 
 # Playwright CLI / runtime (may contain credentials)
 .playwright-cli/

@@ -55,6 +55,30 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  admin-e2e:
+    name: Content editor e2e (local mode)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      # Runs `next dev` (Keystatic local mode) and drives the editor UI.
+      - run: pnpm test:e2e:admin
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-admin
+          path: playwright-report-admin/
+          retention-days: 7
+
   lighthouse:
     name: Lighthouse CI (mobile budgets)
     runs-on: ubuntu-latest

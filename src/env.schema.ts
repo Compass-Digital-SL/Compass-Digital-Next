@@ -14,6 +14,17 @@ export const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
+
+  // Content editor — Keystatic GitHub mode (COMDIGIT-161.3). Optional here so
+  // local dev, tests and CI builds (which run in local mode / without secrets)
+  // still validate. In production ALL FOUR must be set in the Vercel project, or
+  // the editor's GitHub sign-in cannot work. See docs/admin/DECISIONS.md.
+  KEYSTATIC_GITHUB_CLIENT_ID: z.string().min(1).optional(),
+  KEYSTATIC_GITHUB_CLIENT_SECRET: z.string().min(1).optional(),
+  // Signs the editor's session cookie. Generate with `openssl rand -hex 32`.
+  KEYSTATIC_SECRET: z.string().min(1).optional(),
+  // Public: the GitHub App's slug, used to build the install/sign-in URL.
+  NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG: z.string().min(1).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
