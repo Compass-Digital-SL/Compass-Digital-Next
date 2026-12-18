@@ -41,9 +41,11 @@ test("a 404 page sends all security headers", async ({ request }) => {
   expectBaseSecurityHeaders(res);
 });
 
-test("admin area is private: noindex and never cached", async ({ request }) => {
-  const res = await request.get("/admin");
-  // Route is built later (COMDIGIT-161); the privacy headers apply regardless.
+test("content editor is private: noindex and never cached", async ({
+  request,
+}) => {
+  // The editor (COMDIGIT-161) lives at /keystatic with its own stricter headers.
+  const res = await request.get("/keystatic");
   expectBaseSecurityHeaders(res);
   expect(res.headers()["x-robots-tag"]).toContain("noindex");
   expect(res.headers()["cache-control"]).toContain("no-store");

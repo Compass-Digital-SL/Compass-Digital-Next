@@ -13,7 +13,9 @@ import type { NextConfig } from "next";
  * per page, so neither a fixed hash nor 'self' alone can allow them without a
  * nonce. Everything else is locked to 'self'. The trade-off, and how to tighten
  * it, is written up in docs/security.md. Only add an origin here if the site
- * really loads from it; 161.3 adds the content-editor allowances for /admin.
+ * really loads from it. The content editor at /keystatic gets its own, slightly
+ * looser policy below (adminContentSecurityPolicy) so these public rules stay
+ * strict.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -30,6 +32,31 @@ const contentSecurityPolicy = [
   "frame-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+/**
+ * CSP for the content editor at /keystatic only. Keystatic runs in GitHub mode
+ * in production: the editor's browser talks directly to the GitHub API and loads
+ * avatars/images from GitHub, so those exact origins are allowed here and here
+ * only. Everything else stays locked to 'self', matching the public policy.
+ * Rationale is recorded in docs/security.md.
+ */
+const adminContentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com",
+  "font-src 'self'",
+  "connect-src 'self' https://api.github.com https://github.com",
+  "manifest-src 'self'",
+  "media-src 'self'",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self' https://github.com",
   "upgrade-insecure-requests",
 ].join("; ");
 
@@ -51,9 +78,8 @@ const permissionsPolicy = [
   "interest-cohort=()",
 ].join(", ");
 
-/** Headers sent on every response. */
-const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+/** Security headers that are identical for public pages and the admin. */
+const baseSecurityHeaders = [
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
@@ -65,12 +91,20 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "off" },
 ];
 
+/** Headers sent on every public response. */
+const publicSecurityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  ...baseSecurityHeaders,
+];
+
 /**
- * The content admin (built in COMDIGIT-161) lives at /admin. It is a private,
- * logged-in area: never indexed, and signed-in pages must not be cached by the
- * browser or any shared cache. These headers are safe before the route exists.
+ * Headers for the content editor at /keystatic (COMDIGIT-161). It is a private,
+ * logged-in area: its own slightly looser CSP (GitHub origins), never indexed,
+ * and never cached by the browser or any shared cache.
  */
-const privateAdminHeaders = [
+const adminSecurityHeaders = [
+  { key: "Content-Security-Policy", value: adminContentSecurityPolicy },
+  ...baseSecurityHeaders,
   { key: "X-Robots-Tag", value: "noindex, nofollow" },
   { key: "Cache-Control", value: "no-store, max-age=0, must-revalidate" },
 ];
@@ -93,9 +127,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/:path*", headers: securityHeaders },
-      { source: "/admin", headers: privateAdminHeaders },
-      { source: "/admin/:path*", headers: privateAdminHeaders },
+      // Public strict policy on everything except the content editor and its API.
+      {
+        source: "/((?!keystatic|api/keystatic).*)",
+        headers: publicSecurityHeaders,
+      },
+      // Content editor: its own CSP + noindex + no-store.
+      { source: "/keystatic", headers: adminSecurityHeaders },
+      { source: "/keystatic/:path*", headers: adminSecurityHeaders },
+      { source: "/api/keystatic/:path*", headers: adminSecurityHeaders },
     ];
   },
 };

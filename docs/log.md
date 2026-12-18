@@ -45,3 +45,4 @@
 - 2026-12-18 — 161.1: recorded content-admin decisions in docs/admin/DECISIONS.md (Keystatic Git-based admin; insights/work/testimonials; GitHub login, Anjula admin; email+Sheet lead destination). PR #39.
 
 - 2026-12-18 — 161.2: Content model (Keystatic + zod loaders in src/lib/content) and migrated the 3 insights + CeylonPrivé case study (slugs kept, bodies TODO, all draft). PR #40.
+- 2026-12-18 — 161.3: Content editor at /keystatic (Keystatic GitHub mode in prod, local mode for dev/e2e). GitHub-collaborator login, no public sign-up; editor noindex + robots disallow + scoped CSP; public routes moved into a (site) group so no admin JS ships on public pages. Fixed migrated {% comment %} TODO blocks so entries open in the editor. Added signed-out protection e2e + editor create/edit e2e (new admin playwright config + CI job).

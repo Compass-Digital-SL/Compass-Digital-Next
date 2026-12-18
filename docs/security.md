@@ -68,13 +68,39 @@ Add the **exact** origin, never a wildcard. Re-run `pnpm test:e2e` so the header
 test still passes, and note the reason here. Get owner approval before adding any
 third-party script, pixel or widget (CLAUDE.md hard rule).
 
-### The content admin (`/admin`)
+### The content editor (`/keystatic`)
 
-The admin dashboard (COMDIGIT-161) is a private, logged-in area. It is served
-with `X-Robots-Tag: noindex, nofollow` and `Cache-Control: no-store` so it is
-never indexed and signed-in pages are never cached. These headers are already in
-`next.config.ts`; task 161.3 adds the CSP allowances the chosen editor needs and
-records them here.
+The content editor (COMDIGIT-161) is a private, logged-in area at `/keystatic`
+(Keystatic's own route; its API is `/api/keystatic/*`). It is served with
+`X-Robots-Tag: noindex, nofollow` and `Cache-Control: no-store` so it is never
+indexed and signed-in pages are never cached, and it is also disallowed in
+`app/robots.ts` and carries page-level `noindex` metadata.
+
+**Access control:** Keystatic runs in GitHub mode in production. Editing happens
+through GitHub's own API with the signed-in user's OAuth token, so only people
+who are collaborators on the repo can sign in and change content — there is no
+public sign-up, and a signed-out visitor sees only the sign-in screen. Roles
+(Anjula = admin; Harsha, Themiya = editors) are repo collaborator access. Local
+development uses Keystatic local mode (writes to the working tree, no sign-in);
+it is never deployed.
+
+**CSP:** the editor needs origins the public site does not, so it has its own
+policy (`adminContentSecurityPolicy` in `next.config.ts`), scoped to
+`/keystatic*` and `/api/keystatic/*` only — the public pages keep the strict
+policy. What was added and why:
+
+- `connect-src https://api.github.com https://github.com` — the editor reads and
+  writes content directly against the GitHub API and runs the OAuth handshake.
+- `img-src https://avatars.githubusercontent.com https://raw.githubusercontent.com`
+  — GitHub user avatars and image previews from the repo.
+- `form-action https://github.com` — the GitHub sign-in redirect.
+
+Everything else stays locked to `'self'`. No third-party scripts are added.
+
+**Secrets:** `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`,
+`KEYSTATIC_SECRET` and `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (names in
+`src/env.schema.ts` and `.env.example`). Required in production only; set them in
+the Vercel project, never in the repo.
 
 ## Secrets and environment variables
 
