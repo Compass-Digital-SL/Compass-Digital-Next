@@ -45,9 +45,10 @@ test("the call to action links to the quote page and WhatsApp", async ({
   page,
 }) => {
   await page.goto("/work");
+  // next/link normalises the trailing slash on internal hrefs.
   await expect(
     page.getByRole("link", { name: "Get a free quote" }),
-  ).toHaveAttribute("href", "/get-a-quote/");
+  ).toHaveAttribute("href", /\/get-a-quote\/?$/);
 
   const whatsapp = page.getByRole("link", {
     name: "Talk to us on WhatsApp (opens in a new tab)",
@@ -63,7 +64,7 @@ test("a draft work item is not on the live showcase or its own URL", async ({
   await page.goto("/work");
   // No card links to the draft case study on the live site.
   await expect(
-    page.locator(`a[href="${CASE_STUDY_PATH}/"]`),
+    page.locator(`a[href*="/work/ceylonprive-travels"]`),
   ).toHaveCount(0);
 
   // And its own URL 404s while it is a draft.
@@ -80,7 +81,10 @@ test("an editor previewing sees the draft client work featured and labelled", as
   // The draft client case study now shows, labelled and linking to its page.
   await expect(page.getByText("Client project")).toBeVisible();
   const link = page.getByRole("link", { name: /CeylonPriv/ });
-  await expect(link.first()).toHaveAttribute("href", `${CASE_STUDY_PATH}/`);
+  await expect(link.first()).toHaveAttribute(
+    "href",
+    new RegExp(`${CASE_STUDY_PATH}/?$`),
+  );
   await expect(page.getByRole("status")).toContainText("Preview mode");
   await expectNoAxeViolations(page);
 
@@ -88,6 +92,6 @@ test("an editor previewing sees the draft client work featured and labelled", as
   await page.goto("/api/preview?disable=1");
   await page.goto("/work");
   await expect(
-    page.locator(`a[href="${CASE_STUDY_PATH}/"]`),
+    page.locator(`a[href*="/work/ceylonprive-travels"]`),
   ).toHaveCount(0);
 });

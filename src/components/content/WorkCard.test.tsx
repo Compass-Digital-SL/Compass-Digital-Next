@@ -1,15 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { WorkCard } from "./WorkCard";
 import type { Work } from "@/lib/content";
-
-// next/image needs the Next runtime; render a plain <img> for the unit test.
-vi.mock("next/image", () => ({
-  default: ({ src, alt }: { src: string; alt: string }) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} />
-  ),
-}));
 
 const base: Work = {
   title: "Compass Dental",

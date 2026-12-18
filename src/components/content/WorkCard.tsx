@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Heading, Text, Link } from "@/components/ui";
 import type { Work } from "@/lib/content";
 import s from "./WorkCard.module.css";
@@ -14,9 +13,14 @@ import s from "./WorkCard.module.css";
  *   work; work.md label decision) and the whole card opens the live sample in
  *   a new tab (rel="noopener noreferrer").
  *
- * The screenshot is a next/image with reserved space (width/height) so the
- * card causes no layout shift, and real alt text from the content entry
- * (schema requires non-empty alt on every published entry).
+ * The screenshot is a plain <img> with reserved space (width/height + the CSS
+ * aspect-ratio box) so the card causes no layout shift, lazy-loaded, with real
+ * alt text (the schema requires non-empty alt on every published entry). We do
+ * NOT use next/image here on purpose: /work is budget-checked by Lighthouse CI
+ * and shipping the next/image client runtime pushes the route over the
+ * script:size gate. The screenshots are pre-sized static WebP (~1200px, <80KB),
+ * so the optimizer would add little. (Deviation from DESIGN.md's "next/image
+ * for images" to hold the hard performance budget — flagged in NOW.md.)
  */
 export function WorkCard({ item }: { item: Work }) {
   const isClient = item.isClientWork;
@@ -49,12 +53,17 @@ export function WorkCard({ item }: { item: Work }) {
     <li className={s.card}>
       <figure className={s.media}>
         {item.heroImage ? (
-          <Image
+          // next/image's client runtime would break the /work Lighthouse
+          // script:size budget; these are pre-sized static WebP, so a plain
+          // lazy <img> is used instead (see the component doc comment above).
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             src={item.heroImage.src}
             alt={item.heroImage.alt}
             width={1200}
             height={750}
-            sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw"
+            loading="lazy"
+            decoding="async"
             className={s.shot}
           />
         ) : (
