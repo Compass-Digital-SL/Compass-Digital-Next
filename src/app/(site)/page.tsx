@@ -142,6 +142,7 @@ export default function Home() {
                     </Heading>
                     <Text className={s.serviceDesc}>{service.desc}</Text>
                     <Link href={service.href} more>
+                      <span className={s.srOnly}>Learn about </span>
                       {service.name}
                     </Link>
                   </div>

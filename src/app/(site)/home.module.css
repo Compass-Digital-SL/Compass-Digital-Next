@@ -111,6 +111,14 @@
   }
 }
 
+/* Three columns on wide screens so the five reasons sit 3 + 2 rather than
+ * leaving the fifth item orphaned on its own row (154.4 audit). */
+@media (min-width: 980px) {
+  .reasons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .reason {
   display: flex;
   flex-direction: column;
