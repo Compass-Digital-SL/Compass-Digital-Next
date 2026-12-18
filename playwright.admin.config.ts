@@ -14,6 +14,10 @@ const baseURL = `http://localhost:${PORT}`;
 
 export default defineConfig({
   testDir: "./e2e-admin",
+  // Seed a stable insight on disk before `next dev` starts (so Keystatic scans
+  // it at startup), and remove it (plus any created entries) afterwards.
+  globalSetup: "./e2e-admin/seed.setup.ts",
+  globalTeardown: "./e2e-admin/seed.teardown.ts",
   // Edits write to the working tree, so keep the admin specs serial.
   fullyParallel: false,
   workers: 1,

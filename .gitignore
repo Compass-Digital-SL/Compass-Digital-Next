@@ -24,7 +24,9 @@ next-env.d.ts
 /coverage
 /test-results/
 /playwright-report/
+/playwright-report-admin/
 /playwright/.cache/
+.lighthouseci/
 
 # Playwright CLI / runtime (may contain credentials)
 .playwright-cli/
@@ -55,6 +57,3 @@ res/
 .DS_Store
 *.log
 .vercel
-
-# Content entries created by the admin editor e2e (playwright.admin.config.ts)
-src/content/insights/e2-e-editor-test-*.mdoc

@@ -93,6 +93,8 @@ policy. What was added and why:
   writes content directly against the GitHub API and runs the OAuth handshake.
 - `img-src https://avatars.githubusercontent.com https://raw.githubusercontent.com`
   — GitHub user avatars and image previews from the repo.
+- `style-src https://fonts.googleapis.com` and `font-src https://fonts.gstatic.com`
+  — Keystatic's editor UI loads the Inter font from Google Fonts.
 - `form-action https://github.com` — the GitHub sign-in redirect.
 
 Everything else stays locked to `'self'`. No third-party scripts are added.
