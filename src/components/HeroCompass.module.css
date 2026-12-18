@@ -1,0 +1,130 @@
+/*
+ * Hero compass (154.5). Tokens only; the preview's hard-coded greys are mapped
+ * to light-stage tokens so the compass reads on the home hero (a light section
+ * in the built layout) and follows the OS dark theme through the same tokens.
+ * Only transform (rotate) is animated — no layout shift.
+ */
+
+.compass {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.compass svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* On the light hero the dial must still read as a compass at phone sizes, so
+ * the outer ring takes the stronger secondary ink; the inner ring stays quiet. */
+.ring {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+
+.ringIn {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.bezel {
+  transform-origin: 200px 200px;
+}
+
+.ticks line {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.ticks line.major {
+  stroke: var(--ink-2);
+  stroke-width: 1.25;
+}
+
+.cardinal {
+  fill: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.cardinalN {
+  fill: var(--ink);
+}
+
+.needle {
+  transform-origin: 200px 200px;
+  transform: rotate(0deg);
+}
+
+.needle .north {
+  fill: var(--accent);
+}
+
+.needle .south {
+  fill: var(--ink-2);
+}
+
+.hub {
+  fill: var(--bg);
+  stroke: var(--ink-2);
+  stroke-width: 1.25;
+}
+
+/* "Point it at real north" (touch devices with a sensor; iOS permission).
+ * Sits just below the compass so it never overlaps the hero CTAs stacked
+ * above it on a phone. */
+.hint {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--s3));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--pill);
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease);
+}
+
+.hint::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hint:hover {
+  border-color: var(--ink);
+}
+
+.hint[hidden] {
+  display: none;
+}
+
+/*
+ * Reduced motion: the dial never spins and the needle jumps to its angle (the
+ * JS handles the jump; this keeps any inline bezel rotation from transitioning).
+ */
+@media (prefers-reduced-motion: reduce) {
+  .bezel {
+    transform: none !important;
+  }
+}
