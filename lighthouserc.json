@@ -22,7 +22,9 @@
         "http://localhost:3000/industries/restaurants-and-cafes",
         "http://localhost:3000/industries/travel-and-tourism",
         "http://localhost:3000/industries/ecommerce-brands",
-        "http://localhost:3000/industries/corporates-and-smes"
+        "http://localhost:3000/industries/corporates-and-smes",
+        "http://localhost:3000/insights",
+        "http://localhost:3000/work"
       ],
       "numberOfRuns": 3,
       "settings": {

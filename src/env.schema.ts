@@ -25,6 +25,13 @@ export const envSchema = z.object({
   KEYSTATIC_SECRET: z.string().min(1).optional(),
   // Public: the GitHub App's slug, used to build the install/sign-in URL.
   NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG: z.string().min(1).optional(),
+
+  // Draft preview (COMDIGIT-161.4). A shared secret that unlocks the preview
+  // route (/api/preview), which turns on Next.js Draft Mode so an editor can
+  // see an unpublished draft at its real URL before publishing. Optional: when
+  // unset the preview route is disabled (returns 404) and only published
+  // content is ever served. Generate with `openssl rand -hex 32`.
+  KEYSTATIC_PREVIEW_SECRET: z.string().min(1).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

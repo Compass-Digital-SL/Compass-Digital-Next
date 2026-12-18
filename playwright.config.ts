@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { E2E_PREVIEW_SECRET } from "./e2e/preview-secret";
 
 const PORT = 3000;
 const baseURL = `http://localhost:${PORT}`;
@@ -25,5 +26,8 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    // Enable the draft-preview route for the content-publish spec. The secret
+    // only needs to exist at runtime (next start); the build does not need it.
+    env: { KEYSTATIC_PREVIEW_SECRET: E2E_PREVIEW_SECRET },
   },
 });

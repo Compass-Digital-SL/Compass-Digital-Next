@@ -10,6 +10,7 @@ import {
   type Work,
   type Testimonial,
 } from "./schema";
+import { assertHeroImageWithinLimits } from "./image-limits";
 
 /**
  * Reads content from the repo via Keystatic's local reader and validates every
@@ -26,6 +27,9 @@ function toHeroImage(
   alt: string | null | undefined,
 ) {
   if (!src) return null;
+  // Reject an over-size or wrong-format image at build time (COMDIGIT-161.4);
+  // the Keystatic editor has no cap of its own.
+  assertHeroImageWithinLimits(src);
   // An image with no alt text is invalid; surface it loudly.
   return heroImageSchema.parse({ src, alt: alt ?? "" });
 }
