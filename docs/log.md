@@ -41,3 +41,5 @@
 2026-12-17 — 154.4: built the remaining unblocked pages (Contact, Industries hub + 5 industry pages, FAQ, Process) on feat/page-industries-contact-faq-process; static Server Components, 30 unit + 18 e2e tests, auditor fixes applied.
 2026-12-17 — 154.5 done: hero compass immersive moment built in the home hero (Client Component, damped-spring needle follows pointer, reduced-motion safe, CLS 0, /first-load 142 KB gz). PR #38. Next: 154.6 (Work showcase, needs 161.2).
 2026-12-17 — 154.5 rework: hero compass re-architected to zero first-load JS (server-rendered SVG + static /hero-compass.js loaded on first interaction) after CI Lighthouse script budget failed on / (148.9 KB baseline, ~1 KB headroom). / back to baseline 152518 B, perf 1.0, CLS 0.
+
+- 2026-12-18 — 161.1: recorded content-admin decisions in docs/admin/DECISIONS.md (Keystatic Git-based admin; insights/work/testimonials; GitHub login, Anjula admin; email+Sheet lead destination). PR #39.
