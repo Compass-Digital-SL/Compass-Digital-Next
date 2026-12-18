@@ -8,6 +8,7 @@
 .compass {
   position: relative;
   width: 100%;
+  aspect-ratio: 1 / 1;
   margin-inline: auto;
 }
 
@@ -24,13 +25,13 @@
  * the outer ring takes the stronger secondary ink; the inner ring stays quiet. */
 .ring {
   fill: none;
-  stroke: var(--ink-2);
+  stroke: var(--stage-rule);
   stroke-width: 1;
 }
 
 .ringIn {
   fill: none;
-  stroke: var(--rule);
+  stroke: var(--grey-inner);
   stroke-width: 1;
 }
 
@@ -39,25 +40,25 @@
 }
 
 .ticks line {
-  stroke: var(--rule);
+  stroke: var(--stage-rule);
   stroke-width: 1;
 }
 
 .ticks line.major {
-  stroke: var(--ink-2);
+  stroke: var(--grey-tick);
   stroke-width: 1.25;
 }
 
 .cardinal {
-  fill: var(--ink-2);
+  fill: var(--stage-ink-2);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.06em;
 }
 
 .cardinalN {
-  fill: var(--ink);
+  fill: var(--stage-ink);
 }
 
 .needle {
@@ -70,12 +71,12 @@
 }
 
 .needle .south {
-  fill: var(--ink-2);
+  fill: var(--stage-rule);
 }
 
 .hub {
-  fill: var(--bg);
-  stroke: var(--ink-2);
+  fill: var(--stage);
+  stroke: var(--stage-ink-2);
   stroke-width: 1.25;
 }
 
@@ -85,22 +86,27 @@
 .hint {
   position: absolute;
   left: 50%;
-  top: calc(100% + var(--s3));
+  bottom: calc(100% + var(--s5));
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
+  /* 44px tap target kept for a11y, but quieter than the CTAs: hairline border,
+     muted ink, no pill fill — so it reads as a small control, not a 3rd button
+     (154.5 audit). */
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 var(--s3);
   border-radius: var(--pill);
-  border: 1px solid var(--rule);
-  background: var(--bg);
-  color: var(--ink);
+  border: 1px solid var(--grey-inner);
+  background: transparent;
+  color: var(--stage-ink-2);
   font-size: var(--fs-small);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.25s var(--ease);
+  transition:
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
 }
 
 .hint::before {
@@ -112,7 +118,8 @@
 }
 
 .hint:hover {
-  border-color: var(--ink);
+  border-color: var(--stage-rule);
+  color: var(--stage-ink);
 }
 
 .hint[hidden] {

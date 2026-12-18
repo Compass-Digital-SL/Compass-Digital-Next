@@ -4,49 +4,101 @@
  * 154.5) so there is no layout shift and no motion here yet.
  */
 
-/* --- Hero --- */
-.hero {
-  display: grid;
-  gap: var(--s6);
-  align-items: center;
+/* --- Hero: the dark "stage" immersive moment (154.5) ---
+ * DESIGN.md ## Motion + design-preview/index.html: a dark stage hero with a
+ * centred head, the compass below showing only its top two-thirds, and a
+ * hero-foot strip the lower third sinks behind.
+ *
+ * The compass is sized from viewport WIDTH only (clamp, no viewport-height
+ * unit) so its square never changes as the mobile address bar shows/hides —
+ * keeping cumulative layout shift at 0 (hard budget, CLAUDE.md). The preview's
+ * svh-based full-viewport fit is intentionally not reproduced for that reason;
+ * noted in the PR.
+ */
+.heroStage {
+  /* Forced-dark stage; remap the role tokens so descendants (the compass)
+     read the stage palette, mirroring the preview's .stage block. */
+  background: var(--stage);
+  color: var(--stage-ink);
+  --bg: var(--stage);
+  --ink: var(--stage-ink);
+  --ink-2: var(--stage-ink-2);
+  --rule: var(--stage-rule);
+  --tile: var(--stage-tile);
+  color-scheme: dark;
+  overflow: hidden;
 }
 
-@media (min-width: 900px) {
-  .hero {
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: var(--s8);
-  }
-}
-
-.heroCopy {
+.heroWrap {
+  --cs: clamp(300px, 72vw, 420px); /* compass size, width-driven (CLS-safe) */
   display: flex;
   flex-direction: column;
+  align-items: center;
+  /* Kept modest so the compass and the hero-foot trio sit above the fold on a
+     typical laptop (1440x900) while still giving the hero room (154.5 audit). */
+  padding-top: clamp(var(--s6), 5vw, var(--s8));
+}
+
+.heroHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: var(--s5);
+  max-width: var(--narrow);
+  text-align: center;
+  padding-bottom: clamp(var(--s7), 6vw, var(--s8));
 }
 
 .heroSub {
-  max-width: 48ch;
+  max-width: 34ch;
 }
 
 .heroActions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--s3);
   margin-top: var(--s2);
 }
 
 /*
- * Compass slot: reserves the square the 154.5 immersive moment occupies.
- * aspect-ratio keeps CLS at 0 whether or not the compass JS has run.
+ * Compass slot: reserves the compass's square (aspect-ratio) so CLS is 0
+ * whether or not the behaviour JS has run. The negative bottom margin pulls
+ * the hero-foot up over the lower third, so the compass shows only its top
+ * two-thirds and the rest sinks behind the strip.
  */
 .compassSlot {
   position: relative;
+  width: var(--cs);
   aspect-ratio: 1 / 1;
-  width: 100%;
-  max-width: 480px;
-  margin-inline: auto;
-  display: grid;
-  place-items: center;
+  margin: 0 auto calc(var(--cs) / -3);
+  flex: none;
+}
+
+/* --- Hero-foot strip ("the short version") --- */
+.heroFoot {
+  position: relative;
+  z-index: 1;
+  background: var(--stage);
+  border-top: 1px solid var(--grey-inner);
+  padding-block: var(--s5);
+}
+
+.heroFootList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2) var(--s7);
+  margin: 0;
+  padding-inline: var(--gutter);
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--stage-ink-2);
+}
+
+.heroFootList b {
+  color: var(--stage-ink);
+  font-weight: 500;
 }
 
 /* --- Service grid ("What we do") --- */
