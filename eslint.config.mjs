@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
     "graphify-out/**",
     "coverage/**",
     "playwright-report/**",
+    "playwright-report-admin/**",
     "test-results/**",
   ]),
 ]);
