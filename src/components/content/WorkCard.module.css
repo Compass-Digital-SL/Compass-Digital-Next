@@ -1,0 +1,93 @@
+/*
+ * Work showcase card (COMDIGIT-154.6). Tokens only (src/styles/tokens.css); no
+ * new design values, no motion that shifts layout.
+ */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0;
+}
+
+/* Screenshot frame — reserves a 16:10 box so the image never shifts layout. */
+.media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--r-tile);
+  background: var(--tile);
+  border: 1px solid var(--rule);
+}
+
+.shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Placeholder used only until a published entry carries its screenshot. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s4);
+  text-align: center;
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+
+/* Label — a plain tag, never a pill/button (## Components). */
+.badge {
+  position: absolute;
+  top: var(--s3);
+  left: var(--s3);
+  z-index: 1;
+  padding: var(--s1) var(--s2);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: var(--fs-tiny);
+  line-height: var(--lh-small);
+  font-weight: 500;
+}
+
+/* The real-client tag carries the sparing red accent dot. */
+.badge[data-variant="client"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.title {
+  margin: 0;
+}
+
+/* Whole-card click target without JS (## Components, tiles). */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-tile);
+}
+
+.trade {
+  margin: 0;
+}
