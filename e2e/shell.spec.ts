@@ -71,7 +71,23 @@ test.describe("Site shell", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Menu", exact: true }).click();
     await expect(page.locator("#mobile-menu")).toBeVisible();
-    const results = await new AxeBuilder({ page }).withTags([...wcag]).analyze();
+    // Panel links reveal with a staggered opacity animation (0 -> 1). axe must
+    // run only after it settles: at partial opacity a near-white link composites
+    // over the black panel to a grey that fails contrast (flaky false positive).
+    await page.waitForFunction(() => {
+      const menu = document.getElementById("mobile-menu");
+      if (!menu) return false;
+      const links = menu.querySelectorAll("a");
+      return (
+        links.length > 0 &&
+        Array.from(links).every(
+          (el) => parseFloat(getComputedStyle(el).opacity) === 1,
+        )
+      );
+    });
+    const results = await new AxeBuilder({ page })
+      .withTags([...wcag])
+      .analyze();
     expect(results.violations).toEqual([]);
   });
 
@@ -81,12 +97,13 @@ test.describe("Site shell", () => {
     const response = await page.goto("/this-page-does-not-exist");
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Back to home" })).toHaveAttribute(
-      "href",
-      "/",
-    );
+    await expect(
+      page.getByRole("link", { name: "Back to home" }),
+    ).toHaveAttribute("href", "/");
 
-    const results = await new AxeBuilder({ page }).withTags([...wcag]).analyze();
+    const results = await new AxeBuilder({ page })
+      .withTags([...wcag])
+      .analyze();
     expect(results.violations).toEqual([]);
   });
 });
