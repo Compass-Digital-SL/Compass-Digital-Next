@@ -20,16 +20,19 @@ describe("Contact page", () => {
     ).toHaveAttribute("href", "mailto:info@compassdigital.space");
   });
 
-  it("renders the message form UI with a Send message button", () => {
+  it("renders the wired contact form with its labelled fields (158.1)", () => {
     render(<Contact />);
     expect(screen.getByLabelText(/your name/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/email or phone/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/business name/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/phone or whatsapp/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/email \(optional\)/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/what do you need/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/your message/i)).toBeInTheDocument();
-    // Inert until 158.1 wires the hand-off: type="button" so it cannot submit
-    // the form as a GET and leak personal data into the URL.
+    expect(screen.getByRole("checkbox", { name: /agree/i })).toBeInTheDocument();
+    // Wired now: a real submit button that posts to the lead hand-off action.
     expect(
       screen.getByRole("button", { name: /send message/i }),
-    ).toHaveAttribute("type", "button");
+    ).toHaveAttribute("type", "submit");
   });
 
   it("closes with a free-quote primary action and a WhatsApp link", () => {

@@ -40,11 +40,20 @@ test("the quote form exposes its labelled fields and submit button", async ({
 }) => {
   await page.goto(PATH);
   await expect(page.getByLabel("Your name")).toBeVisible();
-  await expect(page.getByLabel("Email or phone")).toBeVisible();
-  await expect(page.getByLabel("What are you interested in?")).toBeVisible();
+  await expect(page.getByLabel("Business name")).toBeVisible();
+  await expect(page.getByLabel("Phone or WhatsApp number")).toBeVisible();
+  await expect(page.getByLabel("What do you need?")).toBeVisible();
+  await expect(page.getByLabel("Your message")).toBeVisible();
   await expect(
     page.getByRole("button", { name: /get my free quote/i }),
   ).toBeVisible();
+});
+
+test("a ?service= link pre-selects that service in the form", async ({
+  page,
+}) => {
+  await page.goto(`${PATH}?service=seo`);
+  await expect(page.getByLabel("What do you need?")).toHaveValue("seo");
 });
 
 test("the WhatsApp link opens safely in a new tab", async ({ page }) => {

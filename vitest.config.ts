@@ -13,6 +13,10 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(__dirname, "src"),
+      // The real `server-only` module throws on import outside React Server;
+      // in jsdom unit tests we stub it so pages/components that reach the lead
+      // hand-off (which imports @/env) can render. The Next build is unaffected.
+      "server-only": resolve(__dirname, "src/test/server-only-stub.ts"),
     },
   },
 });
