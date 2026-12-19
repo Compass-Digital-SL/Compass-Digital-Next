@@ -79,22 +79,82 @@ Confirmed by Harsha, 2026-12-16:
 Harsha, 2026-12-16. Only CeylonPrivé is a **real client**. The rest are demonstration
 sites built by Compass Digital (hosted on vercel.app), **not paid client engagements**.
 
-**Labelling — decision pending (Open).** Harsha asked *not* to use the literal label
-"Sample site" on them. This conflicts with the content rule (`.claude/rules/content.md`:
-"Sample/showcase sites must be labelled as samples") and the CLAUDE.md hard rule against
-presenting invented clients. These sites therefore **must not be shown as real client
-work**; a neutral framing that is still truthful is needed (e.g. "Recent build",
-"Example site", or a "Our work" section that doesn't claim a client). Final wording to be
-confirmed by Harsha before the Work page (154.6). More sample URLs to come later.
+**Labelling (confirmed Harsha 2026-12-19, "do what fits").** Every site below is a
+**Demo site** — a fictional concept/demo built by Compass Digital, **not** a paid client
+engagement — unless its Label column says otherwise. Demo sites are never presented as
+real client work. **CeylonPrivé is the only confirmed real client.** `acyncravers.lk` is
+our own product ("Our product"). Sites on `compass-*` slugs state on-page that they are
+fictional concepts; the custom-slug sites use real-looking Sri Lankan contact details but
+are **not** confirmed clients, so they stay Demo sites. "★" = featured on the Work page.
 
-| Name | Type | Trade | Live URL |
-|------|------|-------|----------|
-| CeylonPrivé Travels (Pvt) Ltd | Real client (2023) | Travel & tourism | https://ceylonprive-travels.vercel.app/ |
-| Compass Pool Care | Sample site | Pool care / services | https://compass-poolcare.vercel.app/ |
-| Compass Fashion | Sample site | Fashion / retail | https://compass-fashion.vercel.app/ |
-| Ratna House | Sample site | Ceylon sapphires / jewellery (Ratnapura) | https://ratna-house-gems.vercel.app/ |
-| Ceylon Trails | Sample site | Travel & tourism (private SL tours) | https://ceylon-trails-tourism.vercel.app/ |
-| FOLIOFORM | Sample site | Portfolio website template | https://compass-portfolio.vercel.app/ |
+Source for the 58-site list and labels: **Anju, 2026-12-17**; live-site audit 2026-12-19
+(all 58 returned HTTP 200). Dropped from Anju's 59: `ratna-house-gems.vercel.app` — it is
+a Compass Digital "Sample landing pages" index page, not a business site. The real Ratna
+House sapphire site is `ratna-house-gems-jewellery.vercel.app` (corrected below).
+
+CeylonPrivé (real client) — screenshots and case study tracked separately (154.6).
+
+| Name | Label | Trade group | Live URL |
+|------|-------|-------------|----------|
+| CeylonPrivé Travels (Pvt) Ltd | Real client (2023) | Hotels, stays & travel | https://ceylonprive-travels.vercel.app/ |
+| GHOSTLADLE | Demo site | Food & drink | https://compass-cloud-kitchen.vercel.app |
+| Long Linen | Demo site | Food & drink | https://compass-catering.vercel.app |
+| Cherry & Crema | Demo site | Food & drink | https://compass-cafe-tau.vercel.app |
+| Bramble & Tier | Demo site | Food & drink | https://compass-cakes.vercel.app |
+| Leafquill | Demo site | Food & drink | https://compass-tea-spice.vercel.app |
+| Temper & Tide ★ | Demo site | Food & drink | https://compass-restaurant.vercel.app |
+| VERDIGRIS | Demo site | Food & drink | https://compass-bar.vercel.app |
+| Kite Lane | Demo site | Hotels, stays & travel | https://compass-stays.vercel.app |
+| HARDPOINT | Demo site | Hotels, stays & travel | https://compass-adventure.vercel.app |
+| STARWELL | Demo site | Hotels, stays & travel | https://compass-hotel.vercel.app |
+| Halyard House | Demo site | Hotels, stays & travel | https://compass-yacht.vercel.app |
+| Kottamba ★ | Demo site | Hotels, stays & travel | https://compass-resort.vercel.app |
+| Midula Villas | Demo site | Hotels, stays & travel | https://compass-villas.vercel.app |
+| SPOORLINE | Demo site | Hotels, stays & travel | https://compass-safari.vercel.app |
+| HALOCLINE | Demo site | Hotels, stays & travel | https://compass-diving.vercel.app |
+| WILDROAM | Demo site | Hotels, stays & travel | https://compass-camping.vercel.app |
+| Ceylon Trails ★ | Demo site | Hotels, stays & travel | https://ceylon-trails-tourism.vercel.app |
+| VELOUR | Demo site | Shops & retail | https://compass-toys.vercel.app |
+| Little Nest | Demo site | Shops & retail | https://compass-baby.vercel.app |
+| AMPLIFY | Demo site | Shops & retail | https://compass-musicstore.vercel.app |
+| AFTERNOTE | Demo site | Shops & retail | https://compass-perfume.vercel.app |
+| STILEROOM | Demo site | Shops & retail | https://compass-furniture-silk.vercel.app |
+| Bezelwright | Demo site | Shops & retail | https://compass-jewellery.vercel.app |
+| LISTFUL | Demo site | Shops & retail | https://compass-grocery.vercel.app |
+| OFFCUT | Demo site | Shops & retail | https://compass-apparel.vercel.app |
+| FORME Optical | Demo site | Shops & retail | https://compass-optical.vercel.app |
+| Ink & Margin | Demo site | Shops & retail | https://compass-books.vercel.app |
+| KERF | Demo site | Shops & retail | https://compass-hardware.vercel.app |
+| KAOLIN ★ | Demo site | Shops & retail | https://compass-fashion.vercel.app |
+| Nova Mobile | Demo site | Shops & retail | https://compass-mobile-taupe.vercel.app |
+| Ratna House ★ | Demo site | Shops & retail | https://ratna-house-gems-jewellery.vercel.app |
+| Volt Mobile | Demo site | Shops & retail | https://volt-mobile-electronics.vercel.app |
+| WriteSpace | Demo site | Shops & retail | https://write-space-lk.vercel.app |
+| Fernline Medical Centre | Demo site | Health & clinics | https://compass-medical-wine.vercel.app |
+| Pawheight | Demo site | Health & clinics | https://compass-veterinary.vercel.app |
+| Cusp & Canal | Demo site | Health & clinics | https://compass-dental.vercel.app |
+| Lilywick | Demo site | Health & clinics | https://compass-ayurveda.vercel.app |
+| FOLDLINE | Demo site | Health & clinics | https://compass-pharmacy.vercel.app |
+| MERIDIAN | Demo site | Health & clinics | https://compass-cosmeticclinic.vercel.app |
+| Halflight | Demo site | Beauty & wellness | https://compass-yoga.vercel.app |
+| SOMA | Demo site | Beauty & wellness | https://compass-massage.vercel.app |
+| Nail Theory | Demo site | Beauty & wellness | https://compass-nails.vercel.app |
+| The Stillhouse | Demo site | Beauty & wellness | https://compass-spa.vercel.app |
+| The Blackroom | Demo site | Beauty & wellness | https://compass-tattoo.vercel.app |
+| Tidewell Plumbing | Demo site | Home services & trades | https://compass-plumbing-nine.vercel.app |
+| Halden Roofworks | Demo site | Home services & trades | https://compass-roofing-one.vercel.app |
+| Pellucid Pool Care | Demo site | Home services & trades | https://compass-poolcare.vercel.app |
+| Wrenfold Home Care | Demo site | Home services & trades | https://compass-housecleaning.vercel.app |
+| STILLWATT | Demo site | Cars & transport | https://compass-evcharging.vercel.app |
+| CAMBER Tyre & Fit | Demo site | Cars & transport | https://compass-tyres.vercel.app |
+| Nine & Three Driving Academy | Demo site | Cars & transport | https://compass-drivingschool.vercel.app |
+| Apex Auto Lanka | Demo site | Cars & transport | https://apex-auto-automotive.vercel.app |
+| NOIRÉ Cinema | Demo site | Property, events & other | https://compass-theatre.vercel.app |
+| Salle Varenne | Demo site | Property, events & other | https://compass-painting.vercel.app |
+| FOLIOFORM | Demo site | Property, events & other | https://compass-portfolio.vercel.app |
+| Saffron & Lotus ★ | Demo site | Property, events & other | https://saffron-lotus-wedding.vercel.app |
+| Horizon Lanka Properties | Demo site | Property, events & other | https://horizon-lanka-real-estate.vercel.app |
+| acyncravers | Our product | Property, events & other | https://acyncravers-lk.vercel.app |
 
 - CeylonPrivé case study: "Custom web platform built with Next.js, Node.js, Supabase,
   Express.js and Prisma." — _live site, confirmed Harsha 2026-12-16._
@@ -136,10 +196,13 @@ essential"):
   - Themiya Dissanayake — Quality Assurance Engineer
 
   Photos still to come. Add a team section in a later run once Harsha approves publishing.
-- **Sample-site labelling:** Harsha asked not to use the literal "Sample site" label;
-  needs a truthful neutral wording that doesn't present demo sites as real client work
-  (see "Clients & work" above). Resolve before 154.6.
-- **Which samples to feature** on the Work page, and in what order; more URLs promised later.
+- ~~**Sample-site labelling.**~~ **Resolved — Harsha 2026-12-16 (work.md) / 2026-12-19
+  (154.7):** demo sites labelled **"Demo site"**; our own product labelled "Our product";
+  only CeylonPrivé is a real client. See "Clients & work" above.
+- ~~**Which samples to feature** on the Work page, and in what order.~~ **Resolved —
+  Harsha 2026-12-19 (154.7, "do what fits"):** 58 demo/product sites confirmed across 8
+  trade groups; featured (★) = Ceylon Trails, Ratna House, Saffron & Lotus, Temper & Tide,
+  KAOLIN, Kottamba. CeylonPrivé is the featured real client. More URLs may come later.
 - **Reviews/testimonials:** live site says Google reviews "go live with our Business
   Profile" — none available yet.
 - **Legal text** for Terms, Privacy, Cookie policy (Harsha to supply).

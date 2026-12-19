@@ -37,16 +37,19 @@ _Rule: wordmark in primary places, symbol mark elsewhere (content.md)._
 Needed for the Work showcase (154.6 captures them with playwright-cli at 1440px & 390px,
 saved as WebP). Live URLs confirmed by Harsha 2026-12-16:
 
-| Site | URL | Screenshot status |
-|------|-----|-------------------|
-| CeylonPrivé Travels (real client) | https://ceylonprive-travels.vercel.app/ | ⏳ capture in 154.6 |
-| Compass Pool Care (sample) | https://compass-poolcare.vercel.app/ | ⏳ capture in 154.6 |
-| Compass Fashion (sample) | https://compass-fashion.vercel.app/ | ⏳ capture in 154.6 |
-| Ratna House (sample) | https://ratna-house-gems.vercel.app/ | ⏳ capture in 154.6 |
-| Ceylon Trails (sample) | https://ceylon-trails-tourism.vercel.app/ | ⏳ capture in 154.6 |
-| FOLIOFORM (sample) | https://compass-portfolio.vercel.app/ | ⏳ capture in 154.6 |
+**Canonical site list:** the "Clients & work" table in `docs/content/facts.md` (58 demo/
+product sites + CeylonPrivé, confirmed Harsha 2026-12-19). Capture one screenshot per
+published site at **1440px and 390px**, saved as **WebP** (~1200px wide, < 80 KB each)
+where the content store keeps images. No live iframes, no images from other sites.
 
-_More sample URLs promised by Harsha ("will give more later")._
+| Scope | Count | Screenshot status |
+|-------|-------|-------------------|
+| CeylonPrivé Travels (real client) | 1 | ⏳ capture in 154.6/154.7 |
+| Demo / product sites (facts.md table) | 58 | ⏳ capture in 154.7 Part B |
+
+_Note: `ratna-house-gems.vercel.app` was dropped (it is a Compass Digital sample-index
+page, not a business site). Ratna House = `ratna-house-gems-jewellery.vercel.app`. More
+URLs may come later._
 
 ## Files received this session
 
