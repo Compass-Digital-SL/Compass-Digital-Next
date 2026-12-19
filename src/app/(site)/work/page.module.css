@@ -29,8 +29,66 @@
   gap: var(--s8);
 }
 
+/* Each group clears the header when reached via a jump-list anchor. */
+.block {
+  scroll-margin-top: var(--s9);
+}
+
 .blockHead {
   margin: 0 0 var(--s6);
+}
+
+/* --- Jump list: plain anchor links to each trade group (works without JS) --- */
+.jump {
+  margin-top: var(--s8);
+}
+
+.jumpList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chips: a clear, tappable control (44px target, WCAG 2.2 SC 2.5.8 / tap-size
+ * rule) that reads as navigation rather than faint text. Tokens only. */
+.jumpList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--s1) var(--s3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.jumpList a:hover,
+.jumpList a:focus-visible {
+  border-color: var(--ink);
+  background: var(--tile);
+}
+
+/* "Back to top" at the end of each group — the page is long on mobile. A plain
+ * anchor (no JS), sized as a proper tap target. */
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--s5);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  text-decoration: none;
+}
+
+.backToTop:hover,
+.backToTop:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 /* Reserve space while the list streams in, so the grid arriving causes no shift. */

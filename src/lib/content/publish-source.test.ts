@@ -23,7 +23,10 @@ describe("the sitemap/listing source excludes drafts by default", () => {
   it("lists no work item whose draft flag is set", async () => {
     const published = await getWork({ includeDrafts: false });
     expect(published.every((w) => w.draft === false)).toBe(true);
-    expect(published).toHaveLength(0);
+    // The 58 demo/product sites (154.7) are published; the still-draft CeylonPrivé
+    // case study must not leak into the public listing.
+    expect(published.length).toBeGreaterThan(0);
+    expect(published.some((w) => w.slug === "ceylonprive-travels")).toBe(false);
   });
 
   it("includes an entry once its draft flag is cleared (preview parity)", async () => {
