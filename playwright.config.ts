@@ -28,6 +28,9 @@ export default defineConfig({
     timeout: 180_000,
     // Enable the draft-preview route for the content-publish spec. The secret
     // only needs to exist at runtime (next start); the build does not need it.
-    env: { KEYSTATIC_PREVIEW_SECRET: E2E_PREVIEW_SECRET },
+    // LEADS_E2E unlocks a test-only hook in the contact form action so the
+    // enquiry spec can exercise the failed-send path (email fail@contact.test).
+    // Never set in production.
+    env: { KEYSTATIC_PREVIEW_SECRET: E2E_PREVIEW_SECRET, LEADS_E2E: "1" },
   },
 });

@@ -4,23 +4,16 @@ import {
   Section,
   Heading,
   Text,
-  Button,
   Link,
-  Field,
-  Input,
-  Textarea,
-  Select,
 } from "@/components/ui";
+import { ContactForm } from "@/components/ContactForm";
 import s from "./page.module.css";
 
 /**
- * Get a quote page (154.4). Static Server Component built word for word from
- * the approved copy in docs/content/pages/get-a-quote.md. Tokens and base
- * components only; no motion, no Client Component.
- *
- * Form UI only: the form is not wired to anything yet — task 158.1 connects it
- * to the lead hand-off. The <form> has no action, so it stays static and the
- * page prerenders. Link-based prefill (service/industry) also comes with 158.1.
+ * Get a quote / free-call page (154.4, form wired in 158.1). Static Server
+ * Component; the shared <ContactForm> (a Client Component) posts to the lead
+ * hand-off server action and degrades to a plain form POST without JavaScript.
+ * A link like /get-a-quote/?service=seo pre-selects that service in the form.
  */
 export const metadata: Metadata = {
   title: "Get a Free Quote | Compass Digital",
@@ -44,26 +37,6 @@ const steps = [
     title: "You get a fixed quote.",
     body: "Clear pricing before any work starts. No surprises.",
   },
-] as const;
-
-const serviceOptions = [
-  { value: "", label: "Choose a service" },
-  { value: "website", label: "Website" },
-  { value: "seo", label: "SEO" },
-  { value: "pos", label: "POS system" },
-  { value: "app", label: "Mobile app" },
-  { value: "ecommerce", label: "E-commerce" },
-  { value: "custom-software", label: "Custom software" },
-  { value: "not-sure", label: "Not sure yet" },
-] as const;
-
-const industryOptions = [
-  { value: "", label: "Prefer not to say" },
-  { value: "retail-shops", label: "Retail shop" },
-  { value: "restaurants-and-cafes", label: "Restaurant or café" },
-  { value: "travel-and-tourism", label: "Travel & tourism" },
-  { value: "ecommerce-brands", label: "E-commerce brand" },
-  { value: "corporates-and-smes", label: "Corporate or SME" },
 ] as const;
 
 export default function GetAQuote() {
@@ -120,69 +93,10 @@ export default function GetAQuote() {
                   Tell us what you need
                 </Heading>
               </div>
-              <form className={s.form} noValidate>
-                <Field id="name" label="Your name" required>
-                  {(props) => (
-                    <Input
-                      {...props}
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                    />
-                  )}
-                </Field>
-
-                <Field
-                  id="contact"
-                  label="Email or phone"
-                  required
-                  hint="A WhatsApp number is welcome."
-                >
-                  {(props) => (
-                    <Input {...props} name="contact" type="text" />
-                  )}
-                </Field>
-
-                <Field id="service" label="What are you interested in?">
-                  {(props) => (
-                    <Select {...props} name="service" defaultValue="">
-                      {serviceOptions.map((option) => (
-                        <option
-                          key={option.value || "placeholder"}
-                          value={option.value}
-                          disabled={option.value === ""}
-                        >
-                          {option.label}
-                        </option>
-                      ))}
-                    </Select>
-                  )}
-                </Field>
-
-                <Field id="industry" label="Your industry (optional)">
-                  {(props) => (
-                    <Select {...props} name="industry" defaultValue="">
-                      {industryOptions.map((option) => (
-                        <option key={option.value || "none"} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </Select>
-                  )}
-                </Field>
-
-                <Field
-                  id="message"
-                  label="Your message (optional)"
-                  hint="A short note about what you need."
-                >
-                  {(props) => <Textarea {...props} name="message" />}
-                </Field>
-
-                <div className={s.submitRow}>
-                  <Button type="submit">Get my free quote</Button>
-                </div>
-              </form>
+              <ContactForm
+                pageUrl="/get-a-quote/"
+                submitLabel="Get my free quote"
+              />
             </div>
 
             {/* Prefer to talk now + reassurance */}

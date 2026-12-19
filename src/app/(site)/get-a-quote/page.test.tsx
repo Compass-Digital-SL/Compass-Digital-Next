@@ -10,12 +10,13 @@ describe("Get a quote page", () => {
     expect(headings[0]).toHaveTextContent("Tell us where you want to go.");
   });
 
-  it("has the quote form with its labelled fields and submit button", () => {
+  it("has the wired quote form with its labelled fields and submit button (158.1)", () => {
     render(<GetAQuote />);
     expect(screen.getByLabelText(/your name/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/email or phone/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/interested in/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/your industry/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/business name/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/phone or whatsapp/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/email \(optional\)/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/what do you need/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/your message/i)).toBeInTheDocument();
     const submit = screen.getByRole("button", { name: /get my free quote/i });
     expect(submit).toHaveAttribute("type", "submit");

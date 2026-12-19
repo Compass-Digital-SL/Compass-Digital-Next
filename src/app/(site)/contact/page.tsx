@@ -4,25 +4,17 @@ import {
   Section,
   Heading,
   Text,
-  Button,
   ButtonLink,
   Link,
-  Field,
-  Input,
-  Textarea,
 } from "@/components/ui";
+import { ContactForm } from "@/components/ContactForm";
 import s from "./page.module.css";
 
 /**
- * Contact page (154.4). Static Server Component built word for word from the
- * approved copy in docs/content/pages/contact.md. Tokens and base components
- * only; no motion, no Client Component.
- *
- * Form UI only: the form is not wired to anything yet, task 158.1 connects it
- * to the lead hand-off. The submit button is deliberately type="button" (inert)
- * so that, with no action and no JS handler, pressing it cannot reload the page
- * as a GET that would put the visitor's name, contact and message in the URL
- * (privacy rule: no personal data in URLs). 158.1 wires the real submit.
+ * Contact page (154.4, form wired in 158.1). Static Server Component; the only
+ * interactive part is the shared <ContactForm>, a Client Component that posts
+ * to the lead hand-off server action and degrades to a plain form POST with
+ * JavaScript off. The page itself stays static.
  */
 export const metadata: Metadata = {
   title: "Contact Us — Talk to a Real Person | Compass Digital",
@@ -141,39 +133,7 @@ export default function Contact() {
                 you&rsquo;re after.
               </Text>
             </div>
-            <form className={s.form} noValidate>
-              <Field id="name" label="Your name" required>
-                {(props) => (
-                  <Input {...props} name="name" type="text" autoComplete="name" />
-                )}
-              </Field>
-
-              <Field
-                id="contact"
-                label="Email or phone"
-                required
-                hint="A WhatsApp number is welcome."
-              >
-                {(props) => <Input {...props} name="contact" type="text" />}
-              </Field>
-
-              <Field
-                id="need"
-                label="What do you need?"
-                hint="For example: a new website, SEO, a POS system."
-              >
-                {(props) => <Input {...props} name="need" type="text" />}
-              </Field>
-
-              <Field id="message" label="Your message">
-                {(props) => <Textarea {...props} name="message" />}
-              </Field>
-
-              <div className={s.submitRow}>
-                {/* Inert until 158.1 wires the lead hand-off (see file note). */}
-                <Button type="button">Send message</Button>
-              </div>
-            </form>
+            <ContactForm pageUrl="/contact/" submitLabel="Send message" />
           </div>
         </Container>
       </Section>
