@@ -50,3 +50,5 @@
 2026-12-18 — 154.4 Home: finished the audit/finishing pass on `/` (auditor screenshots 390/768/1024/1440 + unslop/web-design-guidelines/impeccable equivalents); applied sr-only service-link labels + 3-col "Why" grid; report at docs/reports/2026-12-18-154.4-home-audit.md. All checks green. PR feat/page-home → main.
 2026-12-18 154.5: Rebuilt the home hero to DESIGN.md ## Motion — dark stage, compass top-two-thirds behind a hero-foot trio strip; stage-token compass, needle-snap + hint + mobile-legibility fixes. Branch feat/signature-moment.
 2026-12-18 — 154.6: built the /work showcase (designed grid from the 161.2 content loaders; new WorkCard with Demo site / Client project labels + safe external links; CLS-safe next/image; unit + e2e tests; auditor pass applied). PR to main; CI pending.
+
+- 2026-12-19 — COMDIGIT-154 (154.7 Part A): recorded 58 demo/product sites + CeylonPrivé in facts.md across 8 trade groups (labels: Demo site, acyncravers=Our product); corrected Ratna House URL, dropped the CD sample-index page; screenshot plan in assets.md. Docs-only; checks green. Branch docs/work-sites.
