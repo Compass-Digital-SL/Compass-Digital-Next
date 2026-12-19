@@ -22,8 +22,13 @@ describe("content loaders read and validate the migrated files", () => {
 
   it("excludes the migrated drafts in a production view", async () => {
     expect(await getInsights({ includeDrafts: false })).toHaveLength(0);
-    expect(await getWork({ includeDrafts: false })).toHaveLength(0);
     expect(await getTestimonials({ includeDrafts: false })).toHaveLength(0);
+    // Work now holds the 58 published demo/product sites (154.7); the migrated
+    // CeylonPrivé case study stays a draft, so it is still excluded here.
+    const publishedWork = await getWork({ includeDrafts: false });
+    expect(publishedWork.every((w) => !w.draft)).toBe(true);
+    expect(publishedWork.some((w) => w.slug === "ceylonprive-travels")).toBe(false);
+    expect(publishedWork.length).toBeGreaterThanOrEqual(58);
   });
 
   it("parses the CeylonPrivé case study as confirmed client work", async () => {

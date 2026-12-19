@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { DraftBanner } from "@/components/content/DraftBanner";
 import { MarkdocBody } from "@/components/content/MarkdocBody";
-import { getWorkBySlug, getWorkContent, getWorkSlugs } from "@/lib/content";
+import { getWork, getWorkBySlug, getWorkContent } from "@/lib/content";
 import s from "@/components/content/content.module.css";
 
 /**
@@ -24,9 +24,16 @@ import s from "@/components/content/content.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
 
+/**
+ * Only real client work gets an internal case-study page. The demo/showcase
+ * sites (154.7) link out to the live sample from the /work index, so they have
+ * no /work/<slug>/ page — building ~60 near-identical internal pages would be
+ * thin content and hurt rankings. We pre-build only client work and 404 any
+ * non-client slug below (dynamicParams can't be used with cacheComponents).
+ */
 export async function generateStaticParams() {
-  const slugs = await getWorkSlugs({ includeDrafts: true });
-  return slugs.map((slug) => ({ slug }));
+  const work = await getWork({ includeDrafts: true });
+  return work.filter((w) => w.isClientWork).map((w) => ({ slug: w.slug }));
 }
 
 async function getPublishedWork(slug: string) {
@@ -37,7 +44,8 @@ async function getPublishedWork(slug: string) {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const item = await getPublishedWork(slug);
-  if (!item) return {};
+  // Demo/showcase sites have no internal case-study page (154.7).
+  if (!item || !item.isClientWork) return {};
   return {
     title: `${item.title} — Case Study | Compass Digital`,
     description: item.summary,
@@ -56,7 +64,9 @@ export default async function WorkPage({ params }: Params) {
   const item = isEnabled
     ? await getWorkBySlug(slug, { includeDrafts: true })
     : await getPublishedWork(slug);
-  if (!item) notFound();
+  // Only real client work has a case-study page; demo/showcase sites (154.7)
+  // link out from the /work index and 404 here.
+  if (!item || !item.isClientWork) notFound();
 
   return (
     <Section aria-labelledby="work-article-title">

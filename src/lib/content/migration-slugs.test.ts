@@ -76,10 +76,16 @@ describe("migrated content slugs match the url-map", () => {
     }
   });
 
-  it("every migrated work slug has a kept /work/<slug>/ URL", () => {
-    const slugs = slugsIn("work");
-    expect(slugs.length).toBeGreaterThan(0);
-    for (const slug of slugs) {
+  it("every client-work (case study) slug keeps its /work/<slug>/ URL", () => {
+    // Only real client work has an internal /work/<slug>/ case-study page. The
+    // 154.7 demo/product sites link out to the live sample and intentionally have
+    // no internal URL (dynamicParams=false), so they are not url-map entries.
+    const clientSlugs = slugsIn("work").filter((slug) => {
+      const fm = readFileSync(resolve(contentDir, "work", `${slug}.mdoc`), "utf8");
+      return /\nisClientWork:\s*true/.test(fm);
+    });
+    expect(clientSlugs.length).toBeGreaterThan(0);
+    for (const slug of clientSlugs) {
       expect(targets.has(`/work/${slug}/`)).toBe(true);
     }
   });

@@ -41,9 +41,11 @@ graphify-out/
 # Audit raw output (summaries are committed, raw is not)
 docs/reports/raw/
 
-# Local-only assets and scratch — Harsha's working files, never committed
-images/
-res/
+# Local-only assets and scratch — Harsha's working files, never committed.
+# Anchored to the repo root so the app's own served images (public/images/*,
+# e.g. the /work screenshots from 154.7) are committed and deploy correctly.
+/images/
+/res/
 
 # Installed tools (each clone runs S.1a to install them; not committed)
 .claude/settings.local.json

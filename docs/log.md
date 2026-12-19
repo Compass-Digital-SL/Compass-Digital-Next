@@ -52,3 +52,4 @@
 2026-12-18 — 154.6: built the /work showcase (designed grid from the 161.2 content loaders; new WorkCard with Demo site / Client project labels + safe external links; CLS-safe next/image; unit + e2e tests; auditor pass applied). PR to main; CI pending.
 
 - 2026-12-19 — COMDIGIT-154 (154.7 Part A): recorded 58 demo/product sites + CeylonPrivé in facts.md across 8 trade groups (labels: Demo site, acyncravers=Our product); corrected Ratna House URL, dropped the CD sample-index page; screenshot plan in assets.md. Docs-only; checks green. Branch docs/work-sites.
+2026-12-19 154.7 Part B: 58 demo/product sites published on /work (grouped by trade group, jump list, featured-first, 'Our product' label); hero WebP <=80KB in public/images/work; .gitignore anchored to repo root; PR #49.

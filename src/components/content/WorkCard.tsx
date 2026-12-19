@@ -22,9 +22,21 @@ import s from "./WorkCard.module.css";
  * so the optimizer would add little. (Deviation from DESIGN.md's "next/image
  * for images" to hold the hard performance budget — flagged in NOW.md.)
  */
-export function WorkCard({ item }: { item: Work }) {
+export function WorkCard({
+  item,
+  labelOverride,
+}: {
+  item: Work;
+  /**
+   * A tag for the rare non-demo, non-client case — today only our own product,
+   * Acync Ravers ("Our product"). A page-level distinction (154.7 Part B), not a
+   * content-type field. The card still opens the live site in a new tab.
+   */
+  labelOverride?: string;
+}) {
   const isClient = item.isClientWork;
-  const label = isClient ? "Client project" : "Demo site";
+  const label = labelOverride ?? (isClient ? "Client project" : "Demo site");
+  const variant = isClient ? "client" : labelOverride ? "product" : "demo";
 
   // The whole card is one click target. Client work links to its case study;
   // a demo site opens its live URL in a new tab with an explicit accessible
@@ -39,7 +51,11 @@ export function WorkCard({ item }: { item: Work }) {
       className={s.cardLink}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Open the ${item.title} demo site (opens in a new tab)`}
+      aria-label={
+        labelOverride
+          ? `Open ${item.title} (opens in a new tab)`
+          : `Open the ${item.title} demo site (opens in a new tab)`
+      }
     >
       {item.title}
     </Link>
@@ -71,7 +87,7 @@ export function WorkCard({ item }: { item: Work }) {
             {item.title}
           </span>
         )}
-        <span className={s.badge} data-variant={isClient ? "client" : "demo"}>
+        <span className={s.badge} data-variant={variant}>
           {label}
         </span>
       </figure>

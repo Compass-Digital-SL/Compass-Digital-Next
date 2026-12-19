@@ -44,8 +44,14 @@ where the content store keeps images. No live iframes, no images from other site
 
 | Scope | Count | Screenshot status |
 |-------|-------|-------------------|
-| CeylonPrivé Travels (real client) | 1 | ⏳ capture in 154.6/154.7 |
-| Demo / product sites (facts.md table) | 58 | ⏳ capture in 154.7 Part B |
+| CeylonPrivé Travels (real client) | 1 | ⏳ still a draft; hero pending (case-study work) |
+| Demo / product sites (facts.md table) | 58 | ✅ captured 2026-12-19 (154.7 Part B) — WebP ≤80 KB in `public/images/work/` |
+
+_Part B note: hero screenshots are seeded as static WebP in `public/images/work/<slug>.webp`
+(captured at 1440px, re-encoded to ~1200×750 WebP ≤80 KB) and referenced from each work
+entry as `/images/work/<slug>.webp`. They live in `public/` (not the Keystatic image-field
+directory `src/content/work/_hero`) because nothing currently serves `/content/*` — see the
+NOW.md flag for 161._
 
 _Note: `ratna-house-gems.vercel.app` was dropped (it is a Compass Digital sample-index
 page, not a business site). Ratna House = `ratna-house-gems-jewellery.vercel.app`. More
