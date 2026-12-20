@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Text, ButtonLink, Link } from "@/components/ui";
+import { Container, Section, Heading, Text, Link } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -14,8 +15,6 @@ export const metadata: Metadata = {
     "Bespoke business software built around how your team actually works. Dependable systems, clear pricing, no lock-in. Ask for a quote.",
   alternates: { canonical: "/services/custom-software/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 export default function CustomSoftware() {
   return (
@@ -32,7 +31,7 @@ export default function CustomSoftware() {
               does, around your process, not someone else&rsquo;s.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+              <ContactActions page="Custom software" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -142,19 +141,7 @@ export default function CustomSoftware() {
               what it would cost.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/" onStage>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Talk to us on WhatsApp
-                <span className={s.srOnly}> (opens in a new tab)</span>
-              </ButtonLink>
+              <ContactActions page="Custom software" onStage />
             </div>
           </div>
         </Container>

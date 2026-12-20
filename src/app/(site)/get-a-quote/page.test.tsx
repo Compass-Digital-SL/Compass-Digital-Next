@@ -25,7 +25,7 @@ describe("Get a quote page", () => {
   it("offers a quick-contact path by WhatsApp, phone and email", () => {
     render(<GetAQuote />);
     const whatsapp = screen.getByRole("link", { name: /whatsapp/i });
-    expect(whatsapp).toHaveAttribute("href", "https://wa.me/94763651998");
+    expect(whatsapp).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa\.me\/94763651998\?text=/));
     expect(whatsapp).toHaveAttribute("target", "_blank");
     expect(whatsapp).toHaveAttribute("rel", expect.stringContaining("noopener"));
     expect(screen.getByRole("link", { name: /call \+94 76 365 1998/i })).toHaveAttribute(

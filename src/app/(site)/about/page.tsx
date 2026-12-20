@@ -6,6 +6,7 @@ import {
   Text,
   ButtonLink,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -22,8 +23,6 @@ export const metadata: Metadata = {
     "A software and digital services firm built on clear work, fair pricing and reliable support. Meet the team behind Compass Digital.",
   alternates: { canonical: "/about/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 const beliefs = [
   {
@@ -115,18 +114,7 @@ export default function About() {
               we&rsquo;ll tell you honestly how we can help.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="About" dot />
             </div>
           </div>
         </Container>

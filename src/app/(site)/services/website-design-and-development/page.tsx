@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Text, ButtonLink, Link } from "@/components/ui";
+import { Container, Section, Heading, Text, Link } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -14,8 +15,6 @@ export const metadata: Metadata = {
     "Fast, modern business websites you can update yourself. Built to load in under two seconds and to rank on Google. Fixed quote on request.",
   alternates: { canonical: "/services/website-design-and-development/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type Benefit = { title: string; body: string; seoLink?: boolean };
 
@@ -58,7 +57,7 @@ export default function WebsiteDesignAndDevelopment() {
               and you can update yourself without calling a developer.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+              <ContactActions page="Website design" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -154,19 +153,7 @@ export default function WebsiteDesignAndDevelopment() {
               if you have one, and give you a fixed quote with no obligation.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/" onStage>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Talk to us on WhatsApp
-                <span className={s.srOnly}> (opens in a new tab)</span>
-              </ButtonLink>
+              <ContactActions page="Website design" onStage />
             </div>
           </div>
         </Container>

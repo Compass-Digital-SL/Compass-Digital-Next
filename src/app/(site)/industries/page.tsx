@@ -4,10 +4,10 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
   Link,
   Card,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -21,8 +21,6 @@ export const metadata: Metadata = {
     "Websites, POS, e-commerce and software built for retail, restaurants, travel, e-commerce brands and SMEs. Fixed quote on request.",
   alternates: { canonical: "/industries/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 const industries = [
   {
@@ -124,19 +122,7 @@ export default function Industries() {
               point you to the right setup and a fixed quote.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="Industries" onStage dot />
             </div>
           </div>
         </Container>

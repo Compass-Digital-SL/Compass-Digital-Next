@@ -5,9 +5,9 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
   Link,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -24,8 +24,6 @@ export const metadata: Metadata = {
     "Straight answers on cost, ownership, support, SEO and POS, the questions business owners actually ask.",
   alternates: { canonical: "/faq/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type QA = { q: string; a: ReactNode };
 
@@ -134,19 +132,7 @@ export default function Faq() {
               on WhatsApp.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="FAQ" onStage dot />
             </div>
           </div>
         </Container>

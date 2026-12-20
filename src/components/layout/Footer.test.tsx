@@ -16,7 +16,7 @@ describe("Footer", () => {
       `mailto:${site.contact.email}`,
     );
     const whatsapp = within(contact).getByRole("link", { name: "WhatsApp" });
-    expect(whatsapp).toHaveAttribute("href", site.contact.whatsapp);
+    expect(whatsapp).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa\.me\/94763651998\?text=/));
     expect(whatsapp).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });
 

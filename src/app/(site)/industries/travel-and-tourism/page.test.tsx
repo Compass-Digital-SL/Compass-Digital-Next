@@ -38,7 +38,7 @@ describe("Travel & tourism industry page", () => {
       expect(q).toHaveAttribute("href", "/get-a-quote");
     }
     const whatsapp = screen.getByRole("link", { name: /whatsapp/i });
-    expect(whatsapp).toHaveAttribute("href", "https://wa.me/94763651998");
+    expect(whatsapp).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa\.me\/94763651998\?text=/));
     expect(whatsapp).toHaveAttribute("target", "_blank");
     expect(whatsapp).toHaveAttribute(
       "rel",

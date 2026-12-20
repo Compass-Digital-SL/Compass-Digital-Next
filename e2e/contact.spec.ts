@@ -145,7 +145,7 @@ test("a failed send shows the WhatsApp / phone fallback and loses nothing", asyn
     .filter({ hasText: /something went wrong sending your message/i });
   await expect(alert).toBeVisible();
   const fallback = alert.getByRole("link", { name: /message us on whatsapp/i });
-  await expect(fallback).toHaveAttribute("href", "https://wa.me/94763651998");
+  await expect(fallback).toHaveAttribute("href", /^https:\/\/wa\.me\/94763651998\?text=/);
 });
 
 test.describe("with JavaScript disabled", () => {

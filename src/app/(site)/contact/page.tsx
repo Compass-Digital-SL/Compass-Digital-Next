@@ -4,9 +4,11 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
   Link,
 } from "@/components/ui";
+import { emailHref, phoneHref, whatsappHref } from "@/lib/contact/links";
+import { trackAttrs } from "@/lib/analytics/events";
+import { ContactActions } from "@/components/ContactActions";
 import { ContactForm } from "@/components/ContactForm";
 import s from "./page.module.css";
 
@@ -22,8 +24,6 @@ export const metadata: Metadata = {
     "Talk to Compass Digital about your website, SEO, POS or software. Call, WhatsApp or email, we reply within one working day.",
   alternates: { canonical: "/contact/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 export default function Contact() {
   return (
@@ -58,7 +58,7 @@ export default function Contact() {
                   <Text as="span" className={s.contactLabel}>
                     Phone
                   </Text>
-                  <Link href="tel:+94763651998" aria-label="Call +94 76 365 1998">
+                  <Link href={phoneHref()} {...trackAttrs("call_click", "Contact")} aria-label="Call +94 76 365 1998">
                     +94 76 365 1998
                   </Link>
                 </li>
@@ -67,7 +67,8 @@ export default function Contact() {
                     WhatsApp
                   </Text>
                   <Link
-                    href={WHATSAPP}
+                    href={whatsappHref("Contact")}
+                    {...trackAttrs("whatsapp_click", "Contact")}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp +94 76 365 1998 (opens in a new tab)"
@@ -80,7 +81,8 @@ export default function Contact() {
                     Email
                   </Text>
                   <Link
-                    href="mailto:info@compassdigital.space"
+                    href={emailHref()}
+                    {...trackAttrs("email_click", "Contact")}
                     aria-label="Email info@compassdigital.space"
                   >
                     info@compassdigital.space
@@ -149,19 +151,7 @@ export default function Contact() {
               Get a free, fixed quote, or send a quick message on WhatsApp.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Message us on WhatsApp (opens in a new tab)"
-              >
-                Message us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="Contact" whatsappLabel="Message us on WhatsApp" onStage dot />
             </div>
           </div>
         </Container>

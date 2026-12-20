@@ -5,9 +5,9 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
   Link,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "../industry.module.css";
 
 /**
@@ -21,8 +21,6 @@ export const metadata: Metadata = {
     "Fast billing, live stock and a website that brings shoppers in, built for independent retail shops. Ask for a quote.",
   alternates: { canonical: "/industries/retail-shops/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type Need = { title: ReactNode; body: string };
 
@@ -68,7 +66,7 @@ export default function RetailShops() {
               people through the door, built for independent shops.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+              <ContactActions page="Retail shops" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -122,19 +120,7 @@ export default function RetailShops() {
               show you the right till-and-website setup and a fixed quote.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="Retail shops" onStage dot />
             </div>
           </div>
         </Container>

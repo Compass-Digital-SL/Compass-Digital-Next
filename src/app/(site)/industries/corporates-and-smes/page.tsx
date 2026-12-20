@@ -5,9 +5,9 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
   Link,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "../industry.module.css";
 
 /**
@@ -21,8 +21,6 @@ export const metadata: Metadata = {
     "Professional websites and dependable business software for corporates and SMEs. Clear, reliable, built to last. Ask for a quote.",
   alternates: { canonical: "/industries/corporates-and-smes/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type Need = { title: ReactNode; body: string };
 
@@ -65,7 +63,7 @@ export default function CorporatesAndSmes() {
               fits how your team works, from one team you can actually reach.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+              <ContactActions page="Corporates & SMEs" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -119,19 +117,7 @@ export default function CorporatesAndSmes() {
               down and we&rsquo;ll suggest the best fix and a fixed quote.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="Corporates & SMEs" onStage dot />
             </div>
           </div>
         </Container>

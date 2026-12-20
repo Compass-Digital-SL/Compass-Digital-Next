@@ -62,7 +62,7 @@ test("the WhatsApp link opens safely in a new tab", async ({ page }) => {
   const whatsapp = page
     .getByRole("main")
     .getByRole("link", { name: /whatsapp/i });
-  await expect(whatsapp).toHaveAttribute("href", "https://wa.me/94763651998");
+  await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/94763651998\?text=/);
   await expect(whatsapp).toHaveAttribute("target", "_blank");
   await expect(whatsapp).toHaveAttribute("rel", /noopener/);
 });

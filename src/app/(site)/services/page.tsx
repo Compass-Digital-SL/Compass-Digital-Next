@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Text, ButtonLink, Link, Card } from "@/components/ui";
+import { Container, Section, Heading, Text, Link, Card } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./services.module.css";
 
 /**
@@ -13,8 +14,6 @@ export const metadata: Metadata = {
     "Websites, SEO, POS systems, apps, e-commerce and custom software, built and supported by one team. Fixed quote on request.",
   alternates: { canonical: "/services/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 const services = [
   {
@@ -170,19 +169,7 @@ export default function Services() {
               fine, we&rsquo;ll help you work it out.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/" onStage>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Talk to us on WhatsApp
-                <span className={s.srOnly}> (opens in a new tab)</span>
-              </ButtonLink>
+              <ContactActions page="Services" onStage />
             </div>
           </div>
         </Container>

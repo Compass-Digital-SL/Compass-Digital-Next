@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Text, ButtonLink, Link } from "@/components/ui";
+import { Container, Section, Heading, Text, Link } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -13,8 +14,6 @@ export const metadata: Metadata = {
     "Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Ask for a free SEO review.",
   alternates: { canonical: "/services/seo/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type Benefit = { title: string; body: string; siteLink?: boolean };
 
@@ -53,7 +52,7 @@ export default function Seo() {
               business on Google, and we show you what&rsquo;s working.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Ask for a free SEO review</ButtonLink>
+              <ContactActions page="SEO" actions={["freeCall"]} freeCallLabel="Ask for a free SEO review" />
             </div>
           </div>
         </Container>
@@ -149,19 +148,7 @@ export default function Seo() {
               help most.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/" onStage>
-                Ask for a free SEO review
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Talk to us on WhatsApp
-                <span className={s.srOnly}> (opens in a new tab)</span>
-              </ButtonLink>
+              <ContactActions page="SEO" freeCallLabel="Ask for a free SEO review" onStage />
             </div>
           </div>
         </Container>
