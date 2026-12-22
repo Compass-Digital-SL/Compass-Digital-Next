@@ -113,6 +113,38 @@ are unchanged.
 `src/env.schema.ts` and `.env.example`). Required in production only; set them in
 the Vercel project, never in the repo.
 
+## Analytics, and why there is no cookie banner
+
+The site uses **Vercel Web Analytics** (`@vercel/analytics`) and **Vercel Speed
+Insights** (`@vercel/speed-insights`), mounted on the public pages only (see
+`src/components/analytics/Analytics.tsx` and `src/lib/analytics/paths.ts`).
+**No Google Analytics**, and no other third-party analytics, was added
+(COMDIGIT-158.3 decision, 2026-12-22).
+
+**No CSP change was needed.** Both tools are same-origin: Vercel serves their
+scripts and receives their beacons under `/_vercel/*` on the site's own domain
+(`/_vercel/insights/*`, `/_vercel/speed-insights/*`). So `script-src 'self'` and
+`connect-src 'self'` already allow them, and no new origin is added to the public
+Content-Security-Policy above.
+
+**No cookie banner is required.** Vercel Web Analytics and Speed Insights are
+**cookieless** — they set no cookies and do not use client-side identifiers that
+persist across sessions, so under GDPR/ePrivacy-style rules they do not need
+prior consent, and there is nothing for a banner to gate. A consent notice is
+only needed if Google Analytics (or another cookie-setting tool) is added later;
+that path, and the banner it would require, is COMDIGIT-158.7, which stays
+**skipped** while the site runs Vercel Analytics only. If analytics ever changes,
+revisit this section and 158.7.
+
+**Scope.** Analytics never loads on `/keystatic` (the private content editor,
+already outside the `(site)` layout), a future `/admin`, or `/styleguide`. It
+also only runs on a real **Vercel** deployment: it is gated on
+`NEXT_PUBLIC_VERCEL_ENV` (set by Vercel, unset locally and in CI), because the
+`/_vercel/*` scripts exist only on Vercel. The logic lives in
+`src/lib/analytics/paths.ts` (`shouldLoadAnalytics`, `analyticsEnabled`) and is
+covered by unit and e2e tests. Data therefore starts flowing automatically once
+the site is deployed (153.4); nothing needs to change in code at launch.
+
 ## Secrets and environment variables
 
 - Secrets live **only** in environment variables (Vercel project settings for
