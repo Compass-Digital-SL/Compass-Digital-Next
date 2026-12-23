@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Text, ButtonLink, Link } from "@/components/ui";
+import { Container, Section, Heading, Text, Link } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -14,8 +15,6 @@ export const metadata: Metadata = {
     "Android and iOS apps that are clear, dependable and built around how you work. See our work and ask for a fixed quote.",
   alternates: { canonical: "/services/mobile-app-development/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type Benefit = { title: string; body: string };
 
@@ -53,7 +52,7 @@ export default function MobileAppDevelopment() {
               simple to use and dependable.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+              <ContactActions page="Mobile apps" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -136,19 +135,7 @@ export default function MobileAppDevelopment() {
               honestly what it would take and what it would cost.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/" onStage>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Talk to us on WhatsApp
-                <span className={s.srOnly}> (opens in a new tab)</span>
-              </ButtonLink>
+              <ContactActions page="Mobile apps" onStage />
             </div>
           </div>
         </Container>

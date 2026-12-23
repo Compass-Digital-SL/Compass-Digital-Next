@@ -5,9 +5,9 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
   Link,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "../industry.module.css";
 
 /**
@@ -21,8 +21,6 @@ export const metadata: Metadata = {
     "Quick table billing, kitchen tickets, online orders and a website that fills seats, for restaurants and cafés. Ask for a quote.",
   alternates: { canonical: "/industries/restaurants-and-cafes/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type Need = { title: ReactNode; body: string };
 
@@ -72,7 +70,7 @@ export default function RestaurantsAndCafes() {
               caf&eacute;s.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+              <ContactActions page="Restaurants & cafés" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -125,19 +123,7 @@ export default function RestaurantsAndCafes() {
               we&rsquo;ll show you the setup and a fixed quote.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="Restaurants & cafés" onStage dot />
             </div>
           </div>
         </Container>

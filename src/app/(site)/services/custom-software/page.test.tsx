@@ -36,7 +36,7 @@ describe("Custom software service page", () => {
   it("opens the WhatsApp link safely in a new tab", () => {
     render(<CustomSoftware />);
     const [whatsapp] = screen.getAllByRole("link", { name: /whatsapp/i });
-    expect(whatsapp).toHaveAttribute("href", "https://wa.me/94763651998");
+    expect(whatsapp).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa\.me\/94763651998\?text=/));
     expect(whatsapp).toHaveAttribute("target", "_blank");
     expect(whatsapp).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });

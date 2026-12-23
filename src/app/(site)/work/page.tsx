@@ -6,8 +6,8 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import { DraftBanner } from "@/components/content/DraftBanner";
 import { WorkCard } from "@/components/content/WorkCard";
 import { getWork } from "@/lib/content";
@@ -35,8 +35,6 @@ import s from "./page.module.css";
  * internal gaps) so there is no dead space above an empty grid. A static shell
  * wraps a Suspense list that reads Draft Mode at request time.
  */
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 /** Trade groups, in display order — the `industry` values written in 154.7. */
 const GROUP_ORDER = [
@@ -223,19 +221,7 @@ export default function WorkShowcase() {
               we&rsquo;ll show you how we&rsquo;d build it, and a fixed quote.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="Our work" onStage dot />
             </div>
           </div>
         </Container>

@@ -6,6 +6,8 @@ import {
   Text,
   Link,
 } from "@/components/ui";
+import { emailHref, phoneHref, whatsappHref } from "@/lib/contact/links";
+import { trackAttrs } from "@/lib/analytics/events";
 import { ContactForm } from "@/components/ContactForm";
 import s from "./page.module.css";
 
@@ -21,8 +23,6 @@ export const metadata: Metadata = {
     "Tell us what you need and get a free, no-obligation quote, websites, SEO, POS, apps, e-commerce and custom software. We reply within one working day.",
   alternates: { canonical: "/get-a-quote/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 const steps = [
   {
@@ -110,7 +110,8 @@ export default function GetAQuote() {
                     WhatsApp
                   </Text>
                   <Link
-                    href={WHATSAPP}
+                    href={whatsappHref("Get a quote")}
+                    {...trackAttrs("whatsapp_click", "Get a quote")}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp +94 76 365 1998 (opens in a new tab)"
@@ -122,7 +123,7 @@ export default function GetAQuote() {
                   <Text as="span" className={s.contactLabel}>
                     Phone
                   </Text>
-                  <Link href="tel:+94763651998" aria-label="Call +94 76 365 1998">
+                  <Link href={phoneHref()} {...trackAttrs("call_click", "Get a quote")} aria-label="Call +94 76 365 1998">
                     +94 76 365 1998
                   </Link>
                 </li>
@@ -131,7 +132,8 @@ export default function GetAQuote() {
                     Email
                   </Text>
                   <Link
-                    href="mailto:info@compassdigital.space"
+                    href={emailHref()}
+                    {...trackAttrs("email_click", "Get a quote")}
                     aria-label="Email info@compassdigital.space"
                   >
                     info@compassdigital.space

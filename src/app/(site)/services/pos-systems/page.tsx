@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Text, ButtonLink, Link } from "@/components/ui";
+import { Container, Section, Heading, Text, Link } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -13,8 +14,6 @@ export const metadata: Metadata = {
     "Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Ask for a demo quote.",
   alternates: { canonical: "/services/pos-systems/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type Benefit = { title: string; body: string };
 
@@ -54,7 +53,7 @@ export default function PosSystems() {
               the connection does.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Ask for a demo quote</ButtonLink>
+              <ContactActions page="POS systems" actions={["freeCall"]} freeCallLabel="Ask for a demo quote" />
             </div>
           </div>
         </Container>
@@ -142,19 +141,7 @@ export default function PosSystems() {
               setup that fits.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/" onStage>
-                Ask for a demo quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Talk to us on WhatsApp
-                <span className={s.srOnly}> (opens in a new tab)</span>
-              </ButtonLink>
+              <ContactActions page="POS systems" freeCallLabel="Ask for a demo quote" onStage />
             </div>
           </div>
         </Container>

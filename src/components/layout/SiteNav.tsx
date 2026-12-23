@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ui";
 import { primaryNav, talkToUs, type NavItem } from "@/config/navigation";
 import { site } from "@/config/site";
+import { trackAttrs } from "@/lib/analytics/events";
 import { Logo } from "./Logo";
 import s from "./shell.module.css";
 import { cx } from "@/components/ui/cx";
@@ -131,6 +132,7 @@ export function SiteNav() {
         size="sm"
         onStage
         className={s.cta}
+        {...trackAttrs("free_call_click", "Header")}
       >
         {talkToUs.label}
       </ButtonLink>
@@ -189,6 +191,7 @@ export function SiteNav() {
           variant="primary"
           onStage
           className={s.panelCta}
+          {...trackAttrs("free_call_click", "Header menu")}
           onClick={() => setOpen(false)}
         >
           {talkToUs.label}

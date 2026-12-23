@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Container, Text } from "@/components/ui";
 import { site } from "@/config/site";
 import { footerNav, legalNav, talkToUs } from "@/config/navigation";
+import { emailHref, phoneHref, whatsappHref } from "@/lib/contact/links";
+import { trackAttrs } from "@/lib/analytics/events";
 import { Logo } from "./Logo";
 import s from "./shell.module.css";
 
@@ -73,19 +75,20 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link className={s.footerLink} href={talkToUs.href}>
+                  <Link className={s.footerLink} href={talkToUs.href} {...trackAttrs("free_call_click", "Footer")}>
                     Free first call
                   </Link>
                 </li>
                 <li>
-                  <a className={s.footerLink} href={site.contact.phoneHref}>
+                  <a className={s.footerLink} href={phoneHref()} {...trackAttrs("call_click", "Footer")}>
                     {site.contact.phoneDisplay}
                   </a>
                 </li>
                 <li>
                   <a
                     className={s.footerLink}
-                    href={site.contact.whatsapp}
+                    href={whatsappHref()}
+                    {...trackAttrs("whatsapp_click", "Footer")}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -93,7 +96,7 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a className={s.footerLink} href={`mailto:${site.contact.email}`}>
+                  <a className={s.footerLink} href={emailHref()} {...trackAttrs("email_click", "Footer")}>
                     {site.contact.email}
                   </a>
                 </li>

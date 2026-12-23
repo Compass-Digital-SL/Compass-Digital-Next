@@ -5,9 +5,9 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
   Link,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "../industry.module.css";
 
 /**
@@ -26,8 +26,6 @@ export const metadata: Metadata = {
     "Fast, beautiful websites and SEO for tour operators and hotels, built to win more direct bookings. See our work and ask for a quote.",
   alternates: { canonical: "/industries/travel-and-tourism/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 type Need = { title: ReactNode; body: string };
 
@@ -69,7 +67,7 @@ export default function TravelAndTourism() {
               travellers find you and book with you directly.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+              <ContactActions page="Travel & tourism" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -137,19 +135,7 @@ export default function TravelAndTourism() {
               we&rsquo;ll map out the site and a fixed quote.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="Travel & tourism" onStage dot />
             </div>
           </div>
         </Container>

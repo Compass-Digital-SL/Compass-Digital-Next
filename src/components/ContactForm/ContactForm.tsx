@@ -17,9 +17,11 @@ import { SERVICES, isService } from "@/lib/leads/services";
 import { submitContact } from "./action";
 import { initialContactState } from "./state";
 import s from "./ContactForm.module.css";
+import { site } from "@/config/site";
+import { phoneHref, whatsappHref } from "@/lib/contact/links";
 
-const WHATSAPP = "https://wa.me/94763651998";
-const PHONE_DISPLAY = "+94 76 365 1998";
+const WHATSAPP = whatsappHref("Contact form");
+const PHONE_DISPLAY = site.contact.phoneDisplay;
 
 type ContactFormProps = {
   /** The site path this form sits on, stored with the lead, e.g. "/contact/". */
@@ -109,7 +111,7 @@ export function ContactForm({
           >
             WhatsApp {PHONE_DISPLAY}
           </Link>
-          <Link href="tel:+94763651998" aria-label={`Call ${PHONE_DISPLAY}`}>
+          <Link href={phoneHref()} aria-label={`Call ${PHONE_DISPLAY}`}>
             Call {PHONE_DISPLAY}
           </Link>
         </div>

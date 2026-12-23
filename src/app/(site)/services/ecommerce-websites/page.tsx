@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, Section, Heading, Text, ButtonLink, Link } from "@/components/ui";
+import { Container, Section, Heading, Text, Link } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -14,8 +15,6 @@ export const metadata: Metadata = {
     "Start selling online with a fast, secure store, the right payment options for your customers, and easy stock control. Ask for a quote.",
   alternates: { canonical: "/services/ecommerce-websites/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 export default function EcommerceWebsites() {
   return (
@@ -32,7 +31,7 @@ export default function EcommerceWebsites() {
               already use, and stock you can manage yourself.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/">Get a free quote</ButtonLink>
+              <ContactActions page="Ecommerce websites" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -150,19 +149,7 @@ export default function EcommerceWebsites() {
               fixed quote, with no obligation.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/" onStage>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Talk to us on WhatsApp
-                <span className={s.srOnly}> (opens in a new tab)</span>
-              </ButtonLink>
+              <ContactActions page="Ecommerce websites" onStage />
             </div>
           </div>
         </Container>

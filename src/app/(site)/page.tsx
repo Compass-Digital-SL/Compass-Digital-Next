@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container, Section, Heading, Text, ButtonLink, Link, Card } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import { CompassSvg } from "@/components/CompassSvg";
 import s from "./home.module.css";
 
@@ -15,8 +16,6 @@ export const metadata: Metadata = {
     "Websites, SEO, POS systems, apps and custom software, built and supported by one team. Fixed quotes, no lock-in, and a free 30-minute call to start.",
   alternates: { canonical: "/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 const services = [
   {
@@ -104,19 +103,7 @@ export default function Home() {
                 you always know who to call.
               </Text>
               <div className={s.heroActions}>
-                <ButtonLink href="/get-a-quote/" onStage>
-                  Get a free quote
-                </ButtonLink>
-                <ButtonLink
-                  href={WHATSAPP}
-                  variant="secondary"
-                  onStage
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Talk to us on WhatsApp
-                  <span className={s.srOnly}> (opens in a new tab)</span>
-                </ButtonLink>
+                <ContactActions page="Home" onStage />
               </div>
             </div>
             <div className={s.compassSlot}>
@@ -266,19 +253,7 @@ export default function Home() {
               no jargon.
             </Text>
             <div className={s.heroActions}>
-              <ButtonLink href="/get-a-quote/" onStage>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Message us on WhatsApp
-                <span className={s.srOnly}> (opens in a new tab)</span>
-              </ButtonLink>
+              <ContactActions page="Home" whatsappLabel="Message us on WhatsApp" onStage />
             </div>
           </div>
         </Container>

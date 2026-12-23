@@ -4,8 +4,8 @@ import {
   Section,
   Heading,
   Text,
-  ButtonLink,
 } from "@/components/ui";
+import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
 
 /**
@@ -19,8 +19,6 @@ export const metadata: Metadata = {
     "How we work, step by step: listen, plan, build, support. What we need from you, in plain language.",
   alternates: { canonical: "/process/" },
 };
-
-const WHATSAPP = "https://wa.me/94763651998";
 
 const steps = [
   {
@@ -132,19 +130,7 @@ export default function Process() {
               take it from there.
             </Text>
             <div className={s.actions}>
-              <ButtonLink href="/get-a-quote/" onStage dot>
-                Get a free quote
-              </ButtonLink>
-              <ButtonLink
-                href={WHATSAPP}
-                variant="secondary"
-                onStage
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Talk to us on WhatsApp (opens in a new tab)"
-              >
-                Talk to us on WhatsApp
-              </ButtonLink>
+              <ContactActions page="Our process" onStage dot />
             </div>
           </div>
         </Container>

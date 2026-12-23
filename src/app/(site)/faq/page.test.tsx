@@ -38,6 +38,6 @@ describe("FAQ page", () => {
     ).toHaveAttribute("href", "/get-a-quote");
     expect(
       screen.getByRole("link", { name: /whatsapp/i }),
-    ).toHaveAttribute("href", "https://wa.me/94763651998");
+    ).toHaveAttribute("href", expect.stringMatching(/^https:\/\/wa\.me\/94763651998\?text=/));
   });
 });
