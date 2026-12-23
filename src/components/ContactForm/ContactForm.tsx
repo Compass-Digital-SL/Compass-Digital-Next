@@ -19,6 +19,7 @@ import { initialContactState } from "./state";
 import s from "./ContactForm.module.css";
 import { site } from "@/config/site";
 import { phoneHref, whatsappHref } from "@/lib/contact/links";
+import { trackEvent } from "@/lib/analytics/events";
 
 const WHATSAPP = whatsappHref("Contact form");
 const PHONE_DISPLAY = site.contact.phoneDisplay;
@@ -77,6 +78,7 @@ export function ContactForm({
   // are taken to the success message or the first problem, not left behind.
   useEffect(() => {
     if (state.status === "success") {
+      trackEvent("contact_form_submit", { page: pageUrl });
       successRef.current?.focus();
     } else if (state.status === "error") {
       const firstInvalid = formRef.current?.querySelector<HTMLElement>(
@@ -84,7 +86,7 @@ export function ContactForm({
       );
       (firstInvalid ?? formErrorRef.current)?.focus();
     }
-  }, [state]);
+  }, [state, pageUrl]);
 
   if (state.status === "success") {
     return (
