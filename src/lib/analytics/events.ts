@@ -8,8 +8,11 @@
  * Contact links carry `data-track` attributes (see `trackAttrs`) so the one
  * click listener in the Analytics component can fire these events without
  * turning Server Components into Client Components. Wire analytics here only.
+ *
+ * `@vercel/analytics` is imported on demand (on the first tracked click or form
+ * send), not at the top of this file, so it stays out of every page's
+ * first-load JavaScript (Lighthouse script-size budget).
  */
-import { track } from "@vercel/analytics";
 
 export const CONTACT_EVENTS = [
   "contact_form_submit",
@@ -33,8 +36,11 @@ export function trackEvent(
   props: ContactEventProps = {},
 ): void {
   // `track` only emits in the browser on a page where Analytics is mounted;
-  // elsewhere it is a no-op, so no environment check is needed here.
-  track(name, { ...props });
+  // elsewhere it is a no-op, so no environment check is needed here. A failed
+  // chunk load must never break a click or a form send, so errors are dropped.
+  void import("@vercel/analytics")
+    .then(({ track }) => track(name, { ...props }))
+    .catch(() => {});
 }
 
 /** Data attributes that mark a link for click tracking. */
