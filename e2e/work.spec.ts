@@ -50,7 +50,7 @@ test("every published demo site shows once with an image and a safe external lin
 
   // Demo/product cards live inside the trade-group sections.
   const demoLinks = page.locator('section[id^="trade-"] a[target="_blank"]');
-  await expect(demoLinks).toHaveCount(58);
+  await expect(demoLinks).toHaveCount(59);
 
   // Each opens safely in a new tab.
   const rels = await demoLinks.evaluateAll((els) =>
@@ -62,19 +62,19 @@ test("every published demo site shows once with an image and a safe external lin
   const hrefs = await demoLinks.evaluateAll((els) =>
     els.map((e) => (e as HTMLAnchorElement).getAttribute("href") ?? ""),
   );
-  expect(new Set(hrefs).size).toBe(58); // each site appears exactly once
+  expect(new Set(hrefs).size).toBe(59); // each site appears exactly once
   expect(hrefs.every((h) => /^https?:\/\//.test(h))).toBe(true);
 
   // Every demo card carries a screenshot with non-empty alt text.
   const imgs = page.locator('section[id^="trade-"] img');
-  await expect(imgs).toHaveCount(58);
+  await expect(imgs).toHaveCount(59);
   const alts = await imgs.evaluateAll((els) =>
     els.map((e) => e.getAttribute("alt") ?? ""),
   );
   expect(alts.every((a) => a.trim().length > 0)).toBe(true);
 
-  // 57 demo sites + our one product.
-  await expect(page.getByText("Demo site", { exact: true })).toHaveCount(57);
+  // 58 demo sites + our one product.
+  await expect(page.getByText("Demo site", { exact: true })).toHaveCount(58);
   await expect(page.getByText("Our product", { exact: true })).toHaveCount(1);
 });
 
