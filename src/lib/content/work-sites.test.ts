@@ -3,7 +3,7 @@ import { statSync } from "node:fs";
 import path from "node:path";
 
 /**
- * 154.7 Part B — the 58 demo/product sites published to /work.
+ * 154.7 Part B — the demo/product sites published to /work.
  *
  * Guards the facts that the page and its budget depend on: every published demo
  * is a non-client entry with a working live URL, a trade group the page knows,
@@ -30,11 +30,11 @@ const TRADE_GROUPS = new Set([
 const MAX_HERO_BYTES = 80 * 1024;
 
 describe("154.7 demo/product work entries", () => {
-  it("publishes exactly 58 non-client demo/product sites", async () => {
+  it("publishes exactly 59 non-client demo/product sites", async () => {
     const demos = (await getWork({ includeDrafts: false })).filter(
       (w) => !w.isClientWork,
     );
-    expect(demos).toHaveLength(58);
+    expect(demos).toHaveLength(59);
     expect(demos.every((w) => w.client === null)).toBe(true);
   });
 

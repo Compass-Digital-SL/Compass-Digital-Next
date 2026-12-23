@@ -130,6 +130,7 @@ CeylonPrivé (real client) — screenshots and case study tracked separately (15
 | Ratna House ★ | Demo site | Shops & retail | https://ratna-house-gems-jewellery.vercel.app |
 | Volt Mobile | Demo site | Shops & retail | https://volt-mobile-electronics.vercel.app |
 | WriteSpace | Demo site | Shops & retail | https://write-space-lk.vercel.app |
+| Spotto | Demo site | Shops & retail | https://compass-social-commerce.vercel.app |
 | Fernline Medical Centre | Demo site | Health & clinics | https://compass-medical-wine.vercel.app |
 | Pawheight | Demo site | Health & clinics | https://compass-veterinary.vercel.app |
 | Cusp & Canal | Demo site | Health & clinics | https://compass-dental.vercel.app |
