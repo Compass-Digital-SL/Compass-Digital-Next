@@ -10,7 +10,9 @@ import {
   leadFingerprint,
 } from "@/lib/leads/schema";
 import { buildDestinations, dispatchLead, type LeadConfig } from "@/lib/leads/dispatch";
+import { captureDestination } from "@/lib/leads/destinations/capture";
 import { rateLimit, isDuplicate } from "@/lib/leads/guards";
+import type { DispatchResult } from "@/lib/leads/types";
 import type { ContactFormState } from "./state";
 
 /**
@@ -104,16 +106,22 @@ export async function submitContact(
   }
 
   // 6. Hand off to the destination module.
-  const destinations = buildDestinations(leadConfigFromEnv());
+  //
+  // Test-only hook (LEADS_E2E; set only by the Playwright webServer, never in
+  // production — see playwright.config.ts). fail@contact.test forces every
+  // send to fail so the e2e can exercise the fallback; otherwise a capture
+  // destination records the accepted lead so the enquiry-journey e2e can read
+  // it back (/api/test/last-lead) and confirm the right page and service.
+  const e2e = process.env.LEADS_E2E === "1";
 
-  // Test-only hook: lets the e2e suite exercise the failed-send path
-  // deterministically. Never set in production (see playwright.config.ts).
-  const forceFail =
-    process.env.LEADS_E2E === "1" && lead.email === "fail@contact.test";
-
-  const result = forceFail
-    ? { ok: false, results: [] }
-    : await dispatchLead(lead, destinations);
+  let result: DispatchResult;
+  if (e2e && lead.email === "fail@contact.test") {
+    result = { ok: false, results: [] };
+  } else if (e2e) {
+    result = await dispatchLead(lead, [captureDestination]);
+  } else {
+    result = await dispatchLead(lead, buildDestinations(leadConfigFromEnv()));
+  }
 
   if (!result.ok) {
     // No personal data in logs — just which page and that every send failed.
