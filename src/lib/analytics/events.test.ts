@@ -29,14 +29,26 @@ describe("isContactEvent", () => {
 });
 
 describe("trackEvent", () => {
-  it("forwards the event name and props to Vercel analytics", () => {
+  it("forwards the event name and props to Vercel analytics", async () => {
     trackEvent("whatsapp_click", { page: "SEO" });
-    expect(track).toHaveBeenCalledWith("whatsapp_click", { page: "SEO" });
+    await vi.waitFor(() =>
+      expect(track).toHaveBeenCalledWith("whatsapp_click", { page: "SEO" }),
+    );
   });
 
-  it("works with no props", () => {
+  it("works with no props", async () => {
     trackEvent("call_click");
-    expect(track).toHaveBeenCalledWith("call_click", {});
+    await vi.waitFor(() => expect(track).toHaveBeenCalledWith("call_click", {}));
+  });
+
+  it("does not throw when Vercel analytics fails", async () => {
+    track.mockImplementationOnce(() => {
+      throw new Error("boom");
+    });
+    expect(() => trackEvent("email_click")).not.toThrow();
+    await vi.waitFor(() =>
+      expect(track).toHaveBeenCalledWith("email_click", {}),
+    );
   });
 });
 
