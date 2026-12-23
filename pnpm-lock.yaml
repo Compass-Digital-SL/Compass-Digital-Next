@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@keystatic/core':
         specifier: ^0.6.10
-        version: 0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
+        version: 0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@keystatic/next':
         specifier: ^5.0.5
-        version: 5.0.5(@keystatic/core@0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 5.0.5(@keystatic/core@0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@markdoc/markdoc':
         specifier: 0.4.0
-        version: 0.4.0(@types/react@19.3.3)(react@19.3.1)
+        version: 0.4.0(@types/react@19.3.4)(react@19.3.1)
       next:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -53,16 +53,16 @@ importers:
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)))
       '@testing-library/react':
         specifier: ^16.3.3
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: ^26
         version: 26.6.12
       '@types/react':
         specifier: ^19
-        version: 19.3.3
+        version: 19.3.4
       '@types/react-dom':
         specifier: ^19
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.3.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0))
@@ -1063,9 +1063,6 @@ packages:
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
       '@types/react': ^19.3.0
-
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
   '@types/react@19.3.4':
     resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
@@ -4407,7 +4404,7 @@ snapshots:
 
   '@juggle/resize-observer@3.4.0': {}
 
-  '@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
+  '@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.20
       '@emotion/cache': 11.14.0
@@ -4423,13 +4420,13 @@ snapshots:
       emery: 1.4.4
       facepaint: 1.2.1
       react: 19.3.1
-      react-aria: 3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-aria: 3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
-      react-stately: 3.48.0(@types/react@19.3.3)(react@19.3.1)
+      react-stately: 3.48.0(@types/react@19.3.4)(react@19.3.1)
     optionalDependencies:
       next: 16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@keystatic/core@0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
+  '@keystatic/core@0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.19
       '@braintree/sanitize-url': 6.0.4
@@ -4438,13 +4435,13 @@ snapshots:
       '@internationalized/date': 3.12.4
       '@internationalized/number': 3.6.10
       '@internationalized/string': 3.2.10
-      '@keystar/ui': 0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
-      '@markdoc/markdoc': 0.4.0(@types/react@19.3.3)(react@19.3.1)
-      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.3.1)
+      '@keystar/ui': 0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      '@markdoc/markdoc': 0.4.0(@types/react@19.3.4)(react@19.3.1)
+      '@react-types/shared': 3.37.1(@types/react@19.3.4)(react@19.3.1)
       '@sindresorhus/slugify': 1.1.2
       '@toeverything/y-indexeddb': 0.10.0-canary.9(yjs@13.6.33)
       '@ts-gql/tag': 0.7.3(graphql@16.15.0)
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       '@urql/core': 5.2.0(graphql@16.15.0)
       '@urql/exchange-auth': 2.2.1(@urql/core@5.2.0(graphql@16.15.0))
       '@urql/exchange-graphcache': 7.2.4(@urql/core@5.2.0(graphql@16.15.0))(graphql@16.15.0)
@@ -4482,9 +4479,9 @@ snapshots:
       prosemirror-transform: 1.13.0
       prosemirror-view: 1.44.4
       react: 19.3.1
-      react-aria: 3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-aria: 3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom: 19.3.1(react@19.3.1)
-      react-stately: 3.48.0(@types/react@19.3.3)(react@19.3.1)
+      react-stately: 3.48.0(@types/react@19.3.4)(react@19.3.1)
       scroll-into-view-if-needed: 3.2.1
       slate: 0.91.4
       slate-history: 0.86.0(slate@0.91.4)
@@ -4498,11 +4495,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@keystatic/next@5.0.5(@keystatic/core@0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@keystatic/next@5.0.5(@keystatic/core@0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.19
-      '@keystatic/core': 0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)
-      '@types/react': 19.3.3
+      '@keystatic/core': 0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      '@types/react': 19.3.4
       chokidar: 3.6.0
       next: 16.5.3(@babel/core@7.29.19)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
@@ -4551,10 +4548,10 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  '@markdoc/markdoc@0.4.0(@types/react@19.3.3)(react@19.3.1)':
+  '@markdoc/markdoc@0.4.0(@types/react@19.3.4)(react@19.3.1)':
     optionalDependencies:
       '@types/markdown-it': 12.2.3
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       react: 19.3.1
 
   '@next/env@16.5.3': {}
@@ -4667,12 +4664,6 @@ snapshots:
       yargs: 18.2.1
     optionalDependencies:
       proxy-agent: 8.0.3
-
-  '@react-types/shared@3.37.1(@types/react@19.3.3)(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.3
 
   '@react-types/shared@3.37.1(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
@@ -4837,15 +4828,15 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0))
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.19
       '@testing-library/dom': 10.4.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
 
   '@toeverything/y-indexeddb@0.10.0-canary.9(yjs@13.6.33)':
     dependencies:
@@ -4913,13 +4904,9 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
-
-  '@types/react@19.3.3':
-    dependencies:
-      csstype: 3.2.4
+      '@types/react': 19.3.4
 
   '@types/react@19.3.4':
     dependencies:
@@ -7483,18 +7470,18 @@ snapshots:
       iconv-lite: 0.4.24
       unpipe: 1.0.0
 
-  react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@internationalized/date': 3.12.4
       '@internationalized/number': 3.6.10
       '@internationalized/string': 3.2.10
-      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.3.1)
+      '@react-types/shared': 3.37.1(@types/react@19.3.4)(react@19.3.1)
       '@swc/helpers': 0.5.24
       aria-hidden: 1.2.6
       clsx: 2.1.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-stately: 3.48.0(@types/react@19.3.3)(react@19.3.1)
+      react-stately: 3.48.0(@types/react@19.3.4)(react@19.3.1)
       use-sync-external-store: 1.7.0(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
@@ -7508,12 +7495,12 @@ snapshots:
 
   react-is@17.0.2: {}
 
-  react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1):
+  react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       '@internationalized/date': 3.12.4
       '@internationalized/number': 3.6.10
       '@internationalized/string': 3.2.10
-      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.3.1)
+      '@react-types/shared': 3.37.1(@types/react@19.3.4)(react@19.3.1)
       '@swc/helpers': 0.5.24
       react: 19.3.1
       use-sync-external-store: 1.7.0(react@19.3.1)
