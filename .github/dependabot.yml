@@ -5,6 +5,14 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    ignore:
+      # @keystatic/core@0.6.x pins @markdoc/markdoc to 0.4.x. A markdoc major
+      # bump installs two markdoc versions and breaks content rendering
+      # (Keystatic emits 0.4 AST, the pages render with the newer engine), so
+      # hold major bumps until Keystatic itself supports the new markdoc. See
+      # closed PR #53.
+      - dependency-name: "@markdoc/markdoc"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
