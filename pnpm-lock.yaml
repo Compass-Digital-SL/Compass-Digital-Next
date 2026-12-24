@@ -15,8 +15,8 @@ importers:
         specifier: ^5.0.5
         version: 5.0.5(@keystatic/core@0.6.10(@keystar/ui@0.10.2(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@markdoc/markdoc':
-        specifier: 0.4.0
-        version: 0.4.0(@types/react@19.3.4)(react@19.3.1)
+        specifier: 0.7.0
+        version: 0.7.0(@types/react@19.3.4)(react@19.3.1)
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -600,6 +600,16 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+      react:
+        optional: true
+
+  '@markdoc/markdoc@0.7.0':
+    resolution: {integrity: sha512-ucOnEIfrIu6HePyZiWEDCXmDumXtxmvm6K/avyzurPqQD34VAYGAFnxz9Kxg5mXfPTMHcNxoWsmLyOZmYhWtiQ==}
+    engines: {node: '>=14.7.0'}
+    peerDependencies:
+      '@types/react': '*'
+      react: '*'
+    peerDependenciesMeta:
       react:
         optional: true
 
@@ -4645,6 +4655,12 @@ snapshots:
     optionalDependencies:
       '@types/markdown-it': 12.2.3
       '@types/react': 19.3.4
+      react: 19.3.1
+
+  '@markdoc/markdoc@0.7.0(@types/react@19.3.4)(react@19.3.1)':
+    dependencies:
+      '@types/react': 19.3.4
+    optionalDependencies:
       react: 19.3.1
 
   '@next/env@16.5.3': {}
