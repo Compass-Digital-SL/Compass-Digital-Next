@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import type { ReactNode } from "react";
 import {
   Container,
@@ -15,12 +16,12 @@ import s from "../industry.module.css";
  * for word from the approved copy in docs/content/pages/ecommerce-brands.md.
  * Tokens and base components only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "E-commerce for Growing Brands | Compass Digital",
-  description:
-    "Online stores built to sell and to rank, for growing e-commerce brands. Faster pages, the right payments, more orders. Ask for a quote.",
-  alternates: { canonical: "/industries/ecommerce-brands/" },
-};
+  description: "Online stores built to sell and to rank, for growing e-commerce brands. Faster pages, the right payments, more orders. Ask for a quote.",
+  path: "/industries/ecommerce-brands/",
+  brandInTitle: true,
+});
 
 type Need = { title: ReactNode; body: string };
 

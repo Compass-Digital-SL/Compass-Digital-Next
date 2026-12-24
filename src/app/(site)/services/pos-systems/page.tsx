@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -8,12 +9,12 @@ import s from "./page.module.css";
  * from the approved copy in docs/content/pages/pos-systems.md. Tokens and base
  * components only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "POS Systems — Billing & Stock | Compass Digital",
-  description:
-    "Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Ask for a demo quote.",
-  alternates: { canonical: "/services/pos-systems/" },
-};
+  description: "Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Ask for a demo quote.",
+  path: "/services/pos-systems/",
+  brandInTitle: true,
+});
 
 type Benefit = { title: string; body: string };
 

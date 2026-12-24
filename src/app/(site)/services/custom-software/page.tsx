@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -9,12 +10,12 @@ import s from "./page.module.css";
  * and base components only; no motion, no Client Component. Mirrors the mobile
  * app development, POS systems, SEO and e-commerce websites service pages.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Custom Software Development | Compass Digital",
-  description:
-    "Bespoke business software built around how your team actually works. Dependable systems, clear pricing, no lock-in. Ask for a quote.",
-  alternates: { canonical: "/services/custom-software/" },
-};
+  description: "Bespoke business software built around how your team actually works. Dependable systems, clear pricing, no lock-in. Ask for a quote.",
+  path: "/services/custom-software/",
+  brandInTitle: true,
+});
 
 export default function CustomSoftware() {
   return (

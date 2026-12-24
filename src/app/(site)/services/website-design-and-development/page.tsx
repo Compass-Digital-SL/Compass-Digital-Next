@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -9,12 +10,12 @@ import s from "./page.module.css";
  * docs/content/pages/website-design-and-development.md. Tokens and base
  * components only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Website Design & Development | Compass Digital",
-  description:
-    "Fast, modern business websites you can update yourself. Built to load in under two seconds and to rank on Google. Fixed quote on request.",
-  alternates: { canonical: "/services/website-design-and-development/" },
-};
+  description: "Fast, modern business websites you can update yourself. Built to load in under two seconds and to rank on Google. Fixed quote on request.",
+  path: "/services/website-design-and-development/",
+  brandInTitle: true,
+});
 
 type Benefit = { title: string; body: string; seoLink?: boolean };
 

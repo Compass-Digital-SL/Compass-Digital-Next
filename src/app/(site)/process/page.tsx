@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import {
   Container,
   Section,
@@ -13,12 +14,12 @@ import s from "./page.module.css";
  * approved copy in docs/content/pages/process.md. Tokens and base components
  * only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Process — How We Work | Compass Digital",
-  description:
-    "How we work, step by step: listen, plan, build, support. What we need from you, in plain language.",
-  alternates: { canonical: "/process/" },
-};
+  description: "How we work, step by step: listen, plan, build, support. What we need from you, in plain language.",
+  path: "/process/",
+  brandInTitle: true,
+});
 
 const steps = [
   {

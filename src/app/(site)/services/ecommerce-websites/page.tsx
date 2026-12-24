@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -9,12 +10,12 @@ import s from "./page.module.css";
  * Tokens and base components only; no motion, no Client Component. Mirrors the
  * mobile app development, POS systems and SEO service pages.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "E-commerce Website Development | Compass Digital",
-  description:
-    "Start selling online with a fast, secure store, the right payment options for your customers, and easy stock control. Ask for a quote.",
-  alternates: { canonical: "/services/ecommerce-websites/" },
-};
+  description: "Start selling online with a fast, secure store, the right payment options for your customers, and easy stock control. Ask for a quote.",
+  path: "/services/ecommerce-websites/",
+  brandInTitle: true,
+});
 
 export default function EcommerceWebsites() {
   return (

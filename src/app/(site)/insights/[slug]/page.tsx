@@ -11,6 +11,7 @@ import {
   getInsightContent,
   getInsightSlugs,
 } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo/metadata";
 import s from "@/components/content/content.module.css";
 
 /**
@@ -48,11 +49,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const insight = await getPublishedInsight(slug);
   if (!insight) return {};
-  return {
-    title: `${insight.title} | Compass Digital`,
+  return pageMetadata({
+    title: insight.title,
     description: insight.summary,
-    alternates: { canonical: `/insights/${insight.slug}/` },
-  };
+    path: `/insights/${insight.slug}/`,
+    type: "article",
+    publishedTime: insight.publishedAt,
+    modifiedTime: insight.updatedAt ?? insight.publishedAt,
+    ogLabel: "Insight",
+  });
 }
 
 /** Streamed Markdoc body (uncached file read, so it lives under Suspense). */

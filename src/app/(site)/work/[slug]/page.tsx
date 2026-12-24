@@ -7,6 +7,7 @@ import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { DraftBanner } from "@/components/content/DraftBanner";
 import { MarkdocBody } from "@/components/content/MarkdocBody";
 import { getWork, getWorkBySlug, getWorkContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo/metadata";
 import s from "@/components/content/content.module.css";
 
 /**
@@ -46,11 +47,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const item = await getPublishedWork(slug);
   // Demo/showcase sites have no internal case-study page (154.7).
   if (!item || !item.isClientWork) return {};
-  return {
-    title: `${item.title} — Case Study | Compass Digital`,
+  return pageMetadata({
+    title: `${item.title} — Case Study`,
     description: item.summary,
-    alternates: { canonical: `/work/${item.slug}/` },
-  };
+    path: `/work/${item.slug}/`,
+    type: "article",
+    publishedTime: item.publishedAt,
+    modifiedTime: item.updatedAt ?? item.publishedAt,
+    ogLabel: "Case study",
+  });
 }
 
 async function WorkBody({ slug }: { slug: string }) {

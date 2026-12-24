@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import type { ReactNode } from "react";
 import {
   Container,
@@ -15,12 +16,12 @@ import s from "../industry.module.css";
  * for word from the approved copy in docs/content/pages/restaurants-and-cafes.md.
  * Tokens and base components only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "POS & Websites for Restaurants & Cafés | Compass Digital",
-  description:
-    "Quick table billing, kitchen tickets, online orders and a website that fills seats, for restaurants and cafés. Ask for a quote.",
-  alternates: { canonical: "/industries/restaurants-and-cafes/" },
-};
+  description: "Quick table billing, kitchen tickets, online orders and a website that fills seats, for restaurants and cafés. Ask for a quote.",
+  path: "/industries/restaurants-and-cafes/",
+  brandInTitle: true,
+});
 
 type Need = { title: ReactNode; body: string };
 

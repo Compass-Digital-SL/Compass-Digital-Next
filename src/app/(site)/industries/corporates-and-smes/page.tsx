@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import type { ReactNode } from "react";
 import {
   Container,
@@ -15,12 +16,12 @@ import s from "../industry.module.css";
  * for word from the approved copy in docs/content/pages/corporates-and-smes.md.
  * Tokens and base components only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Websites & Software for Corporates & SMEs | Compass Digital",
-  description:
-    "Professional websites and dependable business software for corporates and SMEs. Clear, reliable, built to last. Ask for a quote.",
-  alternates: { canonical: "/industries/corporates-and-smes/" },
-};
+  description: "Professional websites and dependable business software for corporates and SMEs. Clear, reliable, built to last. Ask for a quote.",
+  path: "/industries/corporates-and-smes/",
+  brandInTitle: true,
+});
 
 type Need = { title: ReactNode; body: string };
 
