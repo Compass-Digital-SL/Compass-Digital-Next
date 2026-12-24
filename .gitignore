@@ -38,8 +38,12 @@ graphify-out/
 # Impeccable runtime output
 .impeccable/
 
-# Audit raw output (summaries are committed, raw is not)
+# Audit output — kept locally for reference, not committed (referred to on demand).
+# Reports/summaries already tracked in git stay tracked; new audit output is ignored.
 docs/reports/raw/
+docs/reports/shots/
+docs/reports/*-audit.md
+docs/reports/*-screenshots.md
 
 # Local-only assets and scratch — Harsha's working files, never committed.
 # Anchored to the repo root so the app's own served images (public/images/*,
