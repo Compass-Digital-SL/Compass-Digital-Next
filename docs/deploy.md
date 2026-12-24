@@ -4,6 +4,47 @@ How a content change gets from the editor to the live site, how long it takes,
 and what to do when a publish fails. (COMDIGIT-161.4. The editor itself is
 COMDIGIT-161.3; content model, COMDIGIT-161.2.)
 
+## Where the site is hosted (COMDIGIT-153.4)
+
+- **Vercel account / team:** _infocompassdigital-1623's projects_ (Hobby plan).
+- **Project:** `compass-digital-next`, linked to the GitHub repo
+  `Compass-Digital-SL/Compass-Digital-Next`.
+- **Framework:** Next.js. **Node:** 22. **Production branch:** `main`.
+- No `vercel.json` is used — `next.config` already covers headers and redirects,
+  so none is needed. Old-URL redirects come later in COMDIGIT-157.3.
+
+### How deployments work
+
+- Every push to a branch, and every pull request, gets its own **preview
+  deployment**. Its URL shows up on the PR as a Vercel check — open it to see
+  that exact change running before it reaches `main`.
+- A push or merge to **`main`** triggers a **production** deployment. Until DNS
+  moves in COMDIGIT-159, production serves on the Vercel URL
+  (`compass-digital-next-infocompassdigital-1623.vercel.app`).
+
+### Preview deployments are protected — how to share one
+
+Deployment protection (**Vercel Authentication / SSO**) is **on** for this
+project. A preview URL therefore opens only for someone **logged in to Vercel
+with at least Viewer access on the team** — a raw link will not open for an
+outsider. To let a partner see a preview:
+
+1. **Invite them to the Vercel team** as a Viewer (simplest for ongoing
+   review), **or**
+2. On the deployment's page in Vercel, use **Share** to create a temporary
+   **shareable link** that bypasses protection for that one deployment, **or**
+3. Later, automation gets a **protection-bypass** token (set up in
+   COMDIGIT-153.5) so CI can smoke-test previews.
+
+Do **not** turn protection off globally to share a link.
+
+### Where environment variables live
+
+All secrets and config live in **Vercel → Project Settings → Environment
+Variables**, split across **Preview** and **Production** — **never** in the
+repo. `.env.example` lists the variable **names only** (no values). This is
+where the lead-destination, email and Keystatic secrets go at launch.
+
 ## How publishing works
 
 The content admin is **Keystatic in GitHub mode** (docs/admin/DECISIONS.md).
