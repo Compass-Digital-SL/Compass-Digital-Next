@@ -298,9 +298,9 @@
   padding-block: var(--s2);
 }
 .checkbox {
-  inline-size: 22px;
-  block-size: 22px;
-  margin-block-start: 2px;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-block-start: 1px;
   accent-color: var(--ink);
   flex: none;
 }
