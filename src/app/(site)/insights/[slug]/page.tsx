@@ -12,6 +12,7 @@ import {
   getInsightSlugs,
 } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import s from "@/components/content/content.module.css";
 
 /**
@@ -75,32 +76,48 @@ export default async function InsightPage({ params }: Params) {
   if (!insight) notFound();
 
   return (
-    <Section aria-labelledby="article-title">
-      <Container>
-        {isEnabled && <DraftBanner />}
-        {insight.heroImage && (
-          <Image
-            className={s.hero}
-            src={insight.heroImage.src}
-            alt={insight.heroImage.alt}
-            width={1200}
-            height={675}
-            priority
-          />
-        )}
-        <Heading level={1} id="article-title">
-          {insight.title}
-        </Heading>
-        <p className={s.meta}>
-          <time dateTime={insight.publishedAt}>{insight.publishedAt}</time>
-        </p>
-        <div className={s.prose}>
-          <Text muted>{insight.summary}</Text>
-          <Suspense fallback={null}>
-            <InsightBody slug={slug} />
-          </Suspense>
-        </div>
-      </Container>
-    </Section>
+    <>
+      {!isEnabled && (
+        <PageSchema
+          path={`/insights/${insight.slug}/`}
+          leafLabel={insight.title}
+          article={{
+            headline: insight.title,
+            description: insight.summary,
+            path: `/insights/${insight.slug}/`,
+            publishedAt: insight.publishedAt,
+            updatedAt: insight.updatedAt,
+            image: insight.heroImage?.src,
+          }}
+        />
+      )}
+      <Section aria-labelledby="article-title">
+        <Container>
+          {isEnabled && <DraftBanner />}
+          {insight.heroImage && (
+            <Image
+              className={s.hero}
+              src={insight.heroImage.src}
+              alt={insight.heroImage.alt}
+              width={1200}
+              height={675}
+              priority
+            />
+          )}
+          <Heading level={1} id="article-title">
+            {insight.title}
+          </Heading>
+          <p className={s.meta}>
+            <time dateTime={insight.publishedAt}>{insight.publishedAt}</time>
+          </p>
+          <div className={s.prose}>
+            <Text muted>{insight.summary}</Text>
+            <Suspense fallback={null}>
+              <InsightBody slug={slug} />
+            </Suspense>
+          </div>
+        </Container>
+      </Section>
+    </>
   );
 }

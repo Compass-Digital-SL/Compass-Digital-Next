@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -20,6 +21,15 @@ export const metadata: Metadata = pageMetadata({
 export default function EcommerceWebsites() {
   return (
     <>
+      <PageSchema
+        path="/services/ecommerce-websites/"
+        service={{
+          name: "E-commerce Website Development",
+          description:
+            "Start selling online with a fast, secure store, the right payment options for your customers, and easy stock control. Ask for a quote.",
+          path: "/services/ecommerce-websites/",
+        }}
+      />
       {/* Hero */}
       <Section aria-labelledby="hero-title">
         <Container>

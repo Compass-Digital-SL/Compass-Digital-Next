@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -20,6 +21,15 @@ export const metadata: Metadata = pageMetadata({
 export default function CustomSoftware() {
   return (
     <>
+      <PageSchema
+        path="/services/custom-software/"
+        service={{
+          name: "Custom Software Development",
+          description:
+            "Bespoke business software built around how your team actually works. Dependable systems, clear pricing, no lock-in. Ask for a quote.",
+          path: "/services/custom-software/",
+        }}
+      />
       {/* Hero */}
       <Section aria-labelledby="hero-title">
         <Container>

@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/analytics/Analytics";
+import { JsonLd } from "@/components/JsonLd";
+import { organizationLd, websiteLd } from "@/lib/seo/jsonld";
 
 /**
  * Public site chrome. Everything under this route group (the marketing pages)
@@ -12,6 +14,7 @@ import { Analytics } from "@/components/analytics/Analytics";
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
+      <JsonLd data={[organizationLd(), websiteLd()]} />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>

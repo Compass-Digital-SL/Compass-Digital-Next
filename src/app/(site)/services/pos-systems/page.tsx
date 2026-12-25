@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -40,6 +41,15 @@ const benefits: readonly Benefit[] = [
 export default function PosSystems() {
   return (
     <>
+      <PageSchema
+        path="/services/pos-systems/"
+        service={{
+          name: "POS Systems",
+          description:
+            "Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Ask for a demo quote.",
+          path: "/services/pos-systems/",
+        }}
+      />
       {/* Hero */}
       <Section aria-labelledby="hero-title">
         <Container>

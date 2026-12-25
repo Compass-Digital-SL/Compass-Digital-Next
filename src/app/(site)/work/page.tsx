@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import { Suspense } from "react";
 import { draftMode } from "next/headers";
 import {
@@ -191,6 +192,7 @@ async function WorkBlocks() {
 export default function WorkShowcase() {
   return (
     <>
+      <PageSchema path="/work/" />
       <Section aria-labelledby="work-title">
         <Container>
           <div className={s.hero} id="work-top">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import type { ReactNode } from "react";
 import {
   Container,
@@ -59,6 +60,7 @@ const needs: readonly Need[] = [
 export default function RestaurantsAndCafes() {
   return (
     <>
+      <PageSchema path="/industries/restaurants-and-cafes/" />
       <Section aria-labelledby="hero-title">
         <Container>
           <div className={s.hero}>

@@ -9,6 +9,7 @@ import {
   Link,
 } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
+import { PageSchema } from "@/components/JsonLd";
 import s from "./page.module.css";
 
 /**
@@ -26,7 +27,9 @@ export const metadata: Metadata = pageMetadata({
   brandInTitle: true,
 });
 
-type QA = { q: string; a: ReactNode };
+// `a` is what the page renders (may be rich markup); `text` is the plain-text
+// answer for FAQPage JSON-LD. Omit `text` when `a` is already a plain string.
+type QA = { q: string; a: ReactNode; text?: string };
 
 const faqs: readonly QA[] = [
   {
@@ -62,6 +65,7 @@ const faqs: readonly QA[] = [
         work, with the numbers to show what&rsquo;s changed.
       </>
     ),
+    text: "Yes, that's our SEO service: honest, measurable work, with the numbers to show what's changed.",
   },
   {
     q: "Does the POS work if the internet goes down?",
@@ -73,6 +77,7 @@ const faqs: readonly QA[] = [
         back.
       </>
     ),
+    text: "Yes. Our POS system keeps billing through an internet or power cut, then catches up when you're back.",
   },
   {
     q: "What about hosting, email and domains?",
@@ -84,9 +89,16 @@ const faqs: readonly QA[] = [
   },
 ] as const;
 
+/** Plain-text Q&A pairs for FAQPage JSON-LD (only the real questions shown). */
+const faqSchemaItems = faqs.map((item) => ({
+  q: item.q,
+  a: item.text ?? (typeof item.a === "string" ? item.a : ""),
+}));
+
 export default function Faq() {
   return (
     <>
+      <PageSchema path="/faq/" faq={faqSchemaItems} />
       {/* Hero */}
       <Section aria-labelledby="hero-title">
         <Container>

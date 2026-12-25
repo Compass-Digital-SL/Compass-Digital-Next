@@ -1,21 +1,35 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo/metadata";
 
 /**
- * robots.txt. For now it exists mainly to keep the private content editor out of
- * search engines (COMDIGIT-161.3): the /keystatic editor and its API are
- * disallowed, alongside the X-Robots-Tag header and page `noindex` metadata.
- * The draft-preview route (/api/preview, COMDIGIT-161.4) is disallowed too — it
- * only flips Draft Mode for an authenticated editor and has nothing to crawl.
+ * robots.txt (COMDIGIT-157.2).
  *
- * The full robots policy (host, sitemap reference, any other rules) is finalised
- * in the technical-SEO work (COMDIGIT-157); extend this then.
+ * Production: allow the public site, keep the private content editor
+ * (/keystatic), its API, the draft-preview route, the component styleguide and
+ * the reserved /admin path out of search engines, and point crawlers at the
+ * sitemap.
+ *
+ * Preview deployments (NEXT_PUBLIC_VERCEL_ENV === "preview"): disallow
+ * everything, so an in-progress deploy is never indexed. Pages also carry a
+ * noindex header/meta, but this is the first and cheapest guard.
  */
+
+const PRIVATE_PATHS = ["/keystatic", "/api/", "/admin", "/styleguide"] as const;
+
 export default function robots(): MetadataRoute.Robots {
+  const isPreview = process.env.NEXT_PUBLIC_VERCEL_ENV === "preview";
+
+  if (isPreview) {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/keystatic", "/api/keystatic", "/api/preview"],
+      disallow: [...PRIVATE_PATHS],
     },
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
