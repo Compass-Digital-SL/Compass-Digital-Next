@@ -62,3 +62,4 @@
 - 2026-12-24 — 153.4: connected repo to Vercel (project compass-digital-next, team infocompassdigital-1623, Node 22, prod branch main); first prod build READY; PR #67; preview deploys confirmed on PRs. Done out of order to unblock 158.6.
 - 2026-12-24 — 157.1 Metadata helper, OG image route (/og), favicons/app icons, article OG for content entries; twitter:image:alt fixed from /seo page audit; trailing-slash canonical issue flagged for 157.3. PR #68. (158.6 deferred to ~159.x.)
 - 2026-12-25 — 157.2 Sitemap, robots.txt and JSON-LD; review fix: sitemap leaves out the 59 demo work entries that have no /work/<slug> page. PR #70.
+- 2026-12-25 — 157.3 Redirects: one-hop 301s from old WordPress URLs, trailing-slash policy, 410 for dead WordPress URLs (login URLs: Harsha), real 404 for unknown content slugs. PR #71.

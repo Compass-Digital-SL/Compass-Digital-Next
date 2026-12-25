@@ -38,7 +38,7 @@ nothing regressed after launch.
   `docs/seo/baseline/2026-12-14-url-inventory.md`). No login, no paid API, no Google access.
 - **Map:** `docs/seo/url-map.csv` (columns: old_url, http_status, title, meta_description,
   h1, indexable, new_url, action, reason).
-- **Redirects:** `docs/seo/redirects.json` — 9 × 301, no chains, all trailing-slash.
+- **Redirects:** `docs/seo/redirects.json` — 6 × 301, no chains, all trailing-slash.
 
 ### Counts
 28 pages kept at the same slug · 6 × 301 (3 category archives → `/insights/`, 1 industry +
@@ -47,9 +47,10 @@ nothing regressed after launch.
 base page — not indexed, no redirect).
 
 ### Trailing-slash policy
-**Trailing slash on every URL** (`next.config` `trailingSlash: true`). Every indexed URL
-today ends in `/`, so this keeps them byte-identical and avoids a site-wide redirect.
-All `redirects.json` sources and destinations use the trailing slash to prevent chains.
+**Trailing slash on every page URL** (`trailingSlash: true` in `next.config.ts`). Every indexed
+URL on the old site ends in `/`, so this keeps them identical. A URL typed without the slash gets
+one 301 to the version with it. That rule is ours (`src/lib/seo/redirects.ts`), not Next's
+built-in 308, so an old URL without its slash still moves in a single hop.
 
 ### URL decisions — resolved (best-practice defaults; owner deferred the call, 2026-12-14)
 1. **Keep every existing page slug — no trims.** The verbose slugs
@@ -71,3 +72,38 @@ All `redirects.json` sources and destinations use the trailing slash to prevent 
 - **No Search Console access**, so any *old* indexed URL that no longer appears in the sitemap
   or internal links is invisible here. Pull the GSC indexed-pages list before launch and add
   any extras to this map so nothing 404s.
+
+## Redirects (task 157.3)
+
+All rules live in `src/lib/seo/redirects.ts`, which `next.config.ts` loads.
+
+### How to add a redirect
+1. Add one line to `docs/seo/redirects.json`:
+
+   ```json
+   { "source": "/old-page/", "destination": "/new-page/" }
+   ```
+
+   Both start and end with `/`. It becomes a 301 and also matches `/old-page` without the slash.
+2. Point `destination` at the **final** page, never at another redirect. If a page moves twice,
+   update the older line too.
+3. Run `pnpm test`. It fails on a chain, a duplicate or a missing slash. The e2e suite then
+   checks that every line answers 301 in one hop and that its target loads.
+
+Redirects are read at build time, so a new one goes live with the next deploy.
+
+### What happens to old WordPress URLs
+| Old URL | Answer |
+|---|---|
+| Rows in `redirects.json` | 301 to the listed page |
+| Other `/insights/category/…`, `/insights/tag/…`, `/insights/page/…`, `/category/…`, `/tag/…`, `/author/…` | 301 to `/insights/` |
+| Other `/insights/industry/…` and `/insights/service/…` | 301 to `/industries/` and `/services/` |
+| `/feed/…`, `/insights/feed/`, `/insights/<post>/feed/` | 301 to `/insights/` |
+| `/?p=<id>`, `/?cat=<id>` | 301 to `/insights/` |
+| `/index.php` | 301 to `/` |
+| `/wp-sitemap.xml` and its sub-sitemaps | 301 to `/sitemap.xml` |
+| `/wp-admin/…`, `/wp-login.php` | 410 Gone (Harsha, 2026-12-25) |
+| `/search/…`, `/comments/feed/` | 410 Gone |
+| `/wp-content/uploads/…` and anything else | 404. The 44.2 inventory lists no upload URLs; add a row if Search Console shows one with traffic. |
+
+A `/work/<slug>/` or `/insights/<slug>/` address with no page returns a real 404.
