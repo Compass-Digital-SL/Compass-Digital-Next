@@ -6,8 +6,9 @@ import { absoluteUrl } from "@/lib/seo/metadata";
  * XML sitemap (COMDIGIT-157.2).
  *
  * Lists every public, indexable page: the fixed code pages below, plus every
- * published insight and case study from the content store. Drafts are dropped
- * by the loaders, so they never appear. The private editor (/keystatic), the
+ * published insight and client case study from the content store. Drafts are
+ * dropped by the loaders, so they never appear; demo sites have no page of
+ * their own, so they are left out. The private editor (/keystatic), the
  * component styleguide and error/confirmation pages (/thank-you) are excluded.
  *
  * URLs carry a trailing slash to match the canonical URLs emitted by the
@@ -66,10 +67,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: toDate(entry.updatedAt ?? entry.publishedAt),
   }));
 
-  const workEntries: MetadataRoute.Sitemap = work.map((entry) => ({
-    url: absoluteUrl(`/work/${entry.slug}/`),
-    lastModified: toDate(entry.updatedAt ?? entry.publishedAt),
-  }));
+  // Only real client work has a /work/<slug>/ page; demo sites link out from
+  // the /work index and show "not found" there (see work/[slug]/page.tsx).
+  const workEntries: MetadataRoute.Sitemap = work
+    .filter((entry) => entry.isClientWork)
+    .map((entry) => ({
+      url: absoluteUrl(`/work/${entry.slug}/`),
+      lastModified: toDate(entry.updatedAt ?? entry.publishedAt),
+    }));
 
   return [...staticEntries, ...insightEntries, ...workEntries];
 }

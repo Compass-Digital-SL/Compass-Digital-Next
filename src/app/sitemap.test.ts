@@ -52,6 +52,7 @@ describe("sitemap", () => {
       {
         slug: "ceylonprive-travels",
         draft: false,
+        isClientWork: true,
         publishedAt: "2026-10-01",
         updatedAt: "2026-12-01",
       },
@@ -77,6 +78,21 @@ describe("sitemap", () => {
     expect((workEntry?.lastModified as Date).toISOString()).toBe(
       "2026-12-01T00:00:00.000Z",
     );
+  });
+
+  it("leaves out published demo sites, which have no page of their own", async () => {
+    getInsights.mockResolvedValue([]);
+    getWork.mockResolvedValue([
+      {
+        slug: "demo-site",
+        draft: false,
+        isClientWork: false,
+        publishedAt: "2026-10-01",
+      },
+    ]);
+
+    const urls = (await sitemap()).map((e) => e.url);
+    expect(urls.some((u) => u.includes("demo-site"))).toBe(false);
   });
 
   it("does not list a draft slug that the loader withholds", async () => {
