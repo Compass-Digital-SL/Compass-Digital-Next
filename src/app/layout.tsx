@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { generalSans } from "@/fonts/general-sans";
+import {
+  SITE_NAME,
+  TITLE_TEMPLATE,
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
+  ogImagePath,
+} from "@/lib/seo/metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,9 +16,25 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://compassdigital.space",
   ),
-  title: "Compass Digital",
-  description:
-    "Compass Digital helps Sri Lankan businesses get online with fast, modern websites.",
+  // Pages pass a bare title and this template adds the brand; a page with a
+  // curated brand-in-title (pageMetadata brandInTitle) overrides it absolutely.
+  title: { default: DEFAULT_TITLE, template: TITLE_TEMPLATE },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: ogImagePath(SITE_NAME), width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: ogImagePath(SITE_NAME), alt: SITE_NAME }],
+  },
 };
 
 /**

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import { draftMode } from "next/headers";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
@@ -17,12 +18,12 @@ import s from "@/components/content/content.module.css";
  * shell; the list reads Draft Mode, so it lives in a Suspense-wrapped async
  * child that renders at request time.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Insights — Practical Digital Advice | Compass Digital",
-  description:
-    "Practical, jargon-free advice on websites, SEO, POS and selling online — written for business owners by Compass Digital.",
-  alternates: { canonical: "/insights/" },
-};
+  description: "Practical, jargon-free advice on websites, SEO, POS and selling online — written for business owners by Compass Digital.",
+  path: "/insights/",
+  brandInTitle: true,
+});
 
 async function InsightsList() {
   const { isEnabled } = await draftMode();

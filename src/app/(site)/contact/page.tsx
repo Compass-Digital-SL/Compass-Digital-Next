@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import {
   Container,
   Section,
@@ -18,12 +19,12 @@ import s from "./page.module.css";
  * to the lead hand-off server action and degrades to a plain form POST with
  * JavaScript off. The page itself stays static.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us — Talk to a Real Person | Compass Digital",
-  description:
-    "Talk to Compass Digital about your website, SEO, POS or software. Call, WhatsApp or email, we reply within one working day.",
-  alternates: { canonical: "/contact/" },
-};
+  description: "Talk to Compass Digital about your website, SEO, POS or software. Call, WhatsApp or email, we reply within one working day.",
+  path: "/contact/",
+  brandInTitle: true,
+});
 
 export default function Contact() {
   return (

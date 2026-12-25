@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import {
   Container,
   Section,
@@ -17,12 +18,12 @@ import s from "./page.module.css";
  * hand-off server action and degrades to a plain form POST without JavaScript.
  * A link like /get-a-quote/?service=seo pre-selects that service in the form.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Get a Free Quote | Compass Digital",
-  description:
-    "Tell us what you need and get a free, no-obligation quote, websites, SEO, POS, apps, e-commerce and custom software. We reply within one working day.",
-  alternates: { canonical: "/get-a-quote/" },
-};
+  description: "Tell us what you need and get a free, no-obligation quote, websites, SEO, POS, apps, e-commerce and custom software. We reply within one working day.",
+  path: "/get-a-quote/",
+  brandInTitle: true,
+});
 
 const steps = [
   {

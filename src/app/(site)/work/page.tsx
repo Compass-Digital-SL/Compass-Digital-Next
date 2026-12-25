@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Suspense } from "react";
 import { draftMode } from "next/headers";
 import {
@@ -73,12 +74,12 @@ function groupId(group: string): string {
   );
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Work | Compass Digital",
-  description:
-    "A look at websites, stores and platforms we've built, including our work for CeylonPrivé Travels. See what we can build for you.",
-  alternates: { canonical: "/work/" },
-};
+  description: "A look at websites, stores and platforms we've built, including our work for CeylonPrivé Travels. See what we can build for you.",
+  path: "/work/",
+  brandInTitle: true,
+});
 
 /** Featured demos first, then A→Z by title (locale-aware, case-insensitive). */
 function byFeaturedThenTitle(a: { slug: string; title: string }, b: { slug: string; title: string }) {

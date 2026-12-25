@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import {
   Container,
   Section,
@@ -17,12 +18,12 @@ import s from "./page.module.css";
  * No team section yet (Harsha, 2026-12-16): real names are held in facts.md
  * but not published until photos are ready and approved.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Compass Digital — Your Digital Partner",
-  description:
-    "A software and digital services firm built on clear work, fair pricing and reliable support. Meet the team behind Compass Digital.",
-  alternates: { canonical: "/about/" },
-};
+  description: "A software and digital services firm built on clear work, fair pricing and reliable support. Meet the team behind Compass Digital.",
+  path: "/about/",
+  brandInTitle: true,
+});
 
 const beliefs = [
   {

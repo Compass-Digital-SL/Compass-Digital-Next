@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container, Section, Heading, Text, Link, Card } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./services.module.css";
@@ -8,12 +9,12 @@ import s from "./services.module.css";
  * from the approved copy in docs/content/pages/services.md. Tokens and base
  * components only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services — Websites, SEO, POS & Software | Compass Digital",
-  description:
-    "Websites, SEO, POS systems, apps, e-commerce and custom software, built and supported by one team. Fixed quote on request.",
-  alternates: { canonical: "/services/" },
-};
+  description: "Websites, SEO, POS systems, apps, e-commerce and custom software, built and supported by one team. Fixed quote on request.",
+  path: "/services/",
+  brandInTitle: true,
+});
 
 const services = [
   {

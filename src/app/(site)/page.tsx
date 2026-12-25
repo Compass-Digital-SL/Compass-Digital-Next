@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container, Section, Heading, Text, ButtonLink, Link, Card } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import { CompassSvg } from "@/components/CompassSvg";
@@ -10,12 +11,12 @@ import s from "./home.module.css";
  * moment — the compass (154.5) — in a slot that reserves its square space so
  * there is no layout shift. Only that child is a Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Compass Digital — Websites, SEO, POS & Software, One Team",
-  description:
-    "Websites, SEO, POS systems, apps and custom software, built and supported by one team. Fixed quotes, no lock-in, and a free 30-minute call to start.",
-  alternates: { canonical: "/" },
-};
+  description: "Websites, SEO, POS systems, apps and custom software, built and supported by one team. Fixed quotes, no lock-in, and a free 30-minute call to start.",
+  path: "/",
+  brandInTitle: true,
+});
 
 const services = [
   {

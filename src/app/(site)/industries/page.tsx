@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import {
   Container,
   Section,
@@ -15,12 +16,12 @@ import s from "./page.module.css";
  * approved copy in docs/content/pages/industries.md. Tokens and base
  * components only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Industries We Serve | Compass Digital",
-  description:
-    "Websites, POS, e-commerce and software built for retail, restaurants, travel, e-commerce brands and SMEs. Fixed quote on request.",
-  alternates: { canonical: "/industries/" },
-};
+  description: "Websites, POS, e-commerce and software built for retail, restaurants, travel, e-commerce brands and SMEs. Fixed quote on request.",
+  path: "/industries/",
+  brandInTitle: true,
+});
 
 const industries = [
   {

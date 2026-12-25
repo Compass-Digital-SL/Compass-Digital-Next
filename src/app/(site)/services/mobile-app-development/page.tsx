@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -9,12 +10,12 @@ import s from "./page.module.css";
  * Tokens and base components only; no motion, no Client Component. Mirrors the
  * POS systems and SEO service pages.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Mobile App Development — Android & iOS | Compass Digital",
-  description:
-    "Android and iOS apps that are clear, dependable and built around how you work. See our work and ask for a fixed quote.",
-  alternates: { canonical: "/services/mobile-app-development/" },
-};
+  description: "Android and iOS apps that are clear, dependable and built around how you work. See our work and ask for a fixed quote.",
+  path: "/services/mobile-app-development/",
+  brandInTitle: true,
+});
 
 type Benefit = { title: string; body: string };
 

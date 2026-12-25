@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import type { ReactNode } from "react";
 import {
   Container,
@@ -20,12 +21,12 @@ import s from "../industry.module.css";
  * that page does not exist. To avoid a 404 the client is named as plain text
  * here; the link is added when the case study ships (154.6 / 161.2).
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Websites for Travel & Tourism | Compass Digital",
-  description:
-    "Fast, beautiful websites and SEO for tour operators and hotels, built to win more direct bookings. See our work and ask for a quote.",
-  alternates: { canonical: "/industries/travel-and-tourism/" },
-};
+  description: "Fast, beautiful websites and SEO for tour operators and hotels, built to win more direct bookings. See our work and ask for a quote.",
+  path: "/industries/travel-and-tourism/",
+  brandInTitle: true,
+});
 
 type Need = { title: ReactNode; body: string };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import type { ReactNode } from "react";
 import {
   Container,
@@ -18,12 +19,12 @@ import s from "./page.module.css";
  * FAQ structured data (schema) is added in the SEO pass (task 157), only for
  * the Q&A shown here.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "FAQ — Websites, SEO, POS & Software | Compass Digital",
-  description:
-    "Straight answers on cost, ownership, support, SEO and POS, the questions business owners actually ask.",
-  alternates: { canonical: "/faq/" },
-};
+  description: "Straight answers on cost, ownership, support, SEO and POS, the questions business owners actually ask.",
+  path: "/faq/",
+  brandInTitle: true,
+});
 
 type QA = { q: string; a: ReactNode };
 

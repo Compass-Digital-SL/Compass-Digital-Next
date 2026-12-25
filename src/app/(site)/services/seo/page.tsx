@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -8,12 +9,12 @@ import s from "./page.module.css";
  * the approved copy in docs/content/pages/seo.md. Tokens and base components
  * only; no motion, no Client Component.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "SEO Services — Get Found on Google | Compass Digital",
-  description:
-    "Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Ask for a free SEO review.",
-  alternates: { canonical: "/services/seo/" },
-};
+  description: "Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Ask for a free SEO review.",
+  path: "/services/seo/",
+  brandInTitle: true,
+});
 
 type Benefit = { title: string; body: string; siteLink?: boolean };
 
