@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { siteRedirects, siteRewrites } from "./src/lib/seo/redirects";
 
 /**
  * Content-Security-Policy.
@@ -114,6 +115,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  // Every page URL ends in "/", as on the old site. The redirect that adds a
+  // missing slash is ours (src/lib/seo/redirects.ts), so old URLs move in one hop.
+  trailingSlash: true,
+  skipTrailingSlashRedirect: true,
   images: {
     formats: ["image/avif", "image/webp"],
   },
@@ -124,6 +129,12 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return siteRedirects();
+  },
+  async rewrites() {
+    return { beforeFiles: siteRewrites(), afterFiles: [], fallback: [] };
   },
   async headers() {
     return [

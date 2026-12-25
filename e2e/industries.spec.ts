@@ -65,7 +65,7 @@ for (const p of [HUB, ...INDUSTRY_PAGES]) {
       .getByRole("main")
       .getByRole("link", { name: /get a free quote/i })
       .first();
-    await expect(quote).toHaveAttribute("href", "/get-a-quote");
+    await expect(quote).toHaveAttribute("href", "/get-a-quote/");
   });
 }
 
@@ -73,7 +73,6 @@ test("the hub links to each of the five industry pages", async ({ page }) => {
   await page.goto(HUB.path);
   const main = page.getByRole("main");
   for (const p of INDUSTRY_PAGES) {
-    const href = p.path.replace(/\/$/, "");
-    await expect(main.locator(`a[href="${href}"]`)).toHaveCount(1);
+    await expect(main.locator(`a[href="${p.path}"]`)).toHaveCount(1);
   }
 });
