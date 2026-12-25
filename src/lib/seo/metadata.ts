@@ -18,6 +18,21 @@ import type { Metadata } from "next";
 
 export const SITE_NAME = "Compass Digital";
 
+/**
+ * Canonical origin of the site, with any trailing slash removed. Mirrors the
+ * `metadataBase` in the root layout: CI / local builds can point it at the
+ * local server via NEXT_PUBLIC_SITE_URL; production falls back to the real
+ * domain. Used by the sitemap and JSON-LD, which need absolute URLs.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://compassdigital.space"
+).replace(/\/+$/u, "");
+
+/** Resolve a site-relative path (e.g. "/services/seo/") to an absolute URL. */
+export function absoluteUrl(path: string): string {
+  return new URL(path, `${SITE_URL}/`).toString();
+}
+
 export const TITLE_TEMPLATE = `%s | ${SITE_NAME}`;
 
 export const DEFAULT_TITLE =

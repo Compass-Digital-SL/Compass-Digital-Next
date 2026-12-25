@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import { Suspense } from "react";
 import { draftMode } from "next/headers";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
@@ -20,7 +21,8 @@ import s from "@/components/content/content.module.css";
  */
 export const metadata: Metadata = pageMetadata({
   title: "Insights — Practical Digital Advice | Compass Digital",
-  description: "Practical, jargon-free advice on websites, SEO, POS and selling online — written for business owners by Compass Digital.",
+  description:
+    "Practical, jargon-free advice on websites, SEO, POS and selling online — written for business owners by Compass Digital.",
   path: "/insights/",
   brandInTitle: true,
 });
@@ -60,18 +62,21 @@ async function InsightsList() {
 
 export default function InsightsHub() {
   return (
-    <Section aria-labelledby="insights-title">
-      <Container>
-        <Heading level={1} id="insights-title">
-          Insights
-        </Heading>
-        <Text variant="lead" muted>
-          Plain advice on getting your business online.
-        </Text>
-        <Suspense fallback={<Text className={s.empty}>Loading…</Text>}>
-          <InsightsList />
-        </Suspense>
-      </Container>
-    </Section>
+    <>
+      <PageSchema path="/insights/" />
+      <Section aria-labelledby="insights-title">
+        <Container>
+          <Heading level={1} id="insights-title">
+            Insights
+          </Heading>
+          <Text variant="lead" muted>
+            Plain advice on getting your business online.
+          </Text>
+          <Suspense fallback={<Text className={s.empty}>Loading…</Text>}>
+            <InsightsList />
+          </Suspense>
+        </Container>
+      </Section>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import {
   Container,
   Section,
@@ -43,6 +44,7 @@ const steps = [
 export default function GetAQuote() {
   return (
     <>
+      <PageSchema path="/get-a-quote/" />
       {/* Hero */}
       <Section aria-labelledby="hero-title">
         <Container>

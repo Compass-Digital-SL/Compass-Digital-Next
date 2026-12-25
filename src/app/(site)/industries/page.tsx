@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import {
   Container,
   Section,
@@ -54,6 +55,7 @@ const industries = [
 export default function Industries() {
   return (
     <>
+      <PageSchema path="/industries/" />
       {/* Hero */}
       <Section aria-labelledby="hero-title">
         <Container>

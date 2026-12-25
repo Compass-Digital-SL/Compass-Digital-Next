@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -41,6 +42,15 @@ const benefits: readonly Benefit[] = [
 export default function MobileAppDevelopment() {
   return (
     <>
+      <PageSchema
+        path="/services/mobile-app-development/"
+        service={{
+          name: "Mobile App Development",
+          description:
+            "Android and iOS apps that are clear, dependable and built around how you work. See our work and ask for a fixed quote.",
+          path: "/services/mobile-app-development/",
+        }}
+      />
       {/* Hero */}
       <Section aria-labelledby="hero-title">
         <Container>

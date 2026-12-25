@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import { Container, Section, Heading, Text, Link, Card } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./services.module.css";
@@ -71,6 +72,7 @@ const reasons = [
 export default function Services() {
   return (
     <>
+      <PageSchema path="/services/" />
       {/* Hero + intro */}
       <Section aria-labelledby="hero-title">
         <Container>

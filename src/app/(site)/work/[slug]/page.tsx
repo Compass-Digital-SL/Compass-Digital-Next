@@ -8,6 +8,7 @@ import { DraftBanner } from "@/components/content/DraftBanner";
 import { MarkdocBody } from "@/components/content/MarkdocBody";
 import { getWork, getWorkBySlug, getWorkContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import s from "@/components/content/content.module.css";
 
 /**
@@ -74,46 +75,62 @@ export default async function WorkPage({ params }: Params) {
   if (!item || !item.isClientWork) notFound();
 
   return (
-    <Section aria-labelledby="work-article-title">
-      <Container>
-        {isEnabled && <DraftBanner />}
-        {item.heroImage && (
-          <Image
-            className={s.hero}
-            src={item.heroImage.src}
-            alt={item.heroImage.alt}
-            width={1200}
-            height={675}
-            priority
-          />
-        )}
-        <Heading level={1} id="work-article-title">
-          {item.title}
-        </Heading>
-        <p className={s.meta}>
-          <span>{item.industry}</span>
-          <span>{item.isClientWork ? "Client project" : "Sample site"}</span>
-          {item.isClientWork && item.client && <span>{item.client}</span>}
-        </p>
-        <div className={s.prose}>
-          <Text muted>{item.summary}</Text>
-          {item.result && (
-            <Text>
-              <strong>Result:</strong> {item.result}
-            </Text>
+    <>
+      {!isEnabled && (
+        <PageSchema
+          path={`/work/${item.slug}/`}
+          leafLabel={item.title}
+          article={{
+            headline: `${item.title} — Case Study`,
+            description: item.summary,
+            path: `/work/${item.slug}/`,
+            publishedAt: item.publishedAt,
+            updatedAt: item.updatedAt,
+            image: item.heroImage?.src,
+          }}
+        />
+      )}
+      <Section aria-labelledby="work-article-title">
+        <Container>
+          {isEnabled && <DraftBanner />}
+          {item.heroImage && (
+            <Image
+              className={s.hero}
+              src={item.heroImage.src}
+              alt={item.heroImage.alt}
+              width={1200}
+              height={675}
+              priority
+            />
           )}
-          <Suspense fallback={null}>
-            <WorkBody slug={slug} />
-          </Suspense>
-          {item.url && (
-            <Text>
-              <Link href={item.url} target="_blank" rel="noopener noreferrer">
-                Visit the {item.isClientWork ? "site" : "sample site"}
-              </Link>
-            </Text>
-          )}
-        </div>
-      </Container>
-    </Section>
+          <Heading level={1} id="work-article-title">
+            {item.title}
+          </Heading>
+          <p className={s.meta}>
+            <span>{item.industry}</span>
+            <span>{item.isClientWork ? "Client project" : "Sample site"}</span>
+            {item.isClientWork && item.client && <span>{item.client}</span>}
+          </p>
+          <div className={s.prose}>
+            <Text muted>{item.summary}</Text>
+            {item.result && (
+              <Text>
+                <strong>Result:</strong> {item.result}
+              </Text>
+            )}
+            <Suspense fallback={null}>
+              <WorkBody slug={slug} />
+            </Suspense>
+            {item.url && (
+              <Text>
+                <Link href={item.url} target="_blank" rel="noopener noreferrer">
+                  Visit the {item.isClientWork ? "site" : "sample site"}
+                </Link>
+              </Text>
+            )}
+          </div>
+        </Container>
+      </Section>
+    </>
   );
 }

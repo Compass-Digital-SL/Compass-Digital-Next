@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { PageSchema } from "@/components/JsonLd";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { ContactActions } from "@/components/ContactActions";
 import s from "./page.module.css";
@@ -46,6 +47,15 @@ const benefits: readonly Benefit[] = [
 export default function WebsiteDesignAndDevelopment() {
   return (
     <>
+      <PageSchema
+        path="/services/website-design-and-development/"
+        service={{
+          name: "Website Design & Development",
+          description:
+            "Fast, modern business websites you can update yourself. Built to load in under two seconds and to rank on Google. Fixed quote on request.",
+          path: "/services/website-design-and-development/",
+        }}
+      />
       {/* Hero */}
       <Section aria-labelledby="hero-title">
         <Container>
