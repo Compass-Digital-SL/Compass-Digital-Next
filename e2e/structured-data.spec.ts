@@ -42,9 +42,10 @@ test("sitemap.xml lists public pages and excludes private routes", async ({
   const xml = await res.text();
 
   // Compare by pathname so the test does not depend on the configured origin.
-  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
-    (m) => new URL(m[1]).pathname,
-  );
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)]
+    .map((m) => m[1])
+    .filter((loc): loc is string => Boolean(loc))
+    .map((loc) => new URL(loc).pathname);
 
   expect(paths).toContain("/");
   expect(paths).toContain("/services/seo/");
