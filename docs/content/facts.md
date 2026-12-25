@@ -15,7 +15,7 @@ _Last updated: 2026-12-16 (step 154.1)._
 ## Company
 
 - **Display name:** Compass Digital — _Harsha, 2026-12-16_
-- **Legal name:** Compass Digital (Pvt) Ltd — _live site footer; confirm exact registration wording with Harsha (Open)_
+- **Legal name:** Compass Digital (Pvt) Ltd — _live site footer; exact registered name confirmed by Harsha, 2026-12-25_
 - **Tagline:** Find your way forward. — _Harsha, 2026-12-16_
 - **What we are:** A software and digital services firm. — _live site, confirmed Harsha 2026-12-16_
 - **Positioning:** We work with clients **worldwide, remotely**. — _Harsha, 2026-12-16_
@@ -185,7 +185,7 @@ essential"):
 
 ## Open — not confirmed, do not state as fact
 
-- **Legal name:** exact registered wording / company-registration number (for legal pages).
+- **Company-registration number** (for legal pages). The legal name itself is confirmed, see above.
 - ~~**Audience voice:** reconcile "worldwide" positioning with CLAUDE.md's "Sri Lankan
   business owners" framing (affects copy tone in 154.2).~~ **Resolved — Harsha, 2026-12-16
   (154.2):** worldwide positioning in titles and H1s (no forced "Sri Lanka" in titles);
