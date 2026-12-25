@@ -24,30 +24,35 @@ async function jsonLdTypes(page: Page): Promise<string[]> {
 
 test("robots.txt allows the site, blocks the editor and links the sitemap", async ({
   request,
-  baseURL,
 }) => {
   const res = await request.get("/robots.txt");
   expect(res.ok()).toBeTruthy();
   const body = await res.text();
-  expect(body).toMatch(/Disallow: \/keystatic/);
-  expect(body).toMatch(new RegExp(`Sitemap: ${baseURL}/sitemap.xml`));
+  // Host-agnostic: the configured site origin (NEXT_PUBLIC_SITE_URL) can differ
+  // from the test baseURL, so assert structure, not an exact origin.
+  expect(body).toMatch(/Disallow:\s*\/keystatic/);
+  expect(body).toMatch(/Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/);
 });
 
 test("sitemap.xml lists public pages and excludes private routes", async ({
   request,
-  baseURL,
 }) => {
   const res = await request.get("/sitemap.xml");
   expect(res.ok()).toBeTruthy();
   const xml = await res.text();
 
-  expect(xml).toContain(`<loc>${baseURL}/</loc>`);
-  expect(xml).toContain(`<loc>${baseURL}/services/seo/</loc>`);
-  expect(xml).toContain(`<loc>${baseURL}/get-a-quote/</loc>`);
+  // Compare by pathname so the test does not depend on the configured origin.
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
+    (m) => new URL(m[1]).pathname,
+  );
 
-  expect(xml).not.toContain("/keystatic");
-  expect(xml).not.toContain("/styleguide");
-  expect(xml).not.toContain("/thank-you");
+  expect(paths).toContain("/");
+  expect(paths).toContain("/services/seo/");
+  expect(paths).toContain("/get-a-quote/");
+
+  expect(paths.some((p) => p.includes("/keystatic"))).toBe(false);
+  expect(paths.some((p) => p.includes("/styleguide"))).toBe(false);
+  expect(paths.some((p) => p.includes("/thank-you"))).toBe(false);
 });
 
 test("the home page carries Organization and WebSite JSON-LD that parses", async ({
