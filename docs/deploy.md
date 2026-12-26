@@ -45,6 +45,93 @@ Variables**, split across **Preview** and **Production** — **never** in the
 repo. `.env.example` lists the variable **names only** (no values). This is
 where the lead-destination, email and Keystatic secrets go at launch.
 
+## Continuous deployment: gate, smoke tests, rollback (COMDIGIT-153.5)
+
+### What gates production
+
+Production only ever builds from `main`, so the real gate is **what is allowed
+to reach `main`**:
+
+- **Branch protection on `main` (COMDIGIT-153.2a)** requires the CI checks (lint
+  / typecheck / unit, Playwright e2e, content-editor e2e, Lighthouse CI,
+  dependency audit) to pass on a PR before it can merge. Nothing merges red, so
+  nothing broken is deployed to production. This is the primary gate — keep it
+  on.
+- If a push to `main` ever fails to **build** on Vercel, the production site does
+  **not** change: Vercel keeps serving the last good deployment. So a bad build
+  is safe; it just means the change is not live until fixed.
+- _Optional belt-and-braces:_ Vercel can also be told to hold a production
+  deployment until external checks pass. This is an owner-only Vercel setting and
+  is **not** required given branch protection; turn it on only if you want it.
+  The repo's agent must **ask before** changing any Vercel setting.
+
+We did **not** move production deploys into GitHub Actions (deploying with the
+Vercel CLI), because Vercel's own Git integration already deploys `main` and
+doing both would double-deploy and need a `VERCEL_TOKEN` in CI. The Git
+integration plus branch protection is simpler and safer.
+
+### Smoke tests on every deployment
+
+`.github/workflows/smoke.yml` runs a short Playwright suite (`e2e-smoke/`,
+`pnpm test:e2e:smoke`) against each deployment **after Vercel reports it ready**
+— both preview (on a PR) and production (on push to `main`). It checks the home
+page loads with no console errors, the primary nav and "Talk to us" action are
+present, the enquiry page loads, and the key security headers are set. A failure
+shows up as a failed check on the PR (preview) or on the commit (production).
+
+Because deployment protection (SSO) is on, the smoke job needs a
+**protection-bypass secret** to reach protected urls. **Owner, one-time:**
+
+1. Vercel → Project `compass-digital-next` → **Settings → Deployment Protection
+   → Protection Bypass for Automation** → generate a secret.
+2. GitHub → repo **Settings → Secrets and variables → Actions → New repository
+   secret**: name `VERCEL_AUTOMATION_BYPASS_SECRET`, value from step 1.
+
+Until that secret exists the smoke job fails on protected urls (by design) — it
+is telling you it could not get in. The suite also runs locally against a build:
+`pnpm build && pnpm start`, then `SMOKE_BASE_URL=http://localhost:3000 pnpm test:e2e:smoke`.
+
+### Releases
+
+`.github/workflows/release.yml` tags every push to `main` as
+`v<YYYY.MM.DD>-<n>` and publishes a GitHub release whose notes are generated from
+the merged PR titles since the previous tag. `CHANGELOG.md` points at the
+Releases page, which is the full history.
+
+### How to roll back
+
+If a production release is bad:
+
+1. **Fastest — Vercel instant rollback.** Vercel → Project → **Deployments** →
+   find the previous good production deployment → **⋯ → Promote to Production**
+   (a.k.a. Instant Rollback). Production serves the old build again in seconds;
+   no rebuild. The previous deployment is marked a rollback candidate in Vercel.
+2. **Then fix the code** so `main` is healthy again: open a PR that reverts the
+   bad change (`git revert <merge-commit>`), let CI pass, and merge. The next
+   production build from `main` is then the corrected one.
+3. **Confirm it worked:** the production smoke check on the new deployment should
+   be green, and the site should show the expected content.
+
+**Who can roll back:** anyone with at least Member access on the Vercel team.
+Never roll back by editing files on the server or by changing Vercel settings to
+work around a bad build.
+
+### Environments and their variables
+
+Vercel has three environments; variable **names** live in `.env.example` (never
+values), and the same names must appear there and in Vercel:
+
+- **Development** (local `pnpm dev`): Keystatic runs in local mode and needs no
+  secrets. The draft-preview and lead-destination vars are optional.
+- **Preview** (PR deployments) and **Production**: set in Vercel → Project
+  Settings → Environment Variables, scoped per environment. The names in use:
+  `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`,
+  `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`,
+  `KEYSTATIC_PREVIEW_SECRET`, `RESEND_API_KEY`, `LEAD_EMAIL_FROM`,
+  `LEAD_EMAIL_TO`, `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET`. The CI-only
+  automation secret `VERCEL_AUTOMATION_BYPASS_SECRET` lives in **GitHub Actions
+  secrets**, not in Vercel.
+
 ## How publishing works
 
 The content admin is **Keystatic in GitHub mode** (docs/admin/DECISIONS.md).
