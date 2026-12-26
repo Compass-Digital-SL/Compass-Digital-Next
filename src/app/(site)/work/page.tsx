@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { PageSchema } from "@/components/JsonLd";
-import { Suspense } from "react";
+import { cacheLife } from "next/cache";
 import { draftMode } from "next/headers";
 import {
   Container,
@@ -34,8 +34,12 @@ import s from "./page.module.css";
  * decision to avoid changing the work schema (flagged in NOW.md for the owner).
  *
  * The hero and the work blocks share one section (single vertical rhythm, with
- * internal gaps) so there is no dead space above an empty grid. A static shell
- * wraps a Suspense list that reads Draft Mode at request time.
+ * internal gaps) so there is no dead space above an empty grid.
+ *
+ * Published items come from a `"use cache"` lookup, so every card is in the
+ * static HTML and needs no JavaScript (157.3a). Don't wrap the list in
+ * <Suspense>: search engines would get the fallback. Draft Mode requests skip
+ * the static page and read drafts fresh.
  */
 
 /** Trade groups, in display order — the `industry` values written in 154.7. */
@@ -90,9 +94,18 @@ function byFeaturedThenTitle(a: { slug: string; title: string }, b: { slug: stri
   return a.title.localeCompare(b.title, "en", { sensitivity: "base" });
 }
 
+/** Published items only. They change only with a deploy, so cache them long. */
+async function getPublishedWork() {
+  "use cache";
+  cacheLife("max");
+  return getWork({ includeDrafts: false });
+}
+
 async function WorkBlocks() {
   const { isEnabled } = await draftMode();
-  const work = await getWork({ includeDrafts: isEnabled });
+  const work = isEnabled
+    ? await getWork({ includeDrafts: true })
+    : await getPublishedWork();
   const clientWork = work.filter((w) => w.isClientWork);
   const demos = work.filter((w) => !w.isClientWork);
 
@@ -205,11 +218,7 @@ export default function WorkShowcase() {
               we&rsquo;ve built to show what we can do.
             </Text>
           </div>
-          <Suspense
-            fallback={<div className={s.fallback} aria-hidden="true" />}
-          >
-            <WorkBlocks />
-          </Suspense>
+          <WorkBlocks />
         </Container>
       </Section>
 

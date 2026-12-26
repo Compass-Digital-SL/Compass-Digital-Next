@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { cacheLife } from "next/cache";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -30,7 +30,8 @@ import s from "@/components/content/content.module.css";
  *   draft slug calls notFound() during the pre-render → a cached, real 404.
  * - Draft Mode flips the lookup to include drafts; that request is dynamic and
  *   bypasses the cached 404.
- * - The Markdoc body is uncached I/O, so it streams inside <Suspense>.
+ * - The Markdoc body is `"use cache"` too, so the full article is in the static
+ *   HTML without JavaScript (157.3a); Draft Mode re-reads it on every request.
  */
 
 type Params = { params: Promise<{ slug: string }> };
@@ -61,8 +62,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
-/** Streamed Markdoc body (uncached file read, so it lives under Suspense). */
+/** Markdoc body, cached so the article text is in the static HTML. */
 async function InsightBody({ slug }: { slug: string }) {
+  "use cache";
+  cacheLife("max");
   const content = await getInsightContent(slug);
   return <MarkdocBody content={content} />;
 }
@@ -112,9 +115,7 @@ export default async function InsightPage({ params }: Params) {
           </p>
           <div className={s.prose}>
             <Text muted>{insight.summary}</Text>
-            <Suspense fallback={null}>
-              <InsightBody slug={slug} />
-            </Suspense>
+            <InsightBody slug={slug} />
           </div>
         </Container>
       </Section>

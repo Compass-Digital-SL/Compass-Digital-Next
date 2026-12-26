@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { cacheLife } from "next/cache";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -21,7 +21,7 @@ import s from "@/components/content/content.module.css";
  *
  * Cache Components model: see the insight route — concrete paths, a `"use
  * cache"` published-only lookup for the live 404, Draft Mode for preview, and a
- * streamed Markdoc body under <Suspense>.
+ * cached Markdoc body so the text is in the static HTML (157.3a).
  */
 
 type Params = { params: Promise<{ slug: string }> };
@@ -60,6 +60,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 async function WorkBody({ slug }: { slug: string }) {
+  "use cache";
+  cacheLife("max");
   const content = await getWorkContent(slug);
   return <MarkdocBody content={content} />;
 }
@@ -118,9 +120,7 @@ export default async function WorkPage({ params }: Params) {
                 <strong>Result:</strong> {item.result}
               </Text>
             )}
-            <Suspense fallback={null}>
-              <WorkBody slug={slug} />
-            </Suspense>
+            <WorkBody slug={slug} />
             {item.url && (
               <Text>
                 <Link href={item.url} target="_blank" rel="noopener noreferrer">
