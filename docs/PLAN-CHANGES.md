@@ -6,6 +6,11 @@ Decisions that change the Jira build plan (COMDIGIT-119). Jira was updated to ma
 
 ## 2026-12-15 — Defer Vercel hosting (153.4) and continuous deployment (153.5)
 
+> **Superseded (2026-12-26).** Vercel is now connected: **153.4 is done** (merged — see below), and **153.5 (continuous deployment) is in progress** on branch `chore/cd`. The "Deferred" statuses in this section are kept for history only. Current state is in `docs/deploy.md` and `docs/NOW.md`.
+>
+> - **153.4 done:** project `compass-digital-next` exists on the `infocompassdigital-1623` Vercel team, linked to the GitHub repo. Every PR gets a preview deploy; pushes to `main` deploy to production. Node 22, framework Next.js. Deployment protection (SSO) is on. Documented in `docs/deploy.md`.
+> - **153.5 in progress:** smoke tests on every preview/production deploy, release tagging, and rollback docs added; needs the owner to add the `VERCEL_AUTOMATION_BYPASS_SECRET` GitHub Actions secret (steps in `docs/deploy.md`).
+
 **Decision (owner):** Keep building the site **locally** for now and connect Vercel **later, closer to launch**. Deployment was skipped at the point it came up in the order (right after 153.3).
 
 **Why:** The Next.js app already runs locally (scaffolded in 153.1), so every page, style, test and most form logic can be built without a live deploy. The only manual blocker was authorising the Vercel GitHub app on the `Compass-Digital-SL` org; the owner chose to postpone that rather than pause local momentum.
