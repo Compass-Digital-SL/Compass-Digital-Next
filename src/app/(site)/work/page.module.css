@@ -91,12 +91,6 @@
   text-decoration: underline;
 }
 
-/* Reserve space while the list streams in, so the grid arriving causes no shift. */
-.fallback {
-  margin-top: var(--s9);
-  min-height: 40vh;
-}
-
 /* --- Work grid --- */
 .grid {
   display: grid;

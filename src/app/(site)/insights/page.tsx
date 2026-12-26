@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { PageSchema } from "@/components/JsonLd";
-import { Suspense } from "react";
+import { cacheLife } from "next/cache";
 import { draftMode } from "next/headers";
 import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { DraftBanner } from "@/components/content/DraftBanner";
@@ -15,9 +15,10 @@ import s from "@/components/content/content.module.css";
  * drafts are included too; every normal visitor sees only published entries, so
  * drafts never appear on the live site. The designed layout is COMDIGIT-154.4.
  *
- * Cache Components model (nextConfig.cacheComponents): the heading is the static
- * shell; the list reads Draft Mode, so it lives in a Suspense-wrapped async
- * child that renders at request time.
+ * Cache Components model (nextConfig.cacheComponents): published entries come
+ * from a `"use cache"` lookup, so the whole list is in the static HTML and needs
+ * no JavaScript (157.3a). Don't wrap it in <Suspense>: search engines would get
+ * the fallback. Draft Mode requests skip the static page and read drafts fresh.
  */
 export const metadata: Metadata = pageMetadata({
   title: "Insights — Practical Digital Advice | Compass Digital",
@@ -27,9 +28,18 @@ export const metadata: Metadata = pageMetadata({
   brandInTitle: true,
 });
 
+/** Published entries only. They change only with a deploy, so cache them long. */
+async function getPublishedInsights() {
+  "use cache";
+  cacheLife("max");
+  return getInsights({ includeDrafts: false });
+}
+
 async function InsightsList() {
   const { isEnabled } = await draftMode();
-  const insights = await getInsights({ includeDrafts: isEnabled });
+  const insights = isEnabled
+    ? await getInsights({ includeDrafts: true })
+    : await getPublishedInsights();
 
   if (insights.length === 0) {
     return (
@@ -72,9 +82,7 @@ export default function InsightsHub() {
           <Text variant="lead" muted>
             Plain advice on getting your business online.
           </Text>
-          <Suspense fallback={<Text className={s.empty}>Loading…</Text>}>
-            <InsightsList />
-          </Suspense>
+          <InsightsList />
         </Container>
       </Section>
     </>
