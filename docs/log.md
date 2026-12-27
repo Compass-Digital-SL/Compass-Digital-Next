@@ -64,3 +64,4 @@
 - 2026-12-25 — 157.2 Sitemap, robots.txt and JSON-LD; review fix: sitemap leaves out the 59 demo work entries that have no /work/<slug> page. PR #70.
 - 2026-12-25 — 157.3 Redirects: one-hop 301s from old WordPress URLs, trailing-slash policy, 410 for dead WordPress URLs (login URLs: Harsha), real 404 for unknown content slugs. PR #71.
 - 2026-12-26 — 157.3a Insights and Our work lists (and article/case-study text) in the static HTML without JavaScript; drafts still preview-only. PR #72.
+- 2026-12-26 — 156.1: confirmed speed budget (as-is) and ran mobile Lighthouse on all 21 routes; docs/perf/budget.md + docs/perf/report.md (measurement only, no code changes). A11y/BP/SEO=1.00, CLS=0, LCP<=1.2s, script 156KB everywhere; Perf/TBT likely host-inflated. PR #74. 157.4 deferred (Vercel preview); continuing local work.
