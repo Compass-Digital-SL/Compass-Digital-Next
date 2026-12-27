@@ -1,13 +1,15 @@
 # SEO check before launch (task 157.4)
 
 **Status: in progress.** Checked 2026-12-27 on a local production build of `main` (`419d6ed`),
-against the saved baseline in `docs/seo/baseline/` and `docs/seo/url-map.csv`.
+against the saved baseline in `docs/seo/baseline/`, `docs/seo/url-map.csv` and the live site.
 Not run yet: `/seo audit`, `/seo technical`, `/seo geo`, `/seo agentic` and `/seo drift baseline`
 on the Vercel preview.
 
 ## What is good
 
 - 21 of the 28 indexable old pages marked "keep" load at the same address. The other 7 are item 1 below.
+- The live sitemap still lists 33 pages, and all of them are in our URL map. Live page titles have
+  not changed since the baseline.
 - All 6 mapped redirects answer 301 in one hop. `/search/` and `/comments/feed/` answer 410.
 - Every page that loads has one title, one main heading, one description (98 to 149 characters)
   and a canonical address on compassdigital.space.
@@ -38,12 +40,25 @@ still send people there.
 `/privacy/`, `/terms/` and `/cookie-policy/` are linked from all 21 pages and answer 404.
 **Done when:** a crawl of the site finds no broken internal link. Item 1 solves this.
 
-### 3. Decide whether the shorter pages are enough to keep rankings
-The baseline recorded 1,100 to 2,000 words on the old service and industry pages. The new ones
-have about 180 to 275 words, including menu and footer. A big cut in text is a ranking risk
-when a site moves.
+### 3. Decide whether the shorter pages are enough to keep rankings (decide before launch)
+Words in the main part of each page (no menu or footer), old live site against the new build,
+measured 2026-12-27:
+
+| Page | Old | New |
+|---|---|---|
+| Home | 1,718 | 364 |
+| Service pages (6) | 922 to 1,053 | 191 to 249 |
+| Industry pages (5) | 898 to 1,008 | 163 to 192 |
+| About | 631 | 149 |
+| Our process | 661 | 221 |
+| FAQ | 724 | 306 |
+
+The new pages follow the approved copy; the short length is a choice, not a build error. But the
+main text is about 75 to 80% shorter on service and industry pages, and that is a ranking risk
+when a site moves. On the pages sampled (POS, retail shops), the old ones also had questions and
+answers, which the new copy does not.
 **Done when:** Harsha has decided, page by page, to keep the short copy or add approved detail
-(questions and answers, what is included, how it works).
+(questions and answers, what is included, how it works). Service pages matter most.
 
 ### 4. Decide on a file for AI assistants (`/llms.txt`)
 It answers 404, as on the old site. It is optional and Google ignores it.
