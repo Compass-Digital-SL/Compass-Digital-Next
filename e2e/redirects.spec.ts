@@ -97,3 +97,8 @@ test("links on the main pages never point at a redirect", async ({ page }) => {
     }
   }
 });
+
+test("the 404 page has one title that names the brand once", async ({ page }) => {
+  await page.goto("/no-such-page/");
+  await expect(page).toHaveTitle("Page not found | Compass Digital");
+});

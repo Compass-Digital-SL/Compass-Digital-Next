@@ -4,7 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Page not found — Compass Digital",
+  title: "Page not found",
   robots: { index: false, follow: true },
 };
 

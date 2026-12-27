@@ -1,9 +1,15 @@
 # SEO check before launch (task 157.4)
 
-**Status: in progress.** Checked 2026-12-27 on a local production build of `main` (`419d6ed`),
-against the saved baseline in `docs/seo/baseline/`, `docs/seo/url-map.csv` and the live site.
-Not run yet: `/seo audit`, `/seo technical`, `/seo geo`, `/seo agentic` and `/seo drift baseline`
-on the Vercel preview.
+Checked 2026-12-27 on a production build of this branch, run locally, against the saved baseline in
+`docs/seo/baseline/`, `docs/seo/url-map.csv` and the live site. Harsha agreed to the local build
+because the Vercel preview asks for a login. Tool: claude-seo 3.0.1 (audit, technical, geo, agentic).
+Full findings: `docs/reports/2026-12-27-seo-prelaunch.md`.
+
+**Result:** the only launch blockers are the missing pages (items 1 and 2). The audits found nothing
+new that is critical or high.
+
+**Not checked:** HTTPS, certificates, redirects and real speed on Vercel; Google data (Search Console);
+backlinks. Check HTTPS and speed again once the preview or live site can be opened.
 
 ## What is good
 
@@ -15,10 +21,17 @@ on the Vercel preview.
   and a canonical address on compassdigital.space.
 - The sitemap lists 21 pages, all load, and none is missing a link from the site.
 - `robots.txt` and the sitemap no longer contradict each other (baseline issue 2).
-- `/favicon.ico` now loads (baseline issue 9). The security policy is enforced, not report-only
-  (baseline issue 10).
+- `/favicon.ico` now loads. The security policy is enforced, not report-only.
+
+- Lighthouse (mobile, local, so speed is only a guide): performance 99 to 100; accessibility, best
+  practices and SEO 100 on the home, SEO service, contact and Our work pages.
+- Of the 10 baseline issues: 1, 2, 4 and 8 are fixed. 3 is fixed on the pages that exist. 6 and 7 are
+  fixed in code, but no article or case study is live to confirm it. 5, 9 and 10 are partly done
+  (items 5, 6 and 9).
 
 ## Fixed in this task
+
+- "Page not found" page: the browser title named the brand twice. It now names it once.
 
 - Insights page: the main heading was only "Insights". It now uses the approved copy,
   "Plain advice on getting your business online.", which is also the old site's heading.
@@ -63,3 +76,31 @@ answers, which the new copy does not.
 ### 4. Decide on a file for AI assistants (`/llms.txt`)
 It answers 404, as on the old site. It is optional and Google ignores it.
 **Done when:** Harsha has said yes or no.
+
+### 5. Sitemap: stop saying every page changed on every deploy
+Every fixed page shows the build time as its "last changed" date (`src/app/sitemap.ts`). Google ignores
+dates it can't trust. Step 157.2 asked for a date on every page, so this needs a yes from Harsha.
+**Suggested:** leave the date off the fixed pages; keep it on articles and case studies, where it is real.
+**Done when:** the sitemap only shows real dates.
+
+### 6. Business details for Google are thinner than on the live site
+The new site describes us as an Organization only (`src/lib/seo/jsonld.ts`). The live site also uses
+ProfessionalService, and `facts.md` has opening hours that we don't publish.
+**Done when:** Harsha has decided whether to add the business type and hours.
+
+### 7. Our work page promises client work it doesn't show
+The approved description says "including our work for CeylonPrivé Travels", but that case study is still
+a draft, so only demo sites show. The heading "Real businesses, real results." has the same problem.
+**Done when:** the case study is published, or Harsha has approved new wording.
+
+### 8. Insights page is empty but open to Google
+It says "No articles yet" and is in the sitemap and menu.
+**Done when:** at least one article is published before launch, or the page is hidden from Google until then.
+
+### 9. Smaller improvements
+- Our work: phones download full-size screenshots, about 333 KiB more than needed (`WorkCard.tsx`).
+- Share images: `/og?title=…` draws any text on our branded card, so someone could make a misleading
+  image on our domain (`src/app/og/route.tsx`). Limit it to our own titles.
+- Security policy: nothing collects reports when it blocks something (`next.config.ts`).
+- Industry pages have only 2 to 3 links from other pages. Service pages have about 20.
+- No stated rule for AI crawlers in `robots.txt`; everything is allowed today. Harsha to decide.

@@ -31,6 +31,17 @@ nothing regressed after launch.
 - **Important:** the baseline DB lives in this user's home folder, so run the compare on the
   **same machine**. Back it up by copying `baselines.db` into the repo or Drive before launch.
 
+### New-site snapshot for launch day (task 157.4)
+
+`docs/seo/baseline/prelaunch-drift.db` holds the **new** site's 21 pages, taken 2026-12-27 from a local
+production build. The addresses were changed from `localhost` to `https://compassdigital.space` so the
+launch-day compare finds them. The snapshot above holds the **old** site; keep both.
+
+1. On the launch machine, back up `~/.cache/claude-seo/drift/baselines.db` if it exists.
+2. Copy `prelaunch-drift.db` over it, keeping the name `baselines.db`.
+3. After launch, run `/seo drift compare https://compassdigital.space/` and the same for each page.
+   Changes made after 2026-12-27 show up as differences, so retake the snapshot if pages change a lot.
+
 ## URL inventory & map (task 44.2)
 
 - **Raw inventory:** `docs/seo/raw-urls.csv` — 53 unique URLs collected read-only on
