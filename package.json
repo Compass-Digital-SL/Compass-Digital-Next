@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:admin": "playwright test --config=playwright.admin.config.ts",
+    "test:e2e:smoke": "playwright test --config=playwright.smoke.config.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
