@@ -41,6 +41,9 @@
   display: flex;
   align-items: baseline;
   gap: var(--s4);
+  /* A top rule gives the steps an even rhythm instead of a loose run (155.1). */
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s4);
 }
 
 .stepNum {
@@ -51,8 +54,10 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 999px;
-  border: 1px solid var(--tile-2);
-  font-weight: 600;
+  /* --tile-2 nearly vanishes on the --tile band; --rule reads clearly. */
+  border: 1px solid var(--rule);
+  /* Only 400/500 loaded; 600 would be faux-bold. */
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -61,7 +66,7 @@
 }
 
 .stepTitle {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* --- Two columns --- */
