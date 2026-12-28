@@ -100,7 +100,7 @@ export default function Services() {
           <ul className={s.grid}>
             {services.map((service) => (
               <li key={service.href}>
-                <Card>
+                <Card className={s.serviceTile}>
                   <div className={s.serviceCard}>
                     <Heading level={3} size="h4">
                       {service.name}

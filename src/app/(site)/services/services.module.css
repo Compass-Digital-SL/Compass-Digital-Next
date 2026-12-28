@@ -47,6 +47,20 @@
   margin-bottom: var(--s7);
 }
 
+/* When the head is the whole section (e.g. "How it works together"), its
+ * bottom margin would add dead space and make the band look lopsided. */
+.sectionHead:last-child {
+  margin-bottom: 0;
+}
+
+/* Cards default to --tile; the grid sits on a --tile band, so lift the cards
+ * to the page background or they vanish into the band (155.1). Two-class
+ * selector so component load order can't override it. */
+.grid .serviceTile {
+  background: var(--bg);
+  height: 100%;
+}
+
 .serviceCard {
   display: flex;
   flex-direction: column;
@@ -73,7 +87,7 @@
 /* --- Reasons ("Why it's simpler this way") --- */
 .reasons {
   display: grid;
-  gap: var(--s5);
+  gap: var(--s6);
   grid-template-columns: 1fr;
   margin: 0;
   padding: 0;
@@ -90,10 +104,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--s2);
+  /* A top rule gives the four reasons real structure under the large H2
+   * instead of reading as a loose run of text (155.1). */
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s5);
 }
 
 .reasonTitle {
-  font-weight: 600;
+  /* Only 400 and 500 of the display face are loaded; 600 would be faux-bold. */
+  font-weight: 500;
 }
 
 /* --- Close CTA --- */
@@ -109,17 +128,4 @@
   flex-wrap: wrap;
   gap: var(--s3);
   margin-top: var(--s2);
-}
-
-/* Visually hidden, still read by assistive tech (## Components a11y). */
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }

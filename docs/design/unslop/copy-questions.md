@@ -34,3 +34,26 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
    experience claim not backed by `docs/content/facts.md`. Replace with a
    neutral line (e.g. *"Pick your kind of business."*)? Or is there a fact that
    backs it?
+
+## Services index (`src/app/(site)/services/page.tsx`, copy in `docs/content/pages/services.md`)
+
+6. **Each service card names the service twice** (heading "SEO", then link
+   "SEO →"). Same pattern on the homepage. I'd like to make the whole card a
+   single clickable tile (DESIGN.md's `.more::after` stretched-link pattern) and
+   drop the repeated visible label, keeping an accessible name like "Learn about
+   SEO". OK to apply this on home + services (and the other card grids)?
+
+7. **"We reply within one working day."** is the only "why" reason with no body
+   line, so it looks unfinished beside the other three (same as the homepage).
+   Add a body line, move it, or leave it?
+
+8. **Digit vs word:** the hero says "6 services, one point of contact." while the
+   H2 says "The six services". Pick one form (prefer spelling out "six"?).
+
+## Design pattern decision (affects several pages)
+
+- **Whole-card clickable tiles:** items 6 above and the homepage card grids use a
+  heading + a separate "→" link. DESIGN.md supports a stretched link making the
+  whole tile clickable. I've deferred this everywhere pending your OK, because it
+  also removes the duplicated visible label (a copy change). Approve once and
+  I'll apply it across all card grids.
