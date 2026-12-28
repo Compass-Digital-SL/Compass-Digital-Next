@@ -8,6 +8,7 @@ import {
   DEFAULT_DESCRIPTION,
   ogImagePath,
 } from "@/lib/seo/metadata";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -52,7 +53,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${generalSans.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${generalSans.variable} h-full antialiased`}
+      // The pre-paint script sets data-theme / data-accent on <html> before
+      // hydration, so its attributes intentionally differ from the SSR output.
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Apply the stored theme + accent before first paint (no flash).
+            See src/lib/theme.ts; CSP allows inline per docs/security.md. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );

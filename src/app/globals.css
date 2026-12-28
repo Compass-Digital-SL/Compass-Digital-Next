@@ -109,6 +109,35 @@ h4 {
   outline-offset: 2px;
 }
 
+/* ===== EXPERIMENTAL motion trial — opt-in only (see MotionProbe.tsx).
+ * Gated behind :root[data-motion="on"], which is set ONLY when a visitor adds
+ * ?motion=on, so the live site is unchanged until this is confirmed. Pure CSS
+ * scroll-driven reveal (zero JS), and only where the browser supports scroll
+ * timelines; everywhere else the content is simply shown. Reduced-motion users
+ * get no movement. Each band settles once as it enters — a single quiet rise,
+ * not a stack of effects (DESIGN.md ## Motion; impeccable animate guidance). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-motion="on"] [data-reveal] {
+      animation: cdReveal linear both;
+      animation-timeline: view();
+      /* Starts just after the band edges into view and finishes early, so it
+       * never holds content hidden or feels like scroll-jacking. */
+      animation-range: entry 6% cover 20%;
+    }
+    @keyframes cdReveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
 /* No motion that ignores the OS setting (DESIGN.md ## Motion / ## Do). */
 @media (prefers-reduced-motion: reduce) {
   *,

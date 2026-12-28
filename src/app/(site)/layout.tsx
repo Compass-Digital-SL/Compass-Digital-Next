@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProbe } from "@/components/layout/MotionProbe";
 import { Analytics } from "@/components/analytics/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo/jsonld";
@@ -15,6 +16,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <JsonLd data={[organizationLd(), websiteLd()]} />
+      <MotionProbe />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
