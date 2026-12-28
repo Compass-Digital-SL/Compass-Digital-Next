@@ -114,6 +114,17 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
     has no team section. Add a team section (needs real names/photos/bios — I
     won't invent), or change the meta description?
 
+## Contact page (`src/app/(site)/contact/page.tsx`)
+
+26. Comma splices at lines 42 and 137-138; "all we need" understates the
+    required fields (business name, service, consent). Tidy wording?
+27. Confirm "Always open; we reply within one working day" is accurate.
+28. Hardcoded phone/email in the page (lines 64-91) — consider sourcing from
+    `site.contact` so there's one source of truth (not a copy change, but needs
+    confirming the values match facts.md).
+29. The "free first call" aside and the empty half of the form band at 1440 could
+    be given more structure (two-column heading|form). Held as a layout judgment.
+
 ## Service-page H2 sizing (judgment call, affects SEO + POS + maybe others)
 
 - Several service pages put two full-size (up to 72px) H2s side by side, which

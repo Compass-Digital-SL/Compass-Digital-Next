@@ -125,7 +125,7 @@ export default function Contact() {
         </Container>
       </Section>
 
-      {/* Contact form (UI only; 158.1 connects it) */}
+      {/* Contact form */}
       <Section aria-labelledby="form-title">
         <Container>
           <div className={s.formWrap}>
