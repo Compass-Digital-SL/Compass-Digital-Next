@@ -9,6 +9,23 @@
   flex-direction: column;
   gap: var(--s3);
   margin: 0;
+  /* Tiles lift 4px on hover (DESIGN.md ## Components). */
+  transition: transform 0.2s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Card-level focus cue: the whole tile is the click target, so ring the card
+ * when its overlay link is focused rather than only the title (155.1). */
+.card:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cardLink:focus-visible {
+  outline: none;
 }
 
 /* Screenshot frame — reserves a 16:10 box so the image never shifts layout. */
@@ -27,6 +44,24 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.4s var(--ease);
+}
+
+.card:hover .shot {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .shot {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+  .card:hover .shot {
+    transform: none;
+  }
 }
 
 /* Placeholder used only until a published entry carries its screenshot. */
@@ -48,6 +83,9 @@
   top: var(--s3);
   left: var(--s3);
   z-index: 1;
+  /* A non-interactive label; let clicks fall through to the stretched card
+   * link instead of the badge being a dead spot (155.1). */
+  pointer-events: none;
   padding: var(--s1) var(--s2);
   border-radius: var(--r-sm);
   background: var(--bg);

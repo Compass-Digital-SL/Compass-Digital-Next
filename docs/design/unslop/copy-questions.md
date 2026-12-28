@@ -143,6 +143,23 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
 33. **E-commerce brands:** `page="Ecommerce brands"` (goes into WhatsApp prefill +
     tracking) but the page text says "E-commerce" — align the label spelling?
 
+## Insights & Work lists
+
+34. **Insights list** currently has no closing "Talk to us" action and the lead
+    restates the H1. Add a close band / tighten the lead? (The hub is
+    deliberately plain pending the 154.4 designed layout — flagging, not
+    redesigning.)
+35. **Work page headline "Real businesses, real results." (HIGH)** — the public
+    list is demo sites + our own product; the one client case study (CeylonPrivé)
+    is still a draft and facts.md records no results. This headline may overstate.
+    `e2e/work.spec.ts:32` asserts it, so changing it needs your decision + a test
+    update. Also the work meta/intro promise a CeylonPrivé/client story link that
+    isn't live yet (publish the case study or adjust the copy).
+36. Work close: body "Book a free 30-minute call" vs button "Get a free quote"
+    (same wording question as the service pages). "We're adding our work here"
+    empty-state text also shows when there are client entries but no demos —
+    want me to gate it to the truly-empty case? (small logic change)
+
 ## Service-page H2 sizing (judgment call, affects SEO + POS + maybe others)
 
 - Several service pages put two full-size (up to 72px) H2s side by side, which
