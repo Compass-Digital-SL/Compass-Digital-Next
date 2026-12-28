@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { generalSans } from "@/fonts/general-sans";
 import {
@@ -35,6 +35,12 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     images: [{ url: ogImagePath(SITE_NAME), alt: SITE_NAME }],
   },
+};
+
+// The sticky header is always the black stage (--stage), so the browser UI
+// (address bar, status bar) matches it in both light and dark.
+export const viewport: Viewport = {
+  themeColor: "#000000",
 };
 
 /**

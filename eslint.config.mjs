@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     ".claude/**",
     "design-preview/**",
     "graphify-out/**",
+    ".impeccable/**",
     "coverage/**",
     "playwright-report/**",
     "playwright-report-admin/**",

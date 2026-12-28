@@ -137,6 +137,9 @@
  * regardless of stylesheet order. */
 .grid .onTileCard {
   background: var(--bg);
+  /* Fill the grid track so every card in a row is the same height, not sized
+   * to its own copy (the first card was shorter than the rest). */
+  height: 100%;
 }
 
 .serviceCard {

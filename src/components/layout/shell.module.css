@@ -200,6 +200,8 @@
   color: var(--stage-ink);
   padding: var(--s5) var(--gutter) var(--s8);
   overflow-y: auto;
+  /* Don't let a scroll at the panel's edge chain to the page behind it. */
+  overscroll-behavior: contain;
 }
 .panel[hidden] {
   display: none;

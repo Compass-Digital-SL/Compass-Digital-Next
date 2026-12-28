@@ -152,7 +152,7 @@ export default function PosSystems() {
               setup that fits.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="POS systems" freeCallLabel="Ask for a demo quote" onStage />
+              <ContactActions page="POS systems" freeCallLabel="Ask for a demo quote" onStage dot />
             </div>
           </div>
         </Container>

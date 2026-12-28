@@ -159,7 +159,7 @@ export default function Seo() {
               help most.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="SEO" freeCallLabel="Ask for a free SEO review" onStage />
+              <ContactActions page="SEO" freeCallLabel="Ask for a free SEO review" onStage dot />
             </div>
           </div>
         </Container>

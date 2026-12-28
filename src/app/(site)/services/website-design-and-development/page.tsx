@@ -164,7 +164,7 @@ export default function WebsiteDesignAndDevelopment() {
               if you have one, and give you a fixed quote with no obligation.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="Website design" onStage />
+              <ContactActions page="Website design" onStage dot />
             </div>
           </div>
         </Container>

@@ -35,8 +35,11 @@ next-env.d.ts
 # graphify code map
 graphify-out/
 
-# Impeccable runtime output
-.impeccable/
+# Impeccable runtime output (shots, review, caches) — kept local.
+# config.json is tracked so CI's blocking `impeccable detect` applies the same
+# deliberate-choice ignores the local run uses (155.2).
+.impeccable/*
+!.impeccable/config.json
 
 # Audit output — kept locally for reference, not committed (referred to on demand).
 # Reports/summaries already tracked in git stay tracked; new audit output is ignored.

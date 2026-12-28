@@ -254,7 +254,7 @@ export default function Home() {
               no jargon.
             </Text>
             <div className={s.closeActions}>
-              <ContactActions page="Home" whatsappLabel="Message us on WhatsApp" onStage />
+              <ContactActions page="Home" whatsappLabel="Message us on WhatsApp" onStage dot />
             </div>
           </div>
         </Container>

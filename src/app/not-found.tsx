@@ -25,17 +25,26 @@ export default function NotFound() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <Section>
           <Container narrow>
-            <Text variant="small" muted>
-              Error 404
-            </Text>
-            <Heading level={1}>We can&rsquo;t find that page</Heading>
-            <Text variant="lead" muted>
-              The page may have moved or the link may be out of date.
-              Let&rsquo;s get you back on track.
-            </Text>
-            <p style={{ marginBlockStart: "var(--s6)" }}>
-              <ButtonLink href="/">Back to home</ButtonLink>
-            </p>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: "var(--s4)",
+              }}
+            >
+              <Text variant="small" muted>
+                Error 404
+              </Text>
+              <Heading level={1}>We can&rsquo;t find that page</Heading>
+              <Text variant="lead" muted>
+                The page may have moved or the link may be out of date.
+                Let&rsquo;s get you back on track.
+              </Text>
+              <p style={{ marginBlockStart: "var(--s2)" }}>
+                <ButtonLink href="/">Back to home</ButtonLink>
+              </p>
+            </div>
           </Container>
         </Section>
       </main>

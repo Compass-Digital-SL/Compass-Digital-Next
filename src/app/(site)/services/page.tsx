@@ -172,7 +172,7 @@ export default function Services() {
               fine, we&rsquo;ll help you work it out.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="Services" onStage />
+              <ContactActions page="Services" onStage dot />
             </div>
           </div>
         </Container>

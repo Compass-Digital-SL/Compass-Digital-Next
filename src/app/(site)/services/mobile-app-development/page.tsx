@@ -146,7 +146,7 @@ export default function MobileAppDevelopment() {
               honestly what it would take and what it would cost.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="Mobile apps" onStage />
+              <ContactActions page="Mobile apps" onStage dot />
             </div>
           </div>
         </Container>
