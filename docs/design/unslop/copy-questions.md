@@ -67,6 +67,20 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
   visible UI). Build them? This is a new component, so flagging rather than
   inventing one mid-unslop.
 
+## POS systems service page (`.../services/pos-systems/page.tsx`)
+
+12. **H1 runs 6 lines at 390px** (3 at 1440). Shorten? Needs your wording.
+13. **"examples in Sri Lankan rupees"** is promised but the page shows none.
+    Add real example figures (from facts.md / you), or soften the promise?
+14. **No real POS visual** — needs an approved screenshot if we want one.
+
+## Service-page H2 sizing (judgment call, affects SEO + POS + maybe others)
+
+- Several service pages put two full-size (up to 72px) H2s side by side, which
+  dwarfs the copy and wraps lopsidedly at 1440. The auditor suggests `size="h3"`
+  (keeping heading level 2) on those side-by-side H2s. I've held this to keep it
+  consistent across all service pages — approve once and I'll apply it uniformly.
+
 ## Design pattern decision (affects several pages)
 
 - **Whole-card clickable tiles:** items 6 above and the homepage card grids use a

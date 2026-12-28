@@ -26,7 +26,7 @@ const benefits: readonly Benefit[] = [
   },
   {
     title: "Live stock.",
-    body: "Know what you have and what's running low, in real time.",
+    body: "Know what you have and what’s running low, in real time.",
   },
   {
     title: "Clear reports.",
@@ -34,7 +34,7 @@ const benefits: readonly Benefit[] = [
   },
   {
     title: "Works offline.",
-    body: "Keeps billing through an internet cut or power dip, then catches up when you're back.",
+    body: "Keeps billing through an internet cut or power dip, then catches up when you’re back.",
   },
 ] as const;
 
