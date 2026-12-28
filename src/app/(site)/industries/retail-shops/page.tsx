@@ -49,7 +49,7 @@ const needs: readonly Need[] = [
         Sell online too, if you want.
       </Link>
     ),
-    body: "Add an online store when you're ready.",
+    body: "Add an online store when you’re ready.",
   },
 ] as const;
 
