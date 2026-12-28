@@ -124,7 +124,7 @@ function ColourCards({ items, onStage }: { items: Swatch[]; onStage?: boolean })
 
 export default function StyleguidePage() {
   return (
-    <main className="sg">
+    <div className="sg">
       <h1 className="sg__title">Compass Digital — style guide</h1>
       <p className="sg__intro">
         Every design token from <code>src/styles/tokens.css</code> and each
@@ -362,6 +362,6 @@ export default function StyleguidePage() {
           <Checkbox id="sg-consent" label="You may contact me about my enquiry." />
         </form>
       </section>
-    </main>
+    </div>
   );
 }

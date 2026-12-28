@@ -61,6 +61,31 @@
   padding-left: var(--s4);
 }
 
+/* Tailwind preflight strips list markers; restore them for authored body copy. */
+.prose :where(ul) {
+  list-style: disc;
+}
+
+.prose :where(ol) {
+  list-style: decimal;
+}
+
+/* Bold in authored copy would resolve to 700 (not loaded) and render faux-bold;
+ * the display face only ships 400/500 (155.1). */
+.prose :where(strong, b) {
+  font-weight: 500;
+}
+
+/* Keep running text at a readable measure even though the container is wider. */
+.prose :where(p, li) {
+  max-width: 65ch;
+}
+
+/* Separate the date/meta line from the article body. */
+.meta + .prose {
+  margin-top: var(--s5);
+}
+
 .prose :where(a) {
   color: inherit; /* --ink: keeps AA contrast; red is reserved for accents */
   text-decoration: underline;

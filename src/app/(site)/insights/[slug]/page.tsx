@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Container, Section, Heading, Text } from "@/components/ui";
 import { DraftBanner } from "@/components/content/DraftBanner";
+import { formatDate } from "@/components/content/formatDate";
 import { MarkdocBody } from "@/components/content/MarkdocBody";
 import {
   getInsightBySlug,
@@ -111,7 +112,9 @@ export default async function InsightPage({ params }: Params) {
             {insight.title}
           </Heading>
           <p className={s.meta}>
-            <time dateTime={insight.publishedAt}>{insight.publishedAt}</time>
+            <time dateTime={insight.publishedAt}>
+              {formatDate(insight.publishedAt)}
+            </time>
           </p>
           <div className={s.prose}>
             <Text muted>{insight.summary}</Text>

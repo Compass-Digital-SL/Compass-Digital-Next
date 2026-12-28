@@ -167,6 +167,16 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
   (keeping heading level 2) on those side-by-side H2s. I've held this to keep it
   consistent across all service pages — approve once and I'll apply it uniformly.
 
+## Insight & case-study article bodies (`content/insights/*.mdoc`, `content/work/ceylonprive-travels.mdoc`)
+
+37. **"TODO (owner)" placeholder blockquote (BLOCKS PUBLISH).** All three insight
+    `.mdoc` articles and the CeylonPrive Travels case study open with a
+    `> TODO (owner): …` blockquote. They are all `draft: true`, so they only
+    appear in preview, not on the live site — but the real opening copy must be
+    written (by you) and the TODO removed before any of them is published. Not a
+    visual bug, so left for you. → Please supply the opening copy, or confirm
+    these stay draft-only for launch.
+
 ## Design pattern decision (affects several pages)
 
 - **Whole-card clickable tiles:** items 6 above and the homepage card grids use a

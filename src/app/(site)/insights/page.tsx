@@ -7,19 +7,8 @@ import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { DraftBanner } from "@/components/content/DraftBanner";
 import { getInsights } from "@/lib/content";
 import s from "@/components/content/content.module.css";
+import { formatDate } from "@/components/content/formatDate";
 import h from "./page.module.css";
-
-/** Deterministic "17 December 2026" from an ISO date (UTC, so no tz/hydration drift). */
-function formatDate(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
 
 /**
  * Insights hub (COMDIGIT-161.4, minimal publish-flow page).
