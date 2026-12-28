@@ -108,6 +108,12 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
     Consider dropping `role="alert"` on field-level errors (aria-describedby
     already covers them). Want me to change this? (behavioural, so flagging.)
 
+## About page (`src/app/(site)/about/page.tsx`)
+
+25. **Meta description says "Meet the team behind Compass Digital"** but the page
+    has no team section. Add a team section (needs real names/photos/bios — I
+    won't invent), or change the meta description?
+
 ## Service-page H2 sizing (judgment call, affects SEO + POS + maybe others)
 
 - Several service pages put two full-size (up to 72px) H2s side by side, which
