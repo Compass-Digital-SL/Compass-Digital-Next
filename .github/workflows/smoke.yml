@@ -1,0 +1,48 @@
+name: Smoke test deployments
+
+# Runs the short smoke suite against a Vercel deployment once it is ready, for
+# both preview (PR) and production (push to main) deployments. Vercel reports a
+# deployment_status to GitHub; this job hits the url it carries. (COMDIGIT-153.5)
+#
+# Needs one GitHub Actions secret, added by the owner:
+#   VERCEL_AUTOMATION_BYPASS_SECRET  (Vercel > Project > Settings > Deployment
+#   Protection > Protection Bypass for Automation). Without it, protected
+#   preview/prod urls answer 401 and this job fails on purpose. See docs/deploy.md.
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke test the deployed url
+    # Only when a deployment finished successfully and carries a url to hit.
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment_status.environment_url != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Smoke test
+        env:
+          SMOKE_BASE_URL: ${{ github.event.deployment_status.environment_url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: pnpm test:e2e:smoke
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: smoke-report-${{ github.event.deployment_status.id }}
+          path: playwright-report/
+          retention-days: 7

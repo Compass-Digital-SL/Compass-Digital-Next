@@ -35,7 +35,7 @@ test("the insights hub shows the empty state and is accessible", async ({
   await page.goto("/insights");
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toHaveCount(1);
-  await expect(h1).toHaveText("Insights");
+  await expect(h1).toHaveText("Plain advice on getting your business online.");
   await expect(page.getByText("No articles yet")).toBeVisible();
   await expectNoAxeViolations(page);
 });

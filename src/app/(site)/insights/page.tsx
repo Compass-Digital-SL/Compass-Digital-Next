@@ -77,10 +77,11 @@ export default function InsightsHub() {
       <Section aria-labelledby="insights-title">
         <Container>
           <Heading level={1} id="insights-title">
-            Insights
+            Plain advice on getting your business online.
           </Heading>
           <Text variant="lead" muted>
-            Plain advice on getting your business online.
+            Straight, useful advice on getting your business online, with no
+            jargon and nothing to buy. Written for owners, not developers.
           </Text>
           <InsightsList />
         </Container>
