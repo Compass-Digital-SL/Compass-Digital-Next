@@ -130,6 +130,19 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
 30. H1 "The questions owners actually ask." — "actually" is mild filler (approved
     copy). Drop it? Meta description (line 29) has a comma splice.
 
+## Industry detail pages (claims to confirm against facts.md)
+
+31. **Restaurants/cafés:** "Keep serving through an internet **or power** cut" —
+    facts.md backs offline/internet only, not power-cut (depends on hardware).
+    Confirm or drop "or power". Also "with no lost dockets" is an absolute promise.
+32. **Travel & tourism / E-commerce brands:** several "ranks on Google" / "show up
+    when people search" lines read as ranking guarantees; and "ready for the
+    payment methods international guests use" is absolute. Soften to effort-based
+    wording? Also travel meta says "See our work" with no work link (CeylonPrivé
+    case study is deferred — publish or change meta).
+33. **E-commerce brands:** `page="Ecommerce brands"` (goes into WhatsApp prefill +
+    tracking) but the page text says "E-commerce" — align the label spelling?
+
 ## Service-page H2 sizing (judgment call, affects SEO + POS + maybe others)
 
 - Several service pages put two full-size (up to 72px) H2s side by side, which
