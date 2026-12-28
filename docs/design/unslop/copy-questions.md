@@ -184,3 +184,121 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
   whole tile clickable. I've deferred this everywhere pending your OK, because it
   also removes the duplicated visible label (a copy change). Approve once and
   I'll apply it across all card grids.
+
+---
+
+# 155.3 — claim-truth decisions (copy, not visual)
+
+The copy-truth pass checked every claim against `docs/content/facts.md`. Nothing
+below was changed in the code — per the rules I don't rewrite approved copy or
+invent facts. For each, either confirm it's fine as written, or tell me how to
+soften/remove it and I'll apply it in one follow-up pass. Grouped by theme; the
+sign-off sheet is `docs/content/review.md`.
+
+Most of these are **"local knowledge" / "results" phrasings** that read as claims
+but aren't backed in facts.md. They're defensible marketing language — the ask is
+just whether you're comfortable stating them, or want them softened.
+
+### Highest priority (reads as a claim of real client outcomes)
+
+- **38. "Real businesses, real results." (work page H1).** The public list is demo
+  sites + our product, the one real client study (CeylonPrivé) is a draft, and
+  facts.md confirms **no outcome/result numbers**. This reads as a promise of
+  measured client results we can't show. (Same as item 35.) → Replace with a plain
+  H1 (e.g. "Our work"), or supply real results to back it?
+- **39. CeylonPrivé "full story" link (work page + work.md).** Copy points to "the
+  full story" / "our work for CeylonPrivé", but `ceylonprive-travels.mdoc` is
+  `draft: true` — nothing is live to link to. → Publish the case study (needs its
+  opening copy + hero, item 37), or drop the link until it's ready?
+- **40. CeylonPrivé case-study body (draft).** Says "bespoke tours", "secure
+  international bookings", "complex itineraries… smoothly". facts.md confirms only
+  "a custom web platform" + the tech stack. → Confirm these are accurate, or trim
+  to what's confirmed, before publishing.
+
+### "Local knowledge / experience" claims (confirm you're comfortable stating)
+
+- **41.** home ("trades we know well"), industries ("industries we know").
+- **42.** travel-and-tourism: "real experience in tourism here in Sri Lanka".
+- **43.** website design: "know the local market well".
+- **44.** SEO: "strong local knowledge of… search".
+- **45.** e-commerce websites: "local payment knowledge".
+  → These imply track record/expertise. OK as-is, or soften (e.g. "built for the
+  local market")?
+
+### "Results / outcome" promises (confirm or soften)
+
+- **46.** travel-and-tourism / industries: "win (more) direct bookings", "before an
+  agency takes the cut", "keep more of every sale".
+- **47.** SEO: "better Google rankings, faster pages and more enquiries".
+- **48.** e-commerce brands / industries / website design: "more orders", "ranks on
+  Google", "built to rank".
+  → These promise outcomes. Keep as aspirational benefit copy, or soften to
+  capability ("set up to compete on Google")?
+
+### Capability promises not in facts.md (confirm they're true)
+
+- **49. POS survives a power cut/dip** (pos-systems, faq, retail-shops,
+  restaurants-and-cafes). facts.md says only "works offline" (internet). → Does the
+  POS keep working through a **power** cut too? If not, change to "internet cut".
+- **50.** restaurants: kitchen tickets / "no lost dockets". Confirm the POS does this.
+- **51. "Free SEO review"** (SEO page) and **"demo" / "demo quote"** (POS page).
+  facts.md confirms only the **free 30-minute call**. → Are a free SEO review and a
+  POS demo really on offer, or should these say "free call"?
+- **52.** e-commerce/services: store↔POS "stock and sales stay in step" / "one way of
+  working". Confirm we deliver this integration.
+- **53.** travel: "payment methods international guests use". Confirm.
+- **54.** mobile apps / custom software: "Tested properly". Confirm (fine as a
+  general promise).
+- **55.** faq: "we set up hosting, email and domains". Confirm this is a service.
+- **56.** pos-systems: "examples in Sri Lankan rupees" — none are actually shown.
+  → Remove the line, or add LKR examples?
+
+### Accuracy / privacy / team
+
+- **57. "Meet the team" (about page meta + copy).** There is **no team section**
+  (team held per facts.md). → Change the About meta/intro so it doesn't promise a
+  team, or add the team section (needs your OK to publish names/photos).
+- **58. ContactForm: "We only use your details to reply to you."** Enquiries are
+  also stored in a Google Sheet (158.x), so this privacy statement may be
+  incomplete — and privacy wording is yours, not mine. → Confirm the wording or
+  give me the line you want.
+- **59. e-commerce websites: payment methods "half your customers don't have".**
+  An invented proportion (no source). → Drop the fraction or give a backed figure.
+
+### Draft / unpublished content (must not ship as-is)
+
+- **60. Three insight articles** (`choosing-a-pos-system-sri-lanka`,
+  `get-found-on-google-sri-lanka`, `website-cost-sri-lanka`) are all `draft: true`
+  with a `TODO (owner)` blockquote and empty headings. Preview-only now; need real
+  copy from you before publishing. (Covers item 37's insights.)
+- **61. Testimonial** `buddhima-pallawala.yaml` is `draft: true` and
+  `permissionConfirmed: false`, though its text is taken from the live case study.
+  facts.md says **no testimonials are confirmed available**. → It stays unpublished
+  until you confirm the content **and** permission. Do not publish without both.
+
+### Minor (not blocking)
+
+- "fair pricing" (about) — fine, but note no prices are shown.
+- JSON-LD `availableLanguage: "English"` is not in facts.md (SEO metadata, 157.2).
+- Pick one of "one working day" (pages) vs "one business day" (facts.md) and use it
+  everywhere.
+
+## 155.3 — clarify suggestions (optional copy polish, your call)
+
+Plain-language tidy-ups from the clarify pass. All optional; say which to apply.
+
+- **home:** cut the "see Work" note; give "We reply within one working day" its own
+  line; use "one team" less often.
+- **services:** use "six" consistently (H2 says "six", body says "6 services").
+- **website design / e-commerce websites:** shorten the comma-chain H1; make the
+  "(Full SEO…)" aside a normal sentence.
+- **SEO:** plainer wording than "search intent"; one next step (review vs call).
+- **pos:** shorten the H1; one label for the call.
+- **get-a-quote:** "free / no obligation / one working day" and "Tell us what you
+  need" repeat; trim.
+- **contact:** fix the comma splices.
+- **about / mobile / custom software / industry pages:** body says "Book a free
+  30-minute call" but the button says "Get a free quote" — say the form is how you
+  book the call.
+- **work:** plain H1 (ties to item 38).
+- **faq:** drop "actually" from the H1 (also noted as item 30).
