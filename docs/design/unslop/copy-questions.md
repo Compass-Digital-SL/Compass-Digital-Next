@@ -74,6 +74,23 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
     Add real example figures (from facts.md / you), or soften the promise?
 14. **No real POS visual** — needs an approved screenshot if we want one.
 
+## Mobile app development service page (`.../services/mobile-app-development/page.tsx`)
+
+15. **Meta/schema says "See our work" but the page has no link to `/work/`** (nor
+    to custom-software), though the copy deck's internal-links list names both.
+    Add those internal links?
+16. Body says "Book a free 30-minute call" but the button says "Get a free
+    quote" — matches the deck; wording question only.
+17. No real app visual (needs an approved screenshot).
+
+## E-commerce websites service page (`.../services/ecommerce-websites/page.tsx`)
+
+18. **"(Full SEO.)" shows as an internal note** (line 107; came from the deck's
+    "(Full SEO → /services/seo/.)"). Suggest a real link: *"See our [SEO
+    service](/services/seo/)."* OK?
+19. H1 length (same as items 9/12); wording question.
+20. H2 sizing on this page too (see the H2 sizing item below).
+
 ## Service-page H2 sizing (judgment call, affects SEO + POS + maybe others)
 
 - Several service pages put two full-size (up to 72px) H2s side by side, which
