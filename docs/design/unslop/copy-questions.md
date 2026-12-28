@@ -50,6 +50,23 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
 8. **Digit vs word:** the hero says "6 services, one point of contact." while the
    H2 says "The six services". Pick one form (prefer spelling out "six"?).
 
+## Website Design & Development service page (`.../services/website-design-and-development/page.tsx`)
+
+9. **H1 is a long comma chain** (wraps to ~4 lines at 390px). Shorten? Needs your
+   wording (approved copy in `docs/content/pages/`).
+10. **"...know the local market well here in Sri Lanka and Colombo"** reads
+    awkwardly and the "know the market well" claim isn't in `facts.md`. Reword /
+    confirm the claim?
+11. **No real visual** — the copy deck asks for screenshots of recent builds.
+    Needs approved, labelled images (none invented).
+
+## Site-wide structure question (DESIGN.md)
+
+- **Breadcrumbs + local section nav on service pages:** DESIGN.md asks for these
+  on service pages; a source search found none (only JSON-LD breadcrumb data, no
+  visible UI). Build them? This is a new component, so flagging rather than
+  inventing one mid-unslop.
+
 ## Design pattern decision (affects several pages)
 
 - **Whole-card clickable tiles:** items 6 above and the homepage card grids use a
