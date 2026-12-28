@@ -125,6 +125,11 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
 29. The "free first call" aside and the empty half of the form band at 1440 could
     be given more structure (two-column heading|form). Held as a layout judgment.
 
+## FAQ page (`src/app/(site)/faq/page.tsx`)
+
+30. H1 "The questions owners actually ask." — "actually" is mild filler (approved
+    copy). Drop it? Meta description (line 29) has a comma splice.
+
 ## Service-page H2 sizing (judgment call, affects SEO + POS + maybe others)
 
 - Several service pages put two full-size (up to 72px) H2s side by side, which
