@@ -42,16 +42,15 @@
   line-height: var(--lh-small);
 }
 
-/* Form-level error (rate limit / failed send). The red dot echoes .errorMsg. */
+/* Form-level error (rate limit / failed send). Black border, not red — the
+ * palette keeps red for the needle and tiny marks, not boxes (DESIGN.md, 155.1).
+ * display:block so the message and any WhatsApp link stay in normal flow. */
 .formError {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2);
+  display: block;
   color: var(--ink);
   font-weight: 500;
   padding: var(--s4);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--ink);
   border-radius: var(--r-sm);
 }
 

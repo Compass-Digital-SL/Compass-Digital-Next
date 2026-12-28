@@ -91,6 +91,23 @@ Tick or edit each; I'll apply your decisions in a follow-up pass.
 19. H1 length (same as items 9/12); wording question.
 20. H2 sizing on this page too (see the H2 sizing item below).
 
+## Get a quote page + shared ContactForm
+
+21. **The "privacy policy" link (and /terms/, /cookie-policy/) 404** — already in
+    NOW.md; blocks launch; waits on your privacy copy. (The form submit-row links
+    to `/privacy/`.)
+22. **Apostrophes in `ContactForm/action.ts` success/error strings** ("You've",
+    "we'll") are straight; the rest of the site uses curly ’. I left these
+    because tests may match the exact strings — confirm and I'll switch them (and
+    update any test).
+23. Minor copy: "Tell us what you need" repeats across hero/H2/step 1;
+    "free / no obligation / one working day" repeats hero + aside; meta
+    description at `page.tsx:24` is a comma splice. Tidy?
+24. Form a11y behaviour: each field error has its own `role="alert"`, so an empty
+    submit announces ~6 alerts at once while focus also jumps to the first field.
+    Consider dropping `role="alert"` on field-level errors (aria-describedby
+    already covers them). Want me to change this? (behavioural, so flagging.)
+
 ## Service-page H2 sizing (judgment call, affects SEO + POS + maybe others)
 
 - Several service pages put two full-size (up to 72px) H2s side by side, which

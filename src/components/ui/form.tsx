@@ -120,9 +120,17 @@ export function Select({
 type CheckboxProps = {
   id: string;
   label: ReactNode;
+  /** Show the same required marker as Label (asterisk + sr-only "(required)"). */
+  required?: boolean;
 } & Omit<InputHTMLAttributes<HTMLInputElement>, "type">;
 
-export function Checkbox({ id, label, className, ...rest }: CheckboxProps) {
+export function Checkbox({
+  id,
+  label,
+  required,
+  className,
+  ...rest
+}: CheckboxProps) {
   return (
     <div className={s.checkboxRow}>
       <input
@@ -133,6 +141,15 @@ export function Checkbox({ id, label, className, ...rest }: CheckboxProps) {
       />
       <label htmlFor={id} className={s.checkboxLabel}>
         {label}
+        {required && (
+          <>
+            <span className={s.req} aria-hidden="true">
+              {" "}
+              *
+            </span>
+            <span className={s.srOnly}> (required)</span>
+          </>
+        )}
       </label>
     </div>
   );

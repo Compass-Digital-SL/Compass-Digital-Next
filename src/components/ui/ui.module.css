@@ -304,6 +304,11 @@
   accent-color: var(--ink);
   flex: none;
 }
+/* Invalid state: a black ring, matching .control[aria-invalid] and leaving the
+ * focus outline free (155.1). */
+.checkbox[aria-invalid="true"] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
 .checkboxLabel {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
