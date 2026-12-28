@@ -144,7 +144,7 @@ export default function Home() {
           <ul className={s.grid}>
             {services.map((service) => (
               <li key={service.href}>
-                <Card>
+                <Card className={s.onTileCard}>
                   <div className={s.serviceCard}>
                     <Heading level={3} size="h4">
                       {service.name}
@@ -253,7 +253,7 @@ export default function Home() {
               you need, what it might cost, and the best next step. No pressure,
               no jargon.
             </Text>
-            <div className={s.heroActions}>
+            <div className={s.closeActions}>
               <ContactActions page="Home" whatsappLabel="Message us on WhatsApp" onStage />
             </div>
           </div>
