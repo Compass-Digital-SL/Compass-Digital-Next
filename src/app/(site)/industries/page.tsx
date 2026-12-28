@@ -73,7 +73,7 @@ export default function Industries() {
       </Section>
 
       {/* The industries we know */}
-      <Section aria-labelledby="list-title">
+      <Section aria-labelledby="list-title" className={s.list}>
         <Container>
           <div className={s.sectionHead}>
             <Heading level={2} id="list-title">
@@ -98,7 +98,7 @@ export default function Industries() {
       </Section>
 
       {/* Don't see your trade? */}
-      <Section aria-labelledby="other-title">
+      <Section surface="tile" aria-labelledby="other-title">
         <Container>
           <div className={s.prose}>
             <Heading level={2} id="other-title">

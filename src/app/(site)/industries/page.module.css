@@ -39,11 +39,23 @@
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  /* 2+2+1: let the fifth card fill the row rather than orphan a half-width slot. */
+  .grid > li:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 960px) {
+  /* 3+2 on a 6-track grid: first three span 2, last two span 3 each, so there
+   * is no orphan slot (155.1). */
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .grid > li {
+    grid-column: span 2;
+  }
+  .grid > li:nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 
@@ -53,6 +65,32 @@
   gap: var(--s2);
   height: 100%;
   position: relative;
+  /* Tiles lift 4px on hover (DESIGN.md ## Components). */
+  transition: transform 0.2s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Card-level focus cue when the overlay link is focused (the whole tile is the
+ * target), not just an outline around the title. */
+.card:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
 }
 
 .card h3 {
@@ -72,7 +110,18 @@
   display: flex;
   flex-direction: column;
   gap: var(--s4);
+  max-width: var(--narrow);
+}
+
+/* Keep the body text at a readable measure without squeezing the H2 above it. */
+.prose p {
   max-width: 54ch;
+}
+
+/* The industry list follows the hero with no band change, so drop its top
+ * padding to avoid a large void between them (155.1). */
+.list {
+  padding-top: 0;
 }
 
 /* --- Close --- */
