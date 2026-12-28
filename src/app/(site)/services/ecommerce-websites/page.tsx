@@ -160,7 +160,7 @@ export default function EcommerceWebsites() {
               fixed quote, with no obligation.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="Ecommerce websites" onStage />
+              <ContactActions page="Ecommerce websites" onStage dot />
             </div>
           </div>
         </Container>

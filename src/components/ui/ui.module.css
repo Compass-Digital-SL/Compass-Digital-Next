@@ -11,7 +11,12 @@
   width: 100%;
   max-inline-size: var(--max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* Honour the device safe area (DESIGN.md ## Spacing); resolves to the plain
+   * gutter until a page opts into viewport-fit=cover. */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(
+      var(--gutter),
+      env(safe-area-inset-right)
+    );
 }
 .container.narrow {
   max-inline-size: var(--narrow);

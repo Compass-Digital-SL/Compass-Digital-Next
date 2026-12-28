@@ -59,6 +59,8 @@
   /* Only 400/500 loaded; 600 would be faux-bold. */
   font-weight: 500;
   line-height: 1;
+  /* Align the step numerals, as on the process page. */
+  font-variant-numeric: tabular-nums;
 }
 
 .stepBody {

@@ -44,6 +44,9 @@
 /* ===== Base elements (DESIGN.md ## Typography) ===== */
 html {
   color-scheme: light dark;
+  /* Keep an in-page anchor (e.g. the skip link target) clear of the sticky
+   * header instead of hidden behind it (WCAG 2.4.11). */
+  scroll-padding-top: var(--nav-h);
 }
 
 body {
@@ -113,6 +116,9 @@ h4 {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    /* Zero the delay too, or a staggered reveal (e.g. the mobile menu links)
+     * still waits out its delay at opacity:0 before snapping in. */
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

@@ -152,7 +152,7 @@ export default function CustomSoftware() {
               what it would cost.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="Custom software" onStage />
+              <ContactActions page="Custom software" onStage dot />
             </div>
           </div>
         </Container>
