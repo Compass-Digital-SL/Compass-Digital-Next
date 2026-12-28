@@ -1,0 +1,12 @@
+/*
+ * Insights hub intro spacing (155.1). The hub list itself stays deliberately
+ * plain (see content.module.css); this only gives the H1, lead and list the
+ * breathing room they were missing (they previously touched with no gap).
+ */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  max-width: var(--narrow);
+  margin-bottom: var(--s8);
+}

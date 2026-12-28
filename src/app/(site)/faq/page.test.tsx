@@ -16,7 +16,7 @@ describe("FAQ page", () => {
     render(<Faq />);
     expect(screen.getByText("How much will it cost?")).toBeInTheDocument();
     expect(
-      screen.getByText("Do I own the website when it's done?"),
+      screen.getByText("Do I own the website when it’s done?"),
     ).toBeInTheDocument();
     expect(screen.getByText("How do I start?")).toBeInTheDocument();
   });

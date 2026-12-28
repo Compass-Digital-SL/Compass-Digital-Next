@@ -34,23 +34,23 @@ type QA = { q: string; a: ReactNode; text?: string };
 const faqs: readonly QA[] = [
   {
     q: "How much will it cost?",
-    a: "Every project is different, so we don't list fixed prices. You get a fixed quote on request before any work starts, with no surprises later.",
+    a: "Every project is different, so we don’t list fixed prices. You get a fixed quote on request before any work starts, with no surprises later.",
   },
   {
     q: "How long does it take?",
     a: "Every project is different, so we give you a realistic timeline with your fixed quote before any work starts. Small sites move quickly; bigger builds take longer.",
   },
   {
-    q: "Do I own the website when it's done?",
+    q: "Do I own the website when it’s done?",
     a: "Yes. The code, content and domain are 100% yours to keep. No lock-in.",
   },
   {
     q: "Do you support it after launch?",
-    a: "Yes. We're here after launch, and you talk to the people who did the work, not a middleman.",
+    a: "Yes. We’re here after launch, and you talk to the people who did the work, not a middleman.",
   },
   {
     q: "Will my site be fast?",
-    a: "Yes. Every site is built to load in under two seconds on mobile and to score 95+ on Google's speed check.",
+    a: "Yes. Every site is built to load in under two seconds on mobile and to score 95+ on Google’s speed check.",
   },
   {
     q: "Do you only work with businesses in Sri Lanka?",
@@ -85,7 +85,7 @@ const faqs: readonly QA[] = [
   },
   {
     q: "How do I start?",
-    a: "Book a free 30-minute call, or message us on WhatsApp. We'll talk it through and give you a fixed quote.",
+    a: "Book a free 30-minute call, or message us on WhatsApp. We’ll talk it through and give you a fixed quote.",
   },
 ] as const;
 

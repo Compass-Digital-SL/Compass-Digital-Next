@@ -277,6 +277,7 @@ export function ContactForm({
           id={id("consent")}
           name="consent"
           aria-required="true"
+          required
           aria-invalid={errors.consent ? true : undefined}
           aria-describedby={errors.consent ? consentErrorId : undefined}
           label="I agree to Compass Digital using these details to reply to my enquiry."

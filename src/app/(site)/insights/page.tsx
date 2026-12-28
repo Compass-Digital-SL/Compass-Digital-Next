@@ -7,6 +7,8 @@ import { Container, Section, Heading, Text, Link } from "@/components/ui";
 import { DraftBanner } from "@/components/content/DraftBanner";
 import { getInsights } from "@/lib/content";
 import s from "@/components/content/content.module.css";
+import { formatDate } from "@/components/content/formatDate";
+import h from "./page.module.css";
 
 /**
  * Insights hub (COMDIGIT-161.4, minimal publish-flow page).
@@ -61,7 +63,9 @@ async function InsightsList() {
             </Heading>
             <Text muted>{insight.summary}</Text>
             <p className={s.meta}>
-              <time dateTime={insight.publishedAt}>{insight.publishedAt}</time>
+              <time dateTime={insight.publishedAt}>
+                {formatDate(insight.publishedAt)}
+              </time>
             </p>
           </li>
         ))}
@@ -76,13 +80,15 @@ export default function InsightsHub() {
       <PageSchema path="/insights/" />
       <Section aria-labelledby="insights-title">
         <Container>
-          <Heading level={1} id="insights-title">
-            Plain advice on getting your business online.
-          </Heading>
-          <Text variant="lead" muted>
-            Straight, useful advice on getting your business online, with no
-            jargon and nothing to buy. Written for owners, not developers.
-          </Text>
+          <div className={h.intro}>
+            <Heading level={1} id="insights-title">
+              Plain advice on getting your business online.
+            </Heading>
+            <Text variant="lead" muted>
+              Straight, useful advice on getting your business online, with no
+              jargon and nothing to buy. Written for owners, not developers.
+            </Text>
+          </div>
           <InsightsList />
         </Container>
       </Section>

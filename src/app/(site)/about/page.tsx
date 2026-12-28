@@ -36,7 +36,7 @@ const beliefs = [
     body: "You get a fixed quote before any work starts. No surprises.",
   },
   {
-    title: "It's yours.",
+    title: "It’s yours.",
     body: "The code, content and domain stay 100% yours. No lock-in.",
   },
   {
@@ -106,7 +106,7 @@ export default function About() {
       </Section>
 
       {/* Close — one clear next step */}
-      <Section surface="tile" aria-labelledby="talk-title">
+      <Section surface="stage" aria-labelledby="talk-title">
         <Container>
           <div className={s.close}>
             <Heading level={2} id="talk-title">
@@ -117,7 +117,7 @@ export default function About() {
               we&rsquo;ll tell you honestly how we can help.
             </Text>
             <div className={s.actions}>
-              <ContactActions page="About" dot />
+              <ContactActions page="About" dot onStage />
             </div>
           </div>
         </Container>

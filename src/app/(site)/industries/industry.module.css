@@ -53,10 +53,22 @@
   display: flex;
   flex-direction: column;
   gap: var(--s1);
+  /* A top rule gives the needs structure instead of a loose run on the tile
+   * band (155.1). Shared by all 5 industry detail pages. */
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s4);
 }
 
 .needTitle {
-  font-weight: 600;
+  /* Only 400/500 loaded; 600 would be faux-bold. */
+  font-weight: 500;
+}
+
+/* The need title is a link; give it a 44px+ tap target without shifting layout. */
+.needTitle a {
+  display: inline-block;
+  padding-block: var(--s3);
+  margin-block: calc(-1 * var(--s3));
 }
 
 /* --- Prose (why / we've built) --- */
@@ -64,6 +76,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--s4);
+  /* --narrow bounds the block without squeezing the H2; cap body text below. */
+  max-width: var(--narrow);
+}
+
+.prose p {
   max-width: 56ch;
 }
 

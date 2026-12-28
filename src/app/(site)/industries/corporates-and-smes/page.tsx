@@ -47,7 +47,7 @@ const needs: readonly Need[] = [
   },
   {
     title: "Dependable support.",
-    body: "We're here after launch, and you talk to the people who did the work.",
+    body: "We’re here after launch, and you talk to the people who did the work.",
   },
 ] as const;
 

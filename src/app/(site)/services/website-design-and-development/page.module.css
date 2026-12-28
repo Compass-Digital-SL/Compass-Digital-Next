@@ -27,6 +27,12 @@
   max-width: var(--narrow);
 }
 
+/* "More" links shouldn't stretch the full column width (hit area + focus ring
+ * would span it); keep them to their text (155.1). */
+.prose > a {
+  align-self: flex-start;
+}
+
 /* --- Section head --- */
 .sectionHead {
   display: flex;
@@ -56,16 +62,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--s2);
+  /* A top rule gives the benefits real structure instead of a loose text dump. */
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s4);
 }
 
 .benefitTitle {
-  font-weight: 600;
+  /* Only 400/500 loaded; 600 would be faux-bold. */
+  font-weight: 500;
 }
 
 /* --- How we work / who it's for (two columns) --- */
 .twoCol {
   display: grid;
-  gap: var(--grid-gap);
+  gap: var(--s8);
   grid-template-columns: 1fr;
 }
 
@@ -92,17 +102,4 @@
   flex-wrap: wrap;
   gap: var(--s3);
   margin-top: var(--s2);
-}
-
-/* Visually hidden, still read by assistive tech (## Components a11y). */
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }

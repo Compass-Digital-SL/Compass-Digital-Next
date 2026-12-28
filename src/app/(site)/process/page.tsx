@@ -29,7 +29,7 @@ const steps = [
   },
   {
     title: "Plan and quote.",
-    body: "We agree what we'll build and give you a fixed quote before any work starts. No surprises later.",
+    body: "We agree what we’ll build and give you a fixed quote before any work starts. No surprises later.",
   },
   {
     title: "Build.",
@@ -41,7 +41,7 @@ const steps = [
   },
   {
     title: "Support.",
-    body: "We're here after launch. You talk to the people who did the work, not a middleman.",
+    body: "We’re here after launch. You talk to the people who did the work, not a middleman.",
   },
 ] as const;
 

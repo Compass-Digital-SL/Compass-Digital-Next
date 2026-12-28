@@ -89,7 +89,6 @@ export default function GetAQuote() {
       <Section aria-labelledby="form-title">
         <Container>
           <div className={s.layout}>
-            {/* Form UI only (158.1 connects it) */}
             <div className={s.formCol}>
               <div className={s.sectionHead}>
                 <Heading level={2} id="form-title">

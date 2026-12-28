@@ -16,7 +16,7 @@ describe("About page", () => {
     render(<About />);
     expect(screen.getByText("Plain talk.")).toBeInTheDocument();
     expect(screen.getByText("Fair pricing.")).toBeInTheDocument();
-    expect(screen.getByText("It's yours.")).toBeInTheDocument();
+    expect(screen.getByText("It’s yours.")).toBeInTheDocument();
     expect(screen.getByText("We pick up the phone.")).toBeInTheDocument();
   });
 

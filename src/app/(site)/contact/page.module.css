@@ -1,6 +1,6 @@
 /*
  * Contact page layout (154.4). Tokens only; no new design values.
- * Static, no motion, no Client Component. Form UI only (158.1 wires it).
+ * Static, no motion. The enquiry form is the one Client Component.
  */
 
 .hero {
@@ -52,10 +52,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--s1);
+  /* A top rule gives the contact details an even rhythm instead of a loose
+   * stack (155.1). */
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s3);
 }
 
 .contactLabel {
-  font-weight: 600;
+  /* Only 400/500 loaded; 600 would be faux-bold. */
+  font-weight: 500;
 }
 
 /* Keep contact links at a 44px+ tap target (WCAG 2.2 AA). */
@@ -76,17 +81,6 @@
 /* --- Form --- */
 .formWrap {
   max-width: 44rem;
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s5);
-  max-width: 34rem;
-}
-
-.submitRow {
-  margin-top: var(--s2);
 }
 
 /* --- Close --- */

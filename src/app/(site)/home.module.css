@@ -51,6 +51,8 @@
 
 .heroSub {
   max-width: 34ch;
+  /* Keep the sub-line balanced so "POS system" never breaks mid-term (155.1). */
+  text-wrap: balance;
 }
 
 .heroActions {
@@ -128,6 +130,15 @@
   margin-bottom: var(--s7);
 }
 
+/* The services band is a --tile surface, and Cards default to --tile too, so
+ * without this they would be the same colour as the band and read as floating
+ * text. Lift the cards to the page background so they read as cards (155.1).
+ * The two-class selector outranks the component's own .card background
+ * regardless of stylesheet order. */
+.grid .onTileCard {
+  background: var(--bg);
+}
+
 .serviceCard {
   display: flex;
   flex-direction: column;
@@ -178,7 +189,8 @@
 }
 
 .reasonTitle {
-  font-weight: 600;
+  /* Only 400 and 500 of the display face are loaded; 600 would be faux-bold. */
+  font-weight: 500;
 }
 
 /* --- Industries list --- */
@@ -202,6 +214,16 @@
   flex-direction: column;
   gap: var(--s5);
   max-width: var(--narrow);
+}
+
+/* The close actions sit in a left-aligned block, so align them left with the
+ * heading and copy instead of reusing the hero's centred row (155.1). */
+.closeActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--s3);
+  margin-top: var(--s2);
 }
 
 /* Visually hidden, still read by assistive tech (## Components a11y). */
