@@ -33,6 +33,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # Annotated tags record who made them; the runner has no git identity.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           DATE=$(date -u +'%Y.%m.%d')
           N=1
           while git rev-parse "v${DATE}-${N}" >/dev/null 2>&1; do
