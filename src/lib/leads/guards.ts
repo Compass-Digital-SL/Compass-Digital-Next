@@ -35,17 +35,30 @@ export function rateLimit(key: string, now: number = Date.now()): boolean {
 }
 
 /**
- * Report whether `fingerprint` was seen within the dedupe window, recording it
- * either way. A rapid double submit therefore returns true the second time.
+ * Report whether `fingerprint` was delivered within the dedupe window. This is
+ * a pure check: it records nothing. Only a *delivered* lead is remembered (see
+ * `rememberLead`), so a submit that failed to send is never mistaken for a
+ * duplicate on retry — otherwise a retry after a failed send would be dropped
+ * while the visitor is shown "thank you", losing the enquiry (COMDIGIT-159 B1).
  */
 export function isDuplicate(
   fingerprint: string,
   now: number = Date.now(),
 ): boolean {
   const last = recentFingerprints.get(fingerprint);
-  const duplicate = last !== undefined && now - last < DEDUPE_WINDOW_MS;
+  return last !== undefined && now - last < DEDUPE_WINDOW_MS;
+}
+
+/**
+ * Remember that `fingerprint` was delivered, so an identical submit within the
+ * dedupe window is treated as a duplicate. Call this only after a send
+ * succeeds.
+ */
+export function rememberLead(
+  fingerprint: string,
+  now: number = Date.now(),
+): void {
   recentFingerprints.set(fingerprint, now);
-  return duplicate;
 }
 
 /** Clear all guard state. Test-only. */

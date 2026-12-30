@@ -11,7 +11,7 @@ import {
 } from "@/lib/leads/schema";
 import { buildDestinations, dispatchLead, type LeadConfig } from "@/lib/leads/dispatch";
 import { captureDestination } from "@/lib/leads/destinations/capture";
-import { rateLimit, isDuplicate } from "@/lib/leads/guards";
+import { rateLimit, isDuplicate, rememberLead } from "@/lib/leads/guards";
 import type { DispatchResult } from "@/lib/leads/types";
 import type { ContactFormState } from "./state";
 
@@ -99,9 +99,13 @@ export async function submitContact(
   }
 
   const lead = toLead(parsed.data);
+  const fingerprint = leadFingerprint(lead);
 
   // 5. De-duplicate: a double submit within a minute is one lead, not two.
-  if (isDuplicate(leadFingerprint(lead))) {
+  //    This is a pure check; the lead is only remembered after it is delivered
+  //    (below), so a retry after a failed send is not mistaken for a duplicate
+  //    (COMDIGIT-159 B1).
+  if (isDuplicate(fingerprint)) {
     return genericSuccess;
   }
 
@@ -120,7 +124,23 @@ export async function submitContact(
   } else if (e2e) {
     result = await dispatchLead(lead, [captureDestination]);
   } else {
-    result = await dispatchLead(lead, buildDestinations(leadConfigFromEnv()));
+    const destinations = buildDestinations(leadConfigFromEnv());
+    // In production a real destination must be configured. With none set, the
+    // log-only fallback would tell the visitor "thank you" while the enquiry
+    // reaches no one (COMDIGIT-159 B2) — so show the WhatsApp / phone fallback
+    // instead. In dev / CI the log fallback is fine and keeps the form working.
+    if (destinations.length === 0 && process.env.NODE_ENV === "production") {
+      console.error(
+        `[leads] no delivery destination configured (page=${lead.pageUrl || "?"})`,
+      );
+      return {
+        status: "error",
+        formError:
+          "Sorry — we couldn't send your message just now. Please WhatsApp or call us on +94 76 365 1998 and we'll pick it up straight away.",
+        values: keptValues(formData),
+      };
+    }
+    result = await dispatchLead(lead, destinations);
   }
 
   if (!result.ok) {
@@ -137,5 +157,8 @@ export async function submitContact(
     };
   }
 
+  // Delivered: remember it so an identical double submit within the minute is
+  // de-duplicated. Only now, never before the send (COMDIGIT-159 B1).
+  rememberLead(fingerprint);
   return { status: "success" };
 }
