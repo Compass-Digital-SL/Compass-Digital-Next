@@ -33,7 +33,8 @@ export function Footer() {
                 <Logo kind="wordmark" on="auto" />
               </Link>
               <Text variant="small" muted>
-                Fast, modern websites and software for growing businesses.
+                Fast, modern websites and software for growing businesses. Based in
+                Colombo, Sri Lanka, working worldwide.
               </Text>
               <ul className={s.legalList} aria-label="Social media">
                 {site.social.map((item) => (
@@ -76,7 +77,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link className={s.footerLink} href={talkToUs.href} {...trackAttrs("free_call_click", "Footer")}>
-                    Free first call
+                    {talkToUs.label}
                   </Link>
                 </li>
                 <li>

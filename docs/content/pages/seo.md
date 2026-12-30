@@ -1,7 +1,7 @@
 # SEO — `/services/seo/`
 
 - **Title tag:** SEO Services — Get Found on Google | Compass Digital
-- **Meta description:** Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Ask for a free SEO review.
+- **Meta description:** Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Your first call is free.
 - **H1:** Get found on Google, by the customers already looking.
 - **Canonical:** `/services/seo/`
 
@@ -11,7 +11,7 @@
 
 **Sub-line:** Honest, measurable SEO. We help the right people find your business on Google, and we show you what's working.
 
-**Primary button:** Ask for a free SEO review → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## The problem
 
@@ -38,8 +38,8 @@ Any business that wants more enquiries from Google. We work with clients worldwi
 
 **Body:** Book a free 30-minute call for a plain-English review of how you're doing on Google and the handful of changes that would help most.
 
-**Primary button:** Ask for a free SEO review → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

@@ -63,7 +63,7 @@ for (const p of [HUB, ...INDUSTRY_PAGES]) {
 
     const quote = page
       .getByRole("main")
-      .getByRole("link", { name: /get a free quote/i })
+      .getByRole("link", { name: /^talk to us$/i })
       .first();
     await expect(quote).toHaveAttribute("href", "/get-a-quote/");
   });

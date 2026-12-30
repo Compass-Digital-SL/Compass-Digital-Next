@@ -19,7 +19,7 @@ describe("Custom software service page", () => {
   it("links the primary call to action to the quote page", () => {
     render(<CustomSoftware />);
     const quoteLinks = screen
-      .getAllByRole("link", { name: /free quote/i })
+      .getAllByRole("link", { name: /^talk to us$/i })
       .map((el) => noSlash(el.getAttribute("href")));
     expect(quoteLinks).toContain("/get-a-quote");
   });

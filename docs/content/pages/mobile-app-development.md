@@ -11,7 +11,7 @@
 
 **Sub-line:** Android and iOS apps built around how your business actually works, simple to use and dependable.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## The problem
 
@@ -38,8 +38,8 @@ Businesses that need their own app for customers or their team. We work with cli
 
 **Body:** Book a free 30-minute call. Tell us the idea and we'll tell you honestly what it would take and what it would cost.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

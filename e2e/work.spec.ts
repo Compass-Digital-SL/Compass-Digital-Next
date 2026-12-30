@@ -111,11 +111,13 @@ test("the call to action links to the quote page and WhatsApp", async ({
   await page.goto("/work");
   // next/link normalises the trailing slash on internal hrefs.
   await expect(
-    page.getByRole("link", { name: "Get a free quote" }),
+    page
+      .getByRole("main")
+      .getByRole("link", { name: "Talk to us", exact: true }),
   ).toHaveAttribute("href", /\/get-a-quote\/?$/);
 
   const whatsapp = page.getByRole("link", {
-    name: "Talk to us on WhatsApp (opens in a new tab)",
+    name: "Message us on WhatsApp (opens in a new tab)",
   });
   await expect(whatsapp).toHaveAttribute("href", /wa\.me/);
   await expect(whatsapp).toHaveAttribute("rel", /noopener/);

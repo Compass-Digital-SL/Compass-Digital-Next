@@ -11,7 +11,7 @@
 
 **Sub-line:** Billing that keeps up with a full house, online orders, and a website that gets people booking, built for restaurants and cafés.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## What your restaurant needs
 
@@ -31,8 +31,8 @@ One team for your billing and your website, so they fit together. Fixed quotes, 
 
 **Body:** Book a free 30-minute call. Tell us about your place and we'll show you the setup and a fixed quote.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

@@ -1,7 +1,7 @@
 # POS systems — `/services/pos-systems/`
 
 - **Title tag:** POS Systems — Billing & Stock | Compass Digital
-- **Meta description:** Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Ask for a demo quote.
+- **Meta description:** Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Your first call is free.
 - **H1:** Bill in seconds, know your stock, and keep selling even when the internet drops.
 - **Canonical:** `/services/pos-systems/`
 
@@ -11,7 +11,7 @@
 
 **Sub-line:** A point-of-sale system for shops and restaurants that's quick at the counter, honest about your stock, and doesn't stop when the connection does.
 
-**Primary button:** Ask for a demo quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## The problem
 
@@ -38,8 +38,8 @@ Retail shops → `/industries/retail-shops/` and restaurants & cafés → `/indu
 
 **Body:** Book a free 30-minute call and we'll walk you through a demo and a fixed quote. Tell us your trade and we'll show you the setup that fits.
 
-**Primary button:** Ask for a demo quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

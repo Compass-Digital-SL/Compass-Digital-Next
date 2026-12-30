@@ -11,7 +11,7 @@
 
 **Sub-line:** A fast, secure online store with the payment options your customers already use, and stock you can manage yourself.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## The problem
 
@@ -39,8 +39,8 @@ Growing brands and shops ready to sell online → `/industries/ecommerce-brands/
 
 **Body:** Book a free 30-minute call and we'll map out your store and a fixed quote, with no obligation.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

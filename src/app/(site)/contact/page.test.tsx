@@ -38,7 +38,7 @@ describe("Contact page", () => {
   it("closes with a free-quote primary action and a WhatsApp link", () => {
     render(<Contact />);
     expect(
-      screen.getByRole("link", { name: /get a free quote/i }),
+      screen.getByRole("link", { name: /^talk to us$/i }),
     ).toHaveAttribute("href", "/get-a-quote");
     const whatsapp = screen.getByRole("link", {
       name: /message us on whatsapp/i,

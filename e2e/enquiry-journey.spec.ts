@@ -84,7 +84,7 @@ test.describe("enquiry journey — service page to delivered lead", () => {
     // 2. Click the free-call button; it takes them to the quote form.
     await page
       .getByRole("main")
-      .getByRole("link", { name: /ask for a free seo review/i })
+      .getByRole("link", { name: /^talk to us$/i })
       .first()
       .click();
     await expect(page).toHaveURL(/\/get-a-quote\/?$/);
@@ -125,7 +125,7 @@ test.describe("enquiry journey — service page to delivered lead", () => {
     await page.goto("/services/seo/");
     await page
       .getByRole("main")
-      .getByRole("link", { name: /ask for a free seo review/i })
+      .getByRole("link", { name: /^talk to us$/i })
       .first()
       .click();
     await expect(page).toHaveURL(/\/get-a-quote\/?$/);
