@@ -30,7 +30,6 @@ export function Section({
         surface === "tile" && s.tileBg,
         className,
       )}
-      data-reveal=""
       {...rest}
     >
       {children}

@@ -1,0 +1,60 @@
+/*
+ * hero-motion.css — EXPERIMENTAL, single authored hero entrance (motion trial).
+ *
+ * One focal moment, not scattered section reveals (impeccable animate guidance,
+ * DESIGN.md ## Motion): on load the hero headline, sub-copy and actions rise in
+ * in a short, capped cascade and the compass settles up to "true north". Pure
+ * CSS, transform/opacity only (no layout shift), and nothing runs for visitors
+ * with "reduce motion" on — the whole block is inside a no-preference query, so
+ * the content is simply shown.
+ *
+ * ── HOW TO DROP THIS (if we don't keep it) ───────────────────────────────────
+ * It is deliberately isolated. To remove the motion entirely:
+ *   1. delete this file;
+ *   2. remove the one `@import "../styles/hero-motion.css";` line in
+ *      src/app/globals.css;
+ *   3. remove the `cd-hero-*` class names from the hero in
+ *      src/app/(site)/page.tsx (cd-hero-motion / cd-hero-rise* / cd-hero-compass).
+ * Nothing else references these classes, so the site returns to its static hero.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .cd-hero-motion .cd-hero-rise {
+    animation: cdHeroRise 720ms var(--ease) both;
+  }
+  .cd-hero-motion .cd-hero-rise-1 {
+    animation-delay: 80ms;
+  }
+  .cd-hero-motion .cd-hero-rise-2 {
+    animation-delay: 180ms;
+  }
+  .cd-hero-motion .cd-hero-rise-3 {
+    animation-delay: 280ms;
+  }
+  /* The compass is the authored beat: a touch slower, settling up to north. */
+  .cd-hero-motion .cd-hero-compass {
+    animation: cdHeroCompass 1000ms var(--ease) both;
+    animation-delay: 160ms;
+  }
+
+  @keyframes cdHeroRise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes cdHeroCompass {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
