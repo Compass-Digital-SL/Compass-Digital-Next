@@ -8,6 +8,7 @@ import { primaryNav, talkToUs, type NavItem } from "@/config/navigation";
 import { site } from "@/config/site";
 import { trackAttrs } from "@/lib/analytics/events";
 import { Logo } from "./Logo";
+import { ThemeControls, ThemeMenu } from "./ThemeControls";
 import s from "./shell.module.css";
 import { cx } from "@/components/ui/cx";
 
@@ -126,6 +127,8 @@ export function SiteNav() {
         <ul className={s.navList}>{navLinks("desktop")}</ul>
       </nav>
 
+      <ThemeMenu />
+
       <ButtonLink
         href={talkToUs.href}
         variant="primary"
@@ -165,7 +168,7 @@ export function SiteNav() {
             aria-label={`${site.name} — home`}
             onClick={() => setOpen(false)}
           >
-            <Logo kind="wordmark" on="dark" />
+            <Logo kind="wordmark" on="auto" />
           </Link>
           <button
             type="button"
@@ -196,6 +199,10 @@ export function SiteNav() {
         >
           {talkToUs.label}
         </ButtonLink>
+        <div className={s.panelAppearance}>
+          <p className={s.panelAppearanceLabel}>Appearance</p>
+          <ThemeControls />
+        </div>
       </div>
     </div>
   );

@@ -27,17 +27,43 @@
 .logoAuto .logoOnDark {
   display: none;
 }
+/* Follow the OS only when the visitor hasn't overridden it in the switcher. */
 @media (prefers-color-scheme: dark) {
-  .logoAuto .logoOnLight {
+  :global(:root:not([data-theme="light"]):not([data-theme="dark"])) .logoAuto .logoOnLight {
     display: none;
   }
-  .logoAuto .logoOnDark {
+  :global(:root:not([data-theme="light"]):not([data-theme="dark"])) .logoAuto .logoOnDark {
     display: block;
   }
 }
+/* Explicit switcher choice wins over the OS setting. */
+:global(:root[data-theme="dark"]) .logoAuto .logoOnLight {
+  display: none;
+}
+:global(:root[data-theme="dark"]) .logoAuto .logoOnDark {
+  display: block;
+}
+:global(:root[data-theme="light"]) .logoAuto .logoOnLight {
+  display: block;
+}
+:global(:root[data-theme="light"]) .logoAuto .logoOnDark {
+  display: none;
+}
 
-/* ===== Header (DESIGN.md ## Components: .site-header) ===== */
+/* ===== Header (DESIGN.md ## Components: .site-header) =====
+   The header follows the colour theme (light in Light, black in Dark), unlike
+   the fixed black hero/dark bands. It is built from the "stage" tokens, so we
+   just repoint those tokens to the themed surface tokens for everything inside
+   the header and its mobile panel/popover (which inherit these variables) —
+   the CTA (.onStage), nav links, focus rings and switcher all follow with no
+   per-element change. The auto logo swaps black/white to match. */
 .header {
+  --stage: var(--bg);
+  --stage-tile: var(--tile);
+  --stage-ink: var(--ink);
+  --stage-ink-2: var(--ink-2);
+  --stage-rule: var(--rule);
+
   position: sticky;
   inset-block-start: 0;
   z-index: 100;
@@ -45,8 +71,8 @@
   color: var(--stage-ink);
   border-block-end: 1px solid var(--stage-rule);
 }
-/* The header and mobile panel are always the black stage, so the focus ring
-   must be the light stage ink, not the (dark) --focus (WCAG 2.4.7 / 1.4.11). */
+/* The header/panel now use themed ink, so the focus ring is the themed stage
+   ink (= --ink), which contrasts on both the light and dark header. */
 .header :focus-visible,
 .panel :focus-visible {
   outline-color: var(--stage-ink);
@@ -269,6 +295,153 @@
 }
 .panelCta {
   margin-block-start: var(--s6);
+}
+
+/* ===== Appearance: theme + accent switcher (DESIGN.md ## Theme / ## Colours).
+   Lives on the always-black header/panel, so it uses the fixed stage tokens. */
+.themeControls {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  flex-wrap: wrap;
+}
+
+/* Three-way theme segment (System / Light / Dark). */
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s1);
+  border: 1px solid var(--stage-rule);
+  border-radius: var(--pill);
+}
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--pill);
+  color: var(--stage-ink-2);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.segment svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.segment:hover {
+  color: var(--stage-ink);
+}
+.segmentOn {
+  background: var(--stage-ink);
+  color: var(--stage);
+}
+.segmentOn:hover {
+  color: var(--stage);
+}
+
+/* Accent swatches. The visible dot is the preset hue; the 40px button is the
+   target. Selected gets a ring in the stage ink (not the hue, for contrast). */
+.swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--pill);
+  cursor: pointer;
+}
+.swatchDot {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  transition: transform 0.2s var(--ease-overshoot);
+}
+.swatch:hover .swatchDot {
+  transform: scale(1.12);
+}
+.swatchOn .swatchDot {
+  box-shadow:
+    0 0 0 2px var(--stage),
+    0 0 0 4px var(--stage-ink);
+}
+
+/* Desktop popover trigger + panel. */
+.themeMenu {
+  position: relative;
+  display: none;
+  flex: none;
+}
+@media (min-width: 1024px) {
+  .themeMenu {
+    display: block;
+  }
+}
+.themeTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--pill);
+  color: var(--stage-ink-2);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+.themeTrigger:hover,
+.themeTrigger[aria-expanded="true"] {
+  color: var(--stage-ink);
+}
+.themeTrigger svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+.themePopover {
+  position: absolute;
+  inset-block-start: calc(100% + var(--s2));
+  inset-inline-end: 0;
+  z-index: 200;
+  padding: var(--s4);
+  background: var(--stage-tile);
+  border: 1px solid var(--stage-rule);
+  border-radius: var(--r-sm);
+}
+.themePopover .themeControls {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+/* Mobile panel block. */
+.panelAppearance {
+  margin-block-start: var(--s7);
+  padding-block-start: var(--s5);
+  border-block-start: 1px solid var(--stage-rule);
+}
+.panelAppearanceLabel {
+  margin: 0 0 var(--s3);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--stage-ink-2);
 }
 
 /* ===== Footer (DESIGN.md ## Components: .site-footer) ===== */

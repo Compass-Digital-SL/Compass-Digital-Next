@@ -8,6 +8,7 @@ import {
   DEFAULT_DESCRIPTION,
   ogImagePath,
 } from "@/lib/seo/metadata";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,10 +38,15 @@ export const metadata: Metadata = {
   },
 };
 
-// The sticky header is always the black stage (--stage), so the browser UI
-// (address bar, status bar) matches it in both light and dark.
+// The header now follows the colour theme, so the browser UI (address bar,
+// status bar) tracks the page surface per the OS setting. The in-page switcher
+// can override the theme beyond this; the browser chrome still follows the OS
+// preference, an acceptable minor mismatch.
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 /**
@@ -52,7 +58,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${generalSans.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${generalSans.variable} h-full antialiased`}
+      // The pre-paint script sets data-theme / data-accent on <html> before
+      // hydration, so its attributes intentionally differ from the SSR output.
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Apply the stored theme + accent before first paint (no flash).
+            See src/lib/theme.ts; CSP allows inline per docs/security.md. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );

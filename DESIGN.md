@@ -19,9 +19,13 @@ Mostly minimalist, generous white space, Apple-/OnePlus-quality product-launch f
 
 Two colour stages exist regardless of the visitor's OS theme:
 - **Light stage** — default page surface (white).
-- **Black stage** (`.stage`) — a section forced to the dark palette (header, home hero, dark bands). Fixed black in both OS themes.
+- **Black stage** (`.stage`) — a section forced to the dark palette (home hero, dark bands). Fixed black in both OS themes.
+
+The **header follows the colour theme** (light in Light, black in Dark) — it is not a fixed stage. It is built from the stage tokens, but `.header` repoints those tokens to the themed surface tokens, so the bar, its mobile panel, the switcher popover, the CTA and the auto logo all track the theme. The home hero and dark bands remain fixed black.
 
 A full **dark theme** also exists via `@media (prefers-color-scheme:dark)`: white pages become black, ink becomes `#F5F5F7`. The site respects the visitor's OS light/dark setting.
+
+**Theme switcher.** The header carries a three-way control — **System / Light / Dark** — letting the visitor override their OS setting. The choice is written to `data-theme` on `<html>` (absent = System) and persisted in `localStorage` (`cd-theme`). An inline script in the document head applies the stored choice before first paint, so there is no flash. Light and Dark here mean the **page surface** and the **header**; the fixed `.stage` sections (home hero, dark bands) stay black in every theme — the switcher never recolours them. Choosing Light forces the light surface even when the OS is dark, and Dark forces the dark surface even when the OS is light; System follows `prefers-color-scheme`.
 
 No gradients, glows, glassmorphism, emoji icons, stock 3D blobs or template sections.
 
@@ -55,6 +59,17 @@ Other greys in use: `#86868B` (compass major ticks, nav hover dot), `#1D1D1F` (c
 | Role | Var | Value | Rule |
 | --- | --- | --- | --- |
 | Accent | `--accent` | `#FF0000` | **Needle, dots, countdown ring, caret, selection highlight only. Never used for text or large fills.** Red on white is ~4:1, so it is never relied on for readable text. |
+
+**Accent presets.** The header lets the visitor pick the accent from a small, fixed set. The choice sets `data-accent` on `<html>` (absent = red), persisted in `localStorage` (`cd-accent`) and applied by the same pre-paint inline script. Because the accent is only ever the needle/dots/ring/caret/selection (never text or large fills), each preset is a single hue with no contrast requirement. The set:
+
+| `data-accent` | Name | Value |
+| --- | --- | --- |
+| *(none)* / `red` | Compass Red (default) | `#FF0000` |
+| `blue` | Ocean Blue | `#0A84FF` |
+| `green` | Forest Green | `#30D158` |
+| `orange` | Sunset Orange | `#FF9F0A` |
+
+Presets override `--accent` only; they add no new tokens and change nothing else. The single-accent rule still holds — one accent at a time, used only for the marks listed above.
 
 ## Typography
 
@@ -189,6 +204,7 @@ Decisions the preview did not settle — resolve with Harsha; do not invent:
 
 1. **Sound default** for the real site: on or off. (Preview is on after first gesture; brand-story leans calm. Recommend **off by default** with the header toggle.)
 2. **"Free first call" phrasing:** keep "Your first call is free" on the first-call page, footer and service page (home already changed to "Start with a conversation"), or change everywhere.
+3. **Hero focal motion (trial):** a single authored entrance on the home hero — headline, sub-copy and actions rise in in a short capped cascade and the compass settles up to "true north". One focal moment, not section reveals (impeccable guidance). Pure CSS, transform/opacity only (no layout shift), and nothing runs under `prefers-reduced-motion: reduce`. It is **deliberately isolated for easy removal**: one file `src/styles/hero-motion.css`, one `@import` in `src/app/globals.css`, and the `cd-hero-*` classes on the hero in `src/app/(site)/page.tsx` — removal steps are in the file header. **Decide:** keep it, or drop it (one commit).
 3. **Service page second bar:** keep the slim floating local-nav row after the hero, or drop it.
 4. **Problem picker default:** OK to open with "No website, or an old one" pre-selected.
 5. **Sample-site list** (name, industry, URL) to replace the 9 public test sites on Our work.

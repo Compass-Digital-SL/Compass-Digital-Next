@@ -116,18 +116,25 @@ export default function Home() {
           The compass is server-rendered into a slot that reserves its square,
           so there is no layout shift; a tiny inline bootstrap loads the
           behaviour on first interaction and costs no first-load JS. */}
-      <section className={s.heroStage} aria-labelledby="hero-title">
+      <section
+        className={`${s.heroStage} cd-hero-motion`}
+        aria-labelledby="hero-title"
+      >
         <Container>
           <div className={s.heroWrap}>
             <div className={s.heroHead}>
-              <Heading level={1} id="hero-title">
+              <Heading level={1} id="hero-title" className="cd-hero-rise cd-hero-rise-1">
                 Find your way forward.
               </Heading>
-              <Text variant="lead" muted className={s.heroSub}>
+              <Text
+                variant="lead"
+                muted
+                className={`${s.heroSub} cd-hero-rise cd-hero-rise-2`}
+              >
                 One team for your website, SEO, POS system, app and software, so
                 you always know who to call.
               </Text>
-              <div className={s.heroActions}>
+              <div className={`${s.heroActions} cd-hero-rise cd-hero-rise-3`}>
                 <ContactActions page="Home" onStage />
               </div>
               <Text muted className={s.heroCall}>
@@ -141,7 +148,7 @@ export default function Home() {
                 </Link>
               </Text>
             </div>
-            <div className={s.compassSlot}>
+            <div className={`${s.compassSlot} cd-hero-compass`}>
               <CompassSvg />
             </div>
           </div>

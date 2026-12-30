@@ -103,12 +103,27 @@
 }
 
 /*
- * DESIGN.md ## Theme — full dark theme follows the visitor's OS setting:
- * white pages become black, ink becomes #F5F5F7. The black "stage" tokens
- * above stay fixed (they are forced-dark in both themes).
+ * DESIGN.md ## Theme — full dark theme. It applies in two cases:
+ *   1. the visitor chose Dark in the header switcher (:root[data-theme="dark"]);
+ *   2. System (no data-theme) and the OS is dark.
+ * Choosing Light (data-theme="light") pins the light surface even on a dark OS.
+ * The black "stage" tokens above stay fixed; the switcher never recolours them.
  */
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --ink: #f5f5f7;
+  --ink-2: #a1a1a6;
+  --tile: #161617;
+  --tile-2: #3a3a3c;
+  --rule: #3a3a3c;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
     --bg: #000000;
     --ink: #f5f5f7;
     --ink-2: #a1a1a6;
@@ -117,4 +132,19 @@
     --rule: #3a3a3c;
     --focus: #ffffff;
   }
+}
+
+/*
+ * DESIGN.md ## Colours — Accent presets. The header switcher sets data-accent
+ * on <html>; absent (or "red") is the default red. Accent is only the
+ * needle/dots/ring/caret/selection, never text, so a bare hue is enough.
+ */
+:root[data-accent="blue"] {
+  --accent: #0a84ff;
+}
+:root[data-accent="green"] {
+  --accent: #30d158;
+}
+:root[data-accent="orange"] {
+  --accent: #ff9f0a;
 }
