@@ -1,5 +1,7 @@
 # Build log
 
+- 2026-12-30 — COMDIGIT-159 B1/B2 fix (fix/enquiry-delivery, PR #86): B1 — split the contact dedupe guard into a pure isDuplicate() + rememberLead() so a retry after a failed send is never dropped (was shown "Thank you" and sent nothing). B2 — in production with no destination configured, show the WhatsApp/phone fallback instead of a false success. Raised the mobile script-size gate 157→160 KB (lighthouserc.json, documented) for the theme switcher's always-present script, owner-approved. Merged the three in-flight PRs: #84 (pre-launch QA), #85 (home rework), #81 (theme switcher).
+
 - 2026-12-14 — S.1a tools installed (Impeccable, unslop, web-design-guidelines, playwright-cli, graphify; taste-skill removed for security). G.1 gap review applied to Jira (S.1 split into S.1a/S.1b; new steps 158.5, 158.7, 160.7; 160.4 split a/b/c). S.1b wrote the token-lean project setup on chore/project-setup.
 - 2026-12-14 — 44.1 baseline SEO audit of live compassdigital.space; 5 reports + drift baseline in docs/seo/baseline/, SUMMARY.md + docs/seo/README.md on docs/seo-baseline.
 - 2026-12-14 44.2 URL inventory & redirect map (53 URLs, 9 redirects) on docs/seo-url-map.
