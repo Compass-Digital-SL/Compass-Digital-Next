@@ -91,16 +91,16 @@ h4 {
 }
 
 /* Skip to content: off-screen until focused, then pinned top-left (WCAG 2.2).
-   It lands over the always-black header, so it uses the fixed stage tokens
-   (light pill, dark text) to stay visible in both OS themes. */
+   It lands over the themed header, so it uses the inverted surface tokens
+   (dark pill on light, light pill on dark) to stay high-contrast either way. */
 .skip-link {
   position: fixed;
   inset-block-start: var(--s3);
   inset-inline-start: var(--s3);
   z-index: 300;
   padding: var(--s3) var(--s4);
-  background: var(--stage-ink);
-  color: var(--stage);
+  background: var(--ink);
+  color: var(--bg);
   border-radius: var(--r-sm);
   font-weight: 500;
   text-decoration: none;
@@ -108,7 +108,7 @@ h4 {
 }
 .skip-link:focus-visible {
   transform: none;
-  outline: 2px solid var(--stage);
+  outline: 2px solid var(--bg);
   outline-offset: 2px;
 }
 

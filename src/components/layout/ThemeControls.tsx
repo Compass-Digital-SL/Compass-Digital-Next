@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 import {
   ACCENT_META,
   ACCENT_STORAGE_KEY,
@@ -18,6 +25,21 @@ import s from "./shell.module.css";
 
 /** A page-wide signal so every mounted instance re-reads after any change. */
 const SYNC_EVENT = "cd:theme-change";
+
+/**
+ * Subscribe to theme/accent changes — our own in-page event and cross-tab
+ * `storage` events. Used by useSyncExternalStore so the control reflects the
+ * live <html> attributes (set by the pre-paint script before hydration) without
+ * calling setState inside an effect.
+ */
+function subscribe(onChange: () => void): () => void {
+  window.addEventListener(SYNC_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(SYNC_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
 
 /** Theme icons — simple, currentColor strokes (DESIGN.md: no emoji icons). */
 function ThemeIcon({ theme }: { theme: Theme }) {
@@ -78,32 +100,22 @@ function readAccent(): Accent {
 /**
  * Theme (System / Light / Dark) and accent switcher (DESIGN.md ## Theme,
  * ## Colours). Writes the <html> attributes and localStorage, mirroring the
- * pre-paint script in src/lib/theme.ts. Rendered on the always-black header, so
- * it is styled with the fixed stage tokens. Multiple instances (desktop header
- * + mobile panel) stay in sync via a window event.
+ * pre-paint script in src/lib/theme.ts. Rendered on the header (which follows
+ * the theme), so it is styled with the header's themed stage tokens. Multiple
+ * instances (desktop header + mobile panel) stay in sync via a window event.
  */
 export function ThemeControls({ className }: { className?: string }) {
-  // Start from the defaults so server and first client render match (the inline
-  // script may already have set attributes); sync to the real values on mount.
-  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
-  const [accent, setAccentState] = useState<Accent>(DEFAULT_ACCENT);
-
-  const resync = useCallback(() => {
-    setThemeState(readTheme());
-    setAccentState(readAccent());
-  }, []);
-
-  useEffect(() => {
-    resync();
-    const onSync = () => resync();
-    window.addEventListener(SYNC_EVENT, onSync);
-    // Another tab changed it.
-    window.addEventListener("storage", onSync);
-    return () => {
-      window.removeEventListener(SYNC_EVENT, onSync);
-      window.removeEventListener("storage", onSync);
-    };
-  }, [resync]);
+  // Read the live <html> attributes (the pre-paint script may already have set
+  // them). getServerSnapshot returns the defaults, so SSR and the first client
+  // render agree; useSyncExternalStore then reconciles to the real value and
+  // re-renders on our SYNC_EVENT / cross-tab storage events — no setState in an
+  // effect, no hydration mismatch.
+  const theme = useSyncExternalStore(subscribe, readTheme, () => DEFAULT_THEME);
+  const accent = useSyncExternalStore(
+    subscribe,
+    readAccent,
+    () => DEFAULT_ACCENT,
+  );
 
   const setTheme = useCallback((next: Theme) => {
     const d = document.documentElement;

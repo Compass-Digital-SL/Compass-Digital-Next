@@ -50,8 +50,20 @@
   display: none;
 }
 
-/* ===== Header (DESIGN.md ## Components: .site-header) ===== */
+/* ===== Header (DESIGN.md ## Components: .site-header) =====
+   The header follows the colour theme (light in Light, black in Dark), unlike
+   the fixed black hero/dark bands. It is built from the "stage" tokens, so we
+   just repoint those tokens to the themed surface tokens for everything inside
+   the header and its mobile panel/popover (which inherit these variables) —
+   the CTA (.onStage), nav links, focus rings and switcher all follow with no
+   per-element change. The auto logo swaps black/white to match. */
 .header {
+  --stage: var(--bg);
+  --stage-tile: var(--tile);
+  --stage-ink: var(--ink);
+  --stage-ink-2: var(--ink-2);
+  --stage-rule: var(--rule);
+
   position: sticky;
   inset-block-start: 0;
   z-index: 100;
@@ -59,8 +71,8 @@
   color: var(--stage-ink);
   border-block-end: 1px solid var(--stage-rule);
 }
-/* The header and mobile panel are always the black stage, so the focus ring
-   must be the light stage ink, not the (dark) --focus (WCAG 2.4.7 / 1.4.11). */
+/* The header/panel now use themed ink, so the focus ring is the themed stage
+   ink (= --ink), which contrasts on both the light and dark header. */
 .header :focus-visible,
 .panel :focus-visible {
   outline-color: var(--stage-ink);

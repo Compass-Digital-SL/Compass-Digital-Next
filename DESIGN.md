@@ -19,11 +19,13 @@ Mostly minimalist, generous white space, Apple-/OnePlus-quality product-launch f
 
 Two colour stages exist regardless of the visitor's OS theme:
 - **Light stage** — default page surface (white).
-- **Black stage** (`.stage`) — a section forced to the dark palette (header, home hero, dark bands). Fixed black in both OS themes.
+- **Black stage** (`.stage`) — a section forced to the dark palette (home hero, dark bands). Fixed black in both OS themes.
+
+The **header follows the colour theme** (light in Light, black in Dark) — it is not a fixed stage. It is built from the stage tokens, but `.header` repoints those tokens to the themed surface tokens, so the bar, its mobile panel, the switcher popover, the CTA and the auto logo all track the theme. The home hero and dark bands remain fixed black.
 
 A full **dark theme** also exists via `@media (prefers-color-scheme:dark)`: white pages become black, ink becomes `#F5F5F7`. The site respects the visitor's OS light/dark setting.
 
-**Theme switcher.** The header carries a three-way control — **System / Light / Dark** — letting the visitor override their OS setting. The choice is written to `data-theme` on `<html>` (absent = System) and persisted in `localStorage` (`cd-theme`). An inline script in the document head applies the stored choice before first paint, so there is no flash. Light and Dark here mean the **page surface** (light stage); the black `.stage` sections stay black in every theme, as above — the switcher never recolours them. Choosing Light forces the light surface even when the OS is dark, and Dark forces the dark surface even when the OS is light; System follows `prefers-color-scheme`.
+**Theme switcher.** The header carries a three-way control — **System / Light / Dark** — letting the visitor override their OS setting. The choice is written to `data-theme` on `<html>` (absent = System) and persisted in `localStorage` (`cd-theme`). An inline script in the document head applies the stored choice before first paint, so there is no flash. Light and Dark here mean the **page surface** and the **header**; the fixed `.stage` sections (home hero, dark bands) stay black in every theme — the switcher never recolours them. Choosing Light forces the light surface even when the OS is dark, and Dark forces the dark surface even when the OS is light; System follows `prefers-color-scheme`.
 
 No gradients, glows, glassmorphism, emoji icons, stock 3D blobs or template sections.
 

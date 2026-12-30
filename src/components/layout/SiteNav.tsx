@@ -168,7 +168,7 @@ export function SiteNav() {
             aria-label={`${site.name} — home`}
             onClick={() => setOpen(false)}
           >
-            <Logo kind="wordmark" on="dark" />
+            <Logo kind="wordmark" on="auto" />
           </Link>
           <button
             type="button"

@@ -10,7 +10,6 @@ import {
 
 /** Run the pre-paint script against the current jsdom document + storage. */
 function runInitScript() {
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
   new Function(THEME_INIT_SCRIPT)();
 }
 
