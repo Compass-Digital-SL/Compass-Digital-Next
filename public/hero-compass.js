@@ -133,10 +133,19 @@
     wake();
   });
 
+  function turnDial() {
+    if (reduced) return;
+    var y = window.scrollY || window.pageYOffset || 0;
+    bezel.style.transform = "rotate(" + (-y / 12.5).toFixed(2) + "deg)";
+  }
+
   // --- in-view: pause the loop off screen, return to north
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       if (entries[0]) inView = entries[0].isIntersecting;
+      // A jump back to the top (Home key, link) fires no scroll event while the
+      // compass is in view, so set the dial here too or it stays turned.
+      if (inView) turnDial();
       wake();
     }).observe(svg);
   }
@@ -147,8 +156,7 @@
       "scroll",
       function () {
         if (!inView) return;
-        var y = window.scrollY || window.pageYOffset || 0;
-        bezel.style.transform = "rotate(" + (-y / 12.5).toFixed(2) + "deg)";
+        turnDial();
         wake();
       },
       { passive: true },

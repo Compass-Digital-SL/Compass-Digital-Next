@@ -11,7 +11,7 @@
 
 **Sub-line:** A fast, beautiful website and the search presence to match, so travellers find you and book with you directly.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## What tour operators and hotels need
 
@@ -34,8 +34,8 @@ One team for your website and your search presence, with real experience in tour
 
 **Body:** Book a free 30-minute call. Tell us about your tours or hotel and we'll map out the site and a fixed quote.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

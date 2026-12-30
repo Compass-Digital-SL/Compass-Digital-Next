@@ -12,7 +12,7 @@ import s from "./page.module.css";
  */
 export const metadata: Metadata = pageMetadata({
   title: "SEO Services — Get Found on Google | Compass Digital",
-  description: "Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Ask for a free SEO review.",
+  description: "Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Your first call is free.",
   path: "/services/seo/",
   brandInTitle: true,
 });
@@ -47,7 +47,7 @@ export default function Seo() {
         service={{
           name: "SEO Services",
           description:
-            "Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Ask for a free SEO review.",
+            "Honest, measurable SEO: better Google rankings, faster pages and more enquiries. No tricks, no lock-in. Your first call is free.",
           path: "/services/seo/",
         }}
       />
@@ -63,7 +63,7 @@ export default function Seo() {
               business on Google, and we show you what&rsquo;s working.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="SEO" actions={["freeCall"]} freeCallLabel="Ask for a free SEO review" />
+              <ContactActions page="SEO" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -159,7 +159,7 @@ export default function Seo() {
               help most.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="SEO" freeCallLabel="Ask for a free SEO review" onStage dot />
+              <ContactActions page="SEO" onStage dot />
             </div>
           </div>
         </Container>

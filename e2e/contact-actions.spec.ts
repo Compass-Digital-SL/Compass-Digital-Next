@@ -67,7 +67,7 @@ test("closing WhatsApp button names the page it came from", async ({
   await page.goto("/industries/retail-shops/");
   const wa = page
     .getByRole("main")
-    .getByRole("link", { name: "Talk to us on WhatsApp (opens in a new tab)" })
+    .getByRole("link", { name: "Message us on WhatsApp (opens in a new tab)" })
     .last();
   const href = await wa.getAttribute("href");
   expect(new URL(href!).searchParams.get("text")).toContain('"Retail shops"');

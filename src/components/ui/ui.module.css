@@ -135,7 +135,8 @@
   border-color: var(--ink);
 }
 .secondary:hover:not(:disabled) {
-  background: var(--tile);
+  /* --tile-2, not --tile: the button also sits on --tile bands. */
+  background: var(--tile-2);
   transform: translateY(-1px);
 }
 /* text = no chrome; underline on hover */

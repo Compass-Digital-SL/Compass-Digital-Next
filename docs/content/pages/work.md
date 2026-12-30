@@ -32,8 +32,8 @@ A grid of our work. Each item shows the trade and a screenshot; demo sites are l
 
 **Body:** Book a free 30-minute call. Tell us what you're after and we'll show you how we'd build it, and a fixed quote.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

@@ -37,8 +37,8 @@ Each links to its own page.
 
 **Body:** Book a free 30-minute call and we'll point you to the right service and a fixed quote. Not sure which service fits? That's fine, we'll help you work it out.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

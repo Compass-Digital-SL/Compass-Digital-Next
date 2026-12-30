@@ -8,13 +8,13 @@ describe("ContactActions", () => {
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(2);
 
-    const quote = screen.getByRole("link", { name: "Get a free quote" });
+    const quote = screen.getByRole("link", { name: "Talk to us" });
     expect(quote.getAttribute("href")).toMatch(/^\/get-a-quote\/?$/);
     expect(quote).toHaveAttribute("data-track", "free_call_click");
     expect(quote).toHaveAttribute("data-track-page", "SEO");
 
     const whatsapp = screen.getByRole("link", {
-      name: "Talk to us on WhatsApp (opens in a new tab)",
+      name: "Message us on WhatsApp (opens in a new tab)",
     });
     expect(whatsapp).toHaveAttribute("target", "_blank");
     expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
@@ -28,16 +28,16 @@ describe("ContactActions", () => {
     render(
       <ContactActions
         page="SEO"
-        freeCallLabel="Ask for a free SEO review"
-        whatsappLabel="Message us on WhatsApp"
+        freeCallLabel="Book the call"
+        whatsappLabel="Chat on WhatsApp"
       />,
     );
     expect(
-      screen.getByRole("link", { name: "Ask for a free SEO review" }),
+      screen.getByRole("link", { name: "Book the call" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
-        name: "Message us on WhatsApp (opens in a new tab)",
+        name: "Chat on WhatsApp (opens in a new tab)",
       }),
     ).toBeInTheDocument();
   });
@@ -61,5 +61,13 @@ describe("ContactActions", () => {
     const links = screen.getAllByRole("link");
     expect(links[0]).toHaveAttribute("data-track", "whatsapp_click");
     expect(links[1]).toHaveAttribute("data-track", "free_call_click");
+  });
+
+  it("keeps the WhatsApp message natural on the home page", () => {
+    render(<ContactActions page="Home" actions={["whatsapp"]} />);
+    const text = new URL(
+      screen.getByRole("link").getAttribute("href")!,
+    ).searchParams.get("text");
+    expect(text).toBe("Hi Compass Digital, I'd like to talk about my project.");
   });
 });

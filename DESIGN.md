@@ -161,6 +161,7 @@ One house easing: **`--ease: cubic-bezier(.16,1,.3,1)`**. Hover micro-interactio
 - Real photos only where confirmed; otherwise a neutral grey placeholder (`.ph` / `.photo` on `--tile`) labelling what photo goes there. Every needed photo is listed in `docs/design/photo-list.md`. **No stock people, no AI-generated images** unless Harsha says so.
 - Use `next/image` in the build; the preview uses `.webp` samples.
 - **Sample-site label rule:** sample/showcase landing pages are shown as **screenshots, never live embeds**, each clearly labelled. Preview wording: work screenshots carry a `.tag`; the current "Our work" items are **public websites used only as test content**, each labelled **"Test only. A public website, not our work"** (`.badge--test`) and **must be replaced by a confirmed sample-site list before launch**. Real sample work, once supplied, is labelled **"Sample site"**.
+- **Home page exception (owner decision, 2026-12-30):** the home previews carry no "Demo site" tag; the section intro says in words that we built the sites to show what's possible, and never calls them clients. Each preview shows a desktop and a phone screen. The Work page keeps its labels.
 - **Sample quotes** carry a **"Sample quote"** badge; they are invented for layout only and must be replaced by real, confirmed quotes.
 
 ## Navigation

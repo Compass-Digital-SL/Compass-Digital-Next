@@ -37,7 +37,7 @@ describe("Services overview page", () => {
   it("links the primary call to action to the quote page", () => {
     render(<Services />);
     const quoteLinks = screen
-      .getAllByRole("link", { name: /get a free quote/i })
+      .getAllByRole("link", { name: /^talk to us$/i })
       .map((el) => noSlash(el.getAttribute("href")));
     expect(quoteLinks).toContain("/get-a-quote");
   });

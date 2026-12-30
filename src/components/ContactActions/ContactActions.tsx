@@ -15,7 +15,7 @@ type ContactActionsProps = {
   page: string;
   /** Which buttons to show, in order. Default: free call, then WhatsApp. */
   actions?: readonly ContactAction[];
-  /** Visible label of the free-call button (pages keep their approved copy). */
+  /** Visible label of the free-call button. One name site-wide: "Talk to us". */
   freeCallLabel?: string;
   /** Visible label of the WhatsApp button (pages keep their approved copy). */
   whatsappLabel?: string;
@@ -36,8 +36,8 @@ type ContactActionsProps = {
 export function ContactActions({
   page,
   actions = ["freeCall", "whatsapp"],
-  freeCallLabel = "Get a free quote",
-  whatsappLabel = "Talk to us on WhatsApp",
+  freeCallLabel = "Talk to us",
+  whatsappLabel = "Message us on WhatsApp",
   onStage = false,
   dot = false,
 }: ContactActionsProps) {
@@ -63,7 +63,7 @@ export function ContactActions({
             return (
               <ButtonLink
                 key={action}
-                href={whatsappHref(page)}
+                href={whatsappHref(page === "Home" ? undefined : page)}
                 variant={variant}
                 onStage={onStage}
                 target="_blank"
@@ -72,6 +72,15 @@ export function ContactActions({
                 {...trackAttrs("whatsapp_click", page)}
               >
                 {whatsappLabel}
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 11 11 5M6 5h5v5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </ButtonLink>
             );
           case "call":

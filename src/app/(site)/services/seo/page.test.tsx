@@ -19,7 +19,7 @@ describe("SEO service page", () => {
   it("links the primary call to action to the quote page", () => {
     render(<Seo />);
     const quoteLinks = screen
-      .getAllByRole("link", { name: /free seo review/i })
+      .getAllByRole("link", { name: /^talk to us$/i })
       .map((el) => noSlash(el.getAttribute("href")));
     expect(quoteLinks).toContain("/get-a-quote");
   });

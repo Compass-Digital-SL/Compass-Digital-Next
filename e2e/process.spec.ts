@@ -41,6 +41,6 @@ test("the primary call to action links to the free quote page", async ({
   await page.goto(PATH);
   const quote = page
     .getByRole("main")
-    .getByRole("link", { name: /get a free quote/i });
+    .getByRole("link", { name: /^talk to us$/i });
   await expect(quote).toHaveAttribute("href", "/get-a-quote/");
 });

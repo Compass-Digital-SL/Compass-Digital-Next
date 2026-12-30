@@ -23,7 +23,7 @@ describe("E-commerce brands industry page", () => {
 
   it("closes with a free-quote primary action and a WhatsApp link", () => {
     render(<EcommerceBrands />);
-    const quotes = screen.getAllByRole("link", { name: /get a free quote/i });
+    const quotes = screen.getAllByRole("link", { name: /^talk to us$/i });
     expect(quotes.length).toBeGreaterThan(0);
     for (const q of quotes) {
       expect(q).toHaveAttribute("href", "/get-a-quote");

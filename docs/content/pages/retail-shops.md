@@ -11,7 +11,7 @@
 
 **Sub-line:** A POS that's quick at the till and a website that brings people through the door, built for independent shops.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## What your shop needs
 
@@ -30,8 +30,8 @@ One team for your till and your website, so they fit together and there's one nu
 
 **Body:** Book a free 30-minute call. Tell us what you sell and we'll show you the right till-and-website setup and a fixed quote.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 
