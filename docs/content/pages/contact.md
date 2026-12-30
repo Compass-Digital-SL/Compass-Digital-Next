@@ -33,7 +33,7 @@ _Note: this page builds the form UI only; task 158.1 connects it to the lead han
 
 ## Close — one clear next step
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 **Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary

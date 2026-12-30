@@ -31,7 +31,7 @@ describe("Industries hub", () => {
   it("closes with a free-quote primary action and a WhatsApp link", () => {
     render(<Industries />);
     expect(
-      screen.getByRole("link", { name: /get a free quote/i }),
+      screen.getByRole("link", { name: /^talk to us$/i }),
     ).toHaveAttribute("href", "/get-a-quote");
     expect(
       screen.getByRole("link", { name: /whatsapp/i }),

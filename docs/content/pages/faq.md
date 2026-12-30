@@ -49,8 +49,8 @@ Book a free 30-minute call, or message us on WhatsApp. We'll talk it through and
 
 **Body:** Ask us directly on a free 30-minute call, or send a quick message on WhatsApp.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

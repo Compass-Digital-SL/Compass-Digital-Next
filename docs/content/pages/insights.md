@@ -23,8 +23,8 @@ A list of articles, newest first. (Articles are managed in the admin.) Each show
 
 **Body:** Book a free 30-minute call and get straight answers about your own business, free and with no obligation.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

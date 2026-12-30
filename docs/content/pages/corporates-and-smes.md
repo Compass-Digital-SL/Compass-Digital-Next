@@ -11,7 +11,7 @@
 
 **Sub-line:** A website that represents you well and dependable software that fits how your team works, from one team you can actually reach.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## What corporates and SMEs need
 
@@ -30,8 +30,8 @@ One team for your website and your systems, so the pieces fit and there's one nu
 
 **Body:** Book a free 30-minute call. Tell us what's slowing your team down and we'll suggest the best fix and a fixed quote.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

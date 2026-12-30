@@ -30,13 +30,13 @@
 }
 
 .heroWrap {
-  --cs: clamp(300px, 72vw, 420px); /* compass size, width-driven (CLS-safe) */
+  --cs: clamp(280px, 68vw, 328px); /* compass size, width-driven (CLS-safe) */
   display: flex;
   flex-direction: column;
   align-items: center;
   /* Kept modest so the compass and the hero-foot trio sit above the fold on a
      typical laptop (1440x900) while still giving the hero room (154.5 audit). */
-  padding-top: clamp(var(--s6), 5vw, var(--s8));
+  padding-top: clamp(var(--s6), 5vw, var(--s7));
 }
 
 .heroHead {
@@ -46,7 +46,7 @@
   gap: var(--s5);
   max-width: var(--narrow);
   text-align: center;
-  padding-bottom: clamp(var(--s7), 6vw, var(--s8));
+  padding-bottom: var(--s7);
 }
 
 .heroSub {
@@ -61,6 +61,20 @@
   justify-content: center;
   gap: var(--s3);
   margin-top: var(--s2);
+}
+
+.heroCall {
+  margin: calc(-1 * var(--s3)) 0 0;
+}
+
+/* The number is a tap target, so give it the full 44px height. */
+.callLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--stage-ink);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 /*
@@ -103,11 +117,65 @@
   font-weight: 500;
 }
 
-/* --- Service grid ("What we do") --- */
+/* --- Section heads --- */
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  max-width: var(--narrow);
+  margin-bottom: var(--s7);
+}
+
+.sectionFoot {
+  margin-top: var(--s7);
+}
+
+/* Whole-card click target without JS (DESIGN.md ## Components, tiles). */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-tile);
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+/* --- Services: two lead tiles, then four (12-column tile wall) --- */
 .grid {
   display: grid;
   gap: var(--grid-gap);
   grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service {
+  position: relative;
+  transition: transform 0.2s var(--ease);
+}
+
+.service:hover {
+  transform: translateY(-4px);
+}
+
+.service:has(.cardLink:focus-visible) {
+  border-radius: var(--r-tile);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* The band is --tile and so is a Card by default; lift cards to the page
+ * background so they read as cards (155.1). */
+.grid .onTileCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  height: 100%;
+  padding: var(--s4) var(--s5) var(--s5);
+  background: var(--bg);
 }
 
 @media (min-width: 620px) {
@@ -116,128 +184,231 @@
   }
 }
 
-@media (min-width: 980px) {
+@media (min-width: 1024px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .service {
+    grid-column: span 3;
+  }
+
+  .service:nth-child(-n + 2) {
+    grid-column: span 6;
+  }
+
+  .grid .onTileCard {
+    gap: var(--s2);
+    padding: var(--s6);
+  }
+
+  /* The two lead services get the larger type step. */
+  .service:nth-child(-n + 2) .onTileCard {
+    padding-block: var(--s7);
+  }
+
+  .service:nth-child(-n + 2) h3 {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+  }
+
+  .service:nth-child(-n + 2) p {
+    max-width: 38ch;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
   }
 }
 
-.sectionHead {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
-  max-width: var(--narrow);
-  margin-bottom: var(--s7);
-}
-
-/* The services band is a --tile surface, and Cards default to --tile too, so
- * without this they would be the same colour as the band and read as floating
- * text. Lift the cards to the page background so they read as cards (155.1).
- * The two-class selector outranks the component's own .card background
- * regardless of stylesheet order. */
-.grid .onTileCard {
-  background: var(--bg);
-  /* Fill the grid track so every card in a row is the same height, not sized
-   * to its own copy (the first card was shorter than the rest). */
-  height: 100%;
-}
-
-.serviceCard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
-  height: 100%;
-}
-
-.serviceCard h3 {
-  margin: 0;
-}
-
-.serviceDesc {
-  flex: 1;
-}
-
-.sectionFoot {
-  margin-top: var(--s7);
-}
-
-/* --- Reasons ("Why Compass Digital") --- */
+/* --- Reasons: large, ruled rows --- */
 .reasons {
-  display: grid;
-  gap: var(--s5);
-  grid-template-columns: 1fr;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 720px) {
-  .reasons {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Three columns on wide screens so the five reasons sit 3 + 2 rather than
- * leaving the fifth item orphaned on its own row (154.4 audit). */
-@media (min-width: 980px) {
-  .reasons {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 .reason {
+  display: grid;
+  gap: var(--s2);
+  padding-block: var(--s5);
+  border-top: 1px solid var(--rule);
+}
+
+.reason:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 1024px) {
+  .reason {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s7);
+    align-items: baseline;
+    padding-block: var(--s6);
+  }
+}
+
+/* --- Work previews: desktop and phone screens on the black stage --- */
+/* In dark mode the section above is black too, so a rule marks the break. */
+.workStage {
+  border-top: 1px solid var(--stage-rule);
+}
+
+/* Phones: a swipeable row with the next site peeking in. */
+.previews {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(84%, 420px);
+  gap: var(--s5);
+  margin: 0 calc(-1 * var(--gutter));
+  padding: var(--s1) var(--gutter) var(--s4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  list-style: none;
+}
+
+.preview {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s2);
+  scroll-snap-align: start;
 }
 
-.reasonTitle {
-  /* Only 400 and 500 of the display face are loaded; 600 would be faux-bold. */
-  font-weight: 500;
+.preview:has(.cardLink:focus-visible) {
+  border-radius: var(--r-tile);
+  outline: 2px solid var(--stage-ink);
+  outline-offset: 2px;
 }
 
-/* --- Industries list --- */
-.industries {
+/* The phone overlaps the lower right corner of the desktop screen. */
+.screens {
+  position: relative;
+  padding: 0 7% 7% 0;
+}
+
+.desktopShot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+}
+
+.phoneShot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22%;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  border: 3px solid var(--stage);
+  border-radius: var(--r-sm);
+  outline: 1px solid var(--stage-rule);
+  transition: transform 0.4s var(--ease);
+}
+
+.preview:hover .phoneShot {
+  transform: translateY(-4px);
+}
+
+@media (min-width: 768px) {
+  .previews {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-columns: auto;
+    gap: var(--s7) var(--s6);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .preview {
+    grid-column: span 2;
+  }
+
+  .preview:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+/* --- Two-column sections: head on the left, list on the right --- */
+.split {
+  display: grid;
+  gap: var(--s7);
+}
+
+.splitHead {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s3) var(--s5);
-  margin: 0 0 var(--s7);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s5);
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--s9);
+  }
+}
+
+/* --- Industries --- */
+.industries {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .industries li {
-  font-size: var(--fs-lead);
-  letter-spacing: var(--ls-lead);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-h4);
+  letter-spacing: var(--ls-h4);
 }
 
-/* --- Close CTA --- */
-.closeCta {
+.industries li:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.industries a {
   display: flex;
-  flex-direction: column;
-  gap: var(--s5);
-  max-width: var(--narrow);
+  justify-content: space-between;
+  min-height: 72px;
 }
 
-/* The close actions sit in a left-aligned block, so align them left with the
- * heading and copy instead of reusing the hero's centred row (155.1). */
+/* --- Close --- */
 .closeActions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
   gap: var(--s3);
-  margin-top: var(--s2);
 }
 
-/* Visually hidden, still read by assistive tech (## Components a11y). */
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+.steps {
+  margin: 0 0 var(--s4);
   padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  gap: var(--s1);
+  padding-block: var(--s5);
+  border-top: 1px solid var(--stage-rule);
+}
+
+.steps li:last-child {
+  border-bottom: 1px solid var(--stage-rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service,
+  .phoneShot {
+    transition: none;
+  }
+
+  .service:hover,
+  .preview:hover .phoneShot {
+    transform: none;
+  }
 }

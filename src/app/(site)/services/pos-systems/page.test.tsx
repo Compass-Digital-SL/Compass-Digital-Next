@@ -19,7 +19,7 @@ describe("POS systems service page", () => {
   it("links the primary call to action to the quote page", () => {
     render(<PosSystems />);
     const quoteLinks = screen
-      .getAllByRole("link", { name: /demo quote/i })
+      .getAllByRole("link", { name: /^talk to us$/i })
       .map((el) => noSlash(el.getAttribute("href")));
     expect(quoteLinks).toContain("/get-a-quote");
   });

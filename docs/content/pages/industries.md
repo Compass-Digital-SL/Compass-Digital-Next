@@ -27,8 +27,8 @@ We work with businesses of all kinds. If your line of work isn't listed, tell us
 
 **Body:** Book a free 30-minute call. Tell us your trade and we'll point you to the right setup and a fixed quote.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

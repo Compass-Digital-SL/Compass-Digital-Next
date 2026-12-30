@@ -11,7 +11,7 @@
 
 **Sub-line:** A store that loads fast, ranks on Google and takes the payments your customers use, built for brands that want to grow.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## What a growing brand needs
 
@@ -31,8 +31,8 @@ One team for your store and your search, so growth isn't held up waiting on two 
 
 **Body:** Book a free 30-minute call. Tell us where you want to get to and we'll map out the store and a fixed quote.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

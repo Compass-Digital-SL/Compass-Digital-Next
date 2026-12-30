@@ -11,7 +11,7 @@
 
 **Sub-line:** When off-the-shelf software doesn't fit, we build a system that does, around your process, not someone else's.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## The problem
 
@@ -38,8 +38,8 @@ Corporates and SMEs that have outgrown spreadsheets → `/industries/corporates-
 
 **Body:** Book a free 30-minute call. Tell us where things get stuck and we'll tell you honestly whether custom software is worth it, and what it would cost.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

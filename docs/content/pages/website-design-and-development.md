@@ -11,7 +11,7 @@
 
 **Sub-line:** We build business websites that load fast, look right on a phone, and you can update yourself without calling a developer.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
+**Primary button:** Talk to us → `/get-a-quote/`
 
 ## The problem
 
@@ -41,8 +41,8 @@ _Image note: screenshots of recent builds (see Work). Label per the neutral word
 
 **Body:** Book a free 30-minute call. We'll look at your current site, if you have one, and give you a fixed quote with no obligation.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

@@ -36,8 +36,8 @@ run once photos are ready and Harsha approves. Do not show names until then.
 
 **Body:** Book a free 30-minute call. Tell us about your business and we'll tell you honestly how we can help.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

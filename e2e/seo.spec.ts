@@ -39,7 +39,7 @@ test("SEO service page loads with no console errors and no axe violations", asyn
 
 test("the primary call to action goes to the quote page", async ({ page }) => {
   await page.goto(PATH);
-  const cta = page.getByRole("link", { name: /free seo review/i }).first();
+  const cta = page.getByRole("link", { name: /^talk to us$/i }).first();
   // Canonical source href is /get-a-quote/; Next serves it slash-less (157).
   await expect(cta).toHaveAttribute("href", /^\/get-a-quote\/?$/);
 });

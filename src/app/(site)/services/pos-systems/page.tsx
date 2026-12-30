@@ -12,7 +12,7 @@ import s from "./page.module.css";
  */
 export const metadata: Metadata = pageMetadata({
   title: "POS Systems — Billing & Stock | Compass Digital",
-  description: "Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Ask for a demo quote.",
+  description: "Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Your first call is free.",
   path: "/services/pos-systems/",
   brandInTitle: true,
 });
@@ -46,7 +46,7 @@ export default function PosSystems() {
         service={{
           name: "POS Systems",
           description:
-            "Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Ask for a demo quote.",
+            "Fast, reliable POS for shops and restaurants: quick billing, live stock, clear reports, and it keeps working offline. Your first call is free.",
           path: "/services/pos-systems/",
         }}
       />
@@ -64,7 +64,7 @@ export default function PosSystems() {
               the connection does.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="POS systems" actions={["freeCall"]} freeCallLabel="Ask for a demo quote" />
+              <ContactActions page="POS systems" actions={["freeCall"]} />
             </div>
           </div>
         </Container>
@@ -152,7 +152,7 @@ export default function PosSystems() {
               setup that fits.
             </Text>
             <div className={s.heroActions}>
-              <ContactActions page="POS systems" freeCallLabel="Ask for a demo quote" onStage dot />
+              <ContactActions page="POS systems" onStage dot />
             </div>
           </div>
         </Container>

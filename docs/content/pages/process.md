@@ -33,8 +33,8 @@ _No specific timeframes stated as fact; a general, standard answer per Harsha's 
 
 **Body:** The first step is a free 30-minute call. Book it and we'll take it from there.
 
-**Primary button:** Get a free quote → `/get-a-quote/`
-**Secondary button:** Talk to us on WhatsApp → `https://wa.me/94763651998`
+**Primary button:** Talk to us → `/get-a-quote/`
+**Secondary button:** Message us on WhatsApp → `https://wa.me/94763651998`
 
 ## Internal links summary
 

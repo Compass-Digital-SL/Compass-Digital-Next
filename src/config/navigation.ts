@@ -34,7 +34,7 @@ export const footerNav: readonly { heading: string; items: readonly NavItem[] }[
       { label: "SEO", href: "/services/seo/" },
       { label: "POS systems", href: "/services/pos-systems/" },
       { label: "Mobile apps", href: "/services/mobile-app-development/" },
-      { label: "Ecommerce", href: "/services/ecommerce-websites/" },
+      { label: "E-commerce", href: "/services/ecommerce-websites/" },
       { label: "Custom software", href: "/services/custom-software/" },
     ],
   },
